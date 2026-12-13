@@ -1,0 +1,35 @@
+# Codemagic 云端打包配置（在 codemagic.io 导入仓库后选此工作流运行）
+# 出包路径：Artifacts → ReplyAssistant.ipa
+workflows:
+  reply-assistant-ipa:
+    name: 嘴替助手 iOS 打包
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      node: latest
+      # 签名需要在 Codemagic 控制台配置：
+      # ① Team/Editor/Developer 任一 Apple 开发者账号（688元/年）
+      # ② App Store Connect API Key（用于自动管理证书和描述文件）
+      # 配置后把下面两行取消注释并填 app_store_connect 账号引用
+    scripts:
+      - name: 安装 XcodeGen 并生成 Xcode 工程
+        script: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+      - name: 构建 IPA（自动签名）
+        script: |
+          cd ios
+          xcode-project use-profiles
+          xcode-project build-ipa \
+            --project ReplyAssistant.xcodeproj \
+            --scheme ReplyAssistant
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      email:
+        recipients:
+          - your@email.com
+        notify:
+          success: true
+          failure: true

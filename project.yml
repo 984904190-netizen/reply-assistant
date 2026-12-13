@@ -1,0 +1,67 @@
+name: ReplyAssistant
+options:
+  bundleIdPrefix: com.replybuddy
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  # 主 App：模式库 / 上下文记忆 / API 设置 / 聊天分析
+  ReplyAssistant:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: KeyboardExt
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 嘴替助手
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: App/ReplyAssistant.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.replybuddy.shared
+
+  # 键盘扩展：微信内直接生成/插入回复
+  KeyboardExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard
+      - path: Shared
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: 嘴替键盘
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            RequestsOpenAccess: true
+    entitlements:
+      path: Keyboard/KeyboardExt.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.replybuddy.shared
+
+schemes:
+  ReplyAssistant:
+    build:
+      targets:
+        ReplyAssistant: all
+    archive:
+      config: Release
