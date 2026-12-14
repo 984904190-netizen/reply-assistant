@@ -17,7 +17,9 @@ targets:
   ReplyAssistant:
     type: application
     platform: iOS
-    bundleId: com.replybuddy.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.replybuddy.app
     sources:
       - path: App
       - path: Shared
@@ -41,7 +43,9 @@ targets:
   KeyboardExt:
     type: app-extension
     platform: iOS
-    bundleId: com.replybuddy.app.keyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.replybuddy.app.keyboard
     sources:
       - path: Keyboard
       - path: Shared
