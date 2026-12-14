@@ -62,6 +62,7 @@ class KeyboardViewController: UIInputViewController {
         modeBtn.titleLabel?.font = .systemFont(ofSize: 15, weight: .semibold)
         row.addArrangedSubview(modeBtn)
 
+        row.addArrangedSubview(auxButton("📖", action: #selector(tapContext)))
         row.addArrangedSubview(auxButton("🔥", action: #selector(tapProactive)))
         let gen = auxButton("✨ 生成", action: #selector(tapGenerate))
         gen.backgroundColor = .systemBlue
@@ -201,6 +202,33 @@ class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func tapDone() { dismissKeyboard() }
+
+    /// 📖 上下文诊断：直接显示从主 App 读到的聊天记录，用于验证 App Group 签名是否生效
+    @objc private func tapContext() {
+        let msgs = SharedStore.historyMessages()
+        let context = SharedStore.contextText(limit: 8)
+        let text: String
+        if msgs.isEmpty {
+            text = "❌ 读不到主 App 的上下文（0 条）\n\n说明 App Group 没生效：签名时需在全能签里保留 entitlement「com.apple.security.application-groups = group.com.replybuddy.shared」。\n\n不影响基础使用：复制对方消息后点 ✨ 照样能生成。"
+        } else {
+            text = "✅ 成功读到主 App 的 \(msgs.count) 条上下文：\n\n" + context
+        }
+        showingResults = true
+        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
+        let tv = UITextView()
+        tv.text = text
+        tv.font = .systemFont(ofSize: 12)
+        tv.isEditable = false
+        tv.backgroundColor = .secondarySystemBackground
+        tv.layer.cornerRadius = 8
+        tv.heightAnchor.constraint(equalToConstant: 170).isActive = true
+        container.addArrangedSubview(tv)
+        let hint = UILabel()
+        hint.text = "点顶部模式名返回模式列表"
+        hint.font = .systemFont(ofSize: 11)
+        hint.textColor = .gray
+        container.addArrangedSubview(hint)
+    }
 
     @objc private func tapProactive() { generate(theirMsg: "", proactive: true) }
 
