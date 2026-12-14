@@ -16,6 +16,9 @@ class KeyboardViewController: UIInputViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // 兜底：某些 host App（备忘录/短信）在输入法切换时会读取键盘主语言，
+        // 缺失会让 iOS 的听写语言查询抛出 "key cannot be nil" 并闪退。
+        primaryLanguage = "zh-Hans"
         curMode = db.groups.first?.modes.first
         setupUI()
     }

@@ -54,6 +54,10 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
           NSExtensionAttributes:
             RequestsOpenAccess: true
+            # iOS 27 在输入框成为第一响应者时会查询键盘主语言；缺失会导致
+            # TIGetDefaultDictationLanguagesForKeyboardLanguage 抛 "key cannot be nil"，
+            # 表现为备忘录/短信等 App 一选本键盘就闪退。
+            PrimaryLanguage: zh-Hans
     # 自签兼容：同上，无 App Group
 
 schemes:
