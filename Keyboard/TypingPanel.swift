@@ -27,7 +27,10 @@ final class TypingPanel: UIView {
 
     private let accent = UIColor(red: 0xff/255, green: 0xd6/255, blue: 0x0a/255, alpha: 1)
     private let keyBg = UIColor.white
-    private let modKeyBg = UIColor(red: 0.17, green: 0.19, blue: 0.22, alpha: 1)
+
+    // 静态版本用于默认参数（默认参数不能引用实例成员）
+    private static let defaultKeyBg = UIColor.white
+    private static let defaultModKeyBg = UIColor(red: 0.17, green: 0.19, blue: 0.22, alpha: 1)
 
     private let candidateBar = UIScrollView()
     private let candidateRow = UIStackView()
@@ -49,7 +52,7 @@ final class TypingPanel: UIView {
 
     /// 预热拼音库（1MB JSON 解码需要一点时间），切到打字面板时提前加载。
     func warmUp() {
-        _ = PinyinEngine.load()
+        PinyinEngine.warmUp()
     }
 
     // MARK: - 布局
@@ -97,7 +100,7 @@ final class TypingPanel: UIView {
     // MARK: - 键位渲染
 
     private func makeKey(_ title: String, width: CGFloat? = nil,
-                         bg: UIColor = keyBg, fg: UIColor = .black,
+                         bg: UIColor = TypingPanel.defaultKeyBg, fg: UIColor = .black,
                          fontSize: CGFloat = 19, action: Selector) -> UIButton {
         let b = UIButton(type: .custom)
         b.setTitle(title, for: .normal)
@@ -156,7 +159,7 @@ final class TypingPanel: UIView {
 
         // 第三行：⇧ + 字母 + ⌫
         let r3 = UIStackView(); r3.axis = .horizontal; r3.spacing = 4
-        let shift = makeKey("⇧", width: 42, bg: modKeyBg, fg: .white, fontSize: 17, action: #selector(tapShift))
+        let shift = makeKey("⇧", width: 42, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 17, action: #selector(tapShift))
         r3.addArrangedSubview(shift)
         for k in rows[2] {
             let b = makeKey(shiftOn ? k.uppercased() : k, action: #selector(tapLetter(_:)))
@@ -164,7 +167,7 @@ final class TypingPanel: UIView {
             b.accessibilityIdentifier = "letter:\(k)"
             r3.addArrangedSubview(b)
         }
-        let del = makeKey("⌫", width: 42, bg: modKeyBg, fg: .white, fontSize: 19, action: #selector(deleteUp))
+        let del = makeKey("⌫", width: 42, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 19, action: #selector(deleteUp))
         del.addTarget(self, action: #selector(deleteDown), for: .touchDown)
         del.addTarget(self, action: #selector(deleteUp), for: .touchUpInside)
         del.addTarget(self, action: #selector(deleteUp), for: .touchUpOutside)
@@ -175,7 +178,7 @@ final class TypingPanel: UIView {
 
         // 第四行：123 / 模式 / 空格 / 中英 / 换行
         let r4 = UIStackView(); r4.axis = .horizontal; r4.spacing = 4
-        let sym = makeKey("123", width: 46, bg: modKeyBg, fg: .white, fontSize: 15, action: #selector(tapSymbols))
+        let sym = makeKey("123", width: 46, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 15, action: #selector(tapSymbols))
         r4.addArrangedSubview(sym)
         let modes = makeKey("😎", width: 46, bg: accent, fg: .black, fontSize: 19, action: #selector(tapModes))
         modes.accessibilityIdentifier = "backToModes"
@@ -189,7 +192,7 @@ final class TypingPanel: UIView {
         cn.accessibilityIdentifier = "chineseToggle"
         r4.addArrangedSubview(cn)
 
-        let enter = makeKey("换行", width: 56, bg: modKeyBg, fg: .white, fontSize: 14, action: #selector(tapEnter))
+        let enter = makeKey("换行", width: 56, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 14, action: #selector(tapEnter))
         r4.addArrangedSubview(enter)
         keyArea.addArrangedSubview(r4)
 
@@ -214,7 +217,7 @@ final class TypingPanel: UIView {
             keyArea.addArrangedSubview(r)
         }
         let r4 = UIStackView(); r4.axis = .horizontal; r4.spacing = 4
-        let abc = makeKey("ABC", width: 56, bg: modKeyBg, fg: .white, fontSize: 15, action: #selector(tapSymbols))
+        let abc = makeKey("ABC", width: 56, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 15, action: #selector(tapSymbols))
         r4.addArrangedSubview(abc)
         let modes = makeKey("😎", width: 46, bg: accent, fg: .black, fontSize: 19, action: #selector(tapModes))
         r4.addArrangedSubview(modes)
@@ -222,7 +225,7 @@ final class TypingPanel: UIView {
         r4.addArrangedSubview(space)
         let cn = makeKey(isChinese ? "中" : "EN", width: 46, bg: accent, fg: .black, fontSize: 15, action: #selector(tapChinese))
         r4.addArrangedSubview(cn)
-        let del = makeKey("⌫", width: 56, bg: modKeyBg, fg: .white, fontSize: 19, action: #selector(deleteUp))
+        let del = makeKey("⌫", width: 56, bg: TypingPanel.defaultModKeyBg, fg: .white, fontSize: 19, action: #selector(deleteUp))
         del.addTarget(self, action: #selector(deleteDown), for: .touchDown)
         del.addTarget(self, action: #selector(deleteUp), for: .touchUpInside)
         del.addTarget(self, action: #selector(deleteUp), for: .touchUpOutside)

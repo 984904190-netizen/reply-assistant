@@ -12,7 +12,7 @@ enum PinyinEngine {
 
     // MARK: - 数据
 
-    private struct DB: Decodable {
+    struct DB: Decodable {
         let v: Int
         let syl: [String]
         let c: [String: String]     // 音节 -> 候选字串（已按字频排序）
@@ -37,6 +37,12 @@ enum PinyinEngine {
         }
         db = d
         return d
+    }
+
+    /// 预热拼音库，避免首次输入时的解码延迟。
+    static func warmUp() {
+        _ = load()
+        _ = legalSyllables
     }
 
     /// 合法音节集合（缓存，避免每次切分都重建）
