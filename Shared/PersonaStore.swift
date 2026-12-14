@@ -36,6 +36,23 @@ enum PersonaStore {
         }
         return db
     }()
+
+    /// 内置分组 + 本机自定义人设分组（与网页版「🎭 我的」一致）
+    static func allGroups() -> [ModeGroup] {
+        var groups = shared.groups
+        let custom = SharedStore.customPersonas
+        if !custom.isEmpty {
+            groups.append(ModeGroup(name: "🎭 我的", modes: custom))
+        }
+        return groups
+    }
+
+    static func mode(id: String) -> ModeItem? {
+        for g in allGroups() {
+            if let m = g.modes.first(where: { $0.id == id }) { return m }
+        }
+        return nil
+    }
 }
 
 // MARK: - 本地存储（自签兼容版：不使用 App Group，避免 entitlement 与证书不匹配导致键盘被系统杀掉）
@@ -79,6 +96,33 @@ enum SharedStore {
     }
 
     static func clearHistory() { d.removeObject(forKey: "history") }
+
+    /// 自定义人设（只存本机，不依赖 App Group）
+    static var customPersonas: [ModeItem] {
+        get {
+            guard let data = d.data(forKey: "custom_personas"),
+                  let arr = try? JSONDecoder().decode([ModeItem].self, from: data) else { return [] }
+            return arr
+        }
+        set {
+            guard let data = try? JSONEncoder().encode(newValue) else { return }
+            d.set(data, forKey: "custom_personas")
+        }
+    }
+
+    static func addCustomPersona(name: String, em: String, desc: String) -> ModeItem {
+        let m = ModeItem(id: "c\(Int(Date().timeIntervalSince1970))", em: em.isEmpty ? "🎭" : em,
+                         name: name.isEmpty ? "我的风格" : name,
+                         desc: desc.isEmpty ? "用我自己的说话风格回复" : desc)
+        var arr = customPersonas
+        arr.append(m)
+        customPersonas = arr
+        return m
+    }
+
+    static func removeCustomPersona(id: String) {
+        customPersonas = customPersonas.filter { $0.id != id }
+    }
 
     /// 把上下文拼成文本块（喂给大模型）
     static func contextText(limit: Int = 30) -> String {

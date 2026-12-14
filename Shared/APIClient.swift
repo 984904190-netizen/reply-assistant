@@ -6,7 +6,7 @@ enum LLMError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noKey: return "未配置 API Key，请在主 App 的「设置」里填写"
+        case .noKey: return "未配置 API Key，请在设置里填写（键盘内点 ⚙️ 也能填）"
         case .http(let s): return "接口错误：\(s.prefix(200))"
         }
     }
@@ -15,31 +15,80 @@ enum LLMError: LocalizedError {
 /// OpenAI 兼容接口客户端（OpenAI / DeepSeek / Kimi / qwen-vl 等均可）
 enum APIClient {
 
-    /// 生成 3 条候选回复（解析模式则返回 [真实含义, 潜台词, 应对建议]）
+    /// 生成 3 条候选回复（解析模式则返回 原话→含义｜应对）
     static func generate(mode: ModeItem, context: String, theirMsg: String, stage: String) async throws -> [String] {
-        let key = SharedStore.apiKey
-        guard !key.isEmpty else { throw LLMError.noKey }
-        let base = SharedStore.apiBase
-        let model = SharedStore.apiModel
-
         let sys = buildPrompt(mode: mode, stage: stage)
         var user = ""
         if !context.isEmpty { user += "聊天上下文：\n\(context)\n\n" }
         user += "输入内容：\(theirMsg.isEmpty ? "（无，请根据上下文主动生成）" : theirMsg)\n当前模式：\(mode.name)"
 
-        var req = URLRequest(url: URL(string: base)!)
-        req.httpMethod = "POST"
-        req.timeoutInterval = 60
-        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
         let body: [String: Any] = [
-            "model": model,
+            "model": SharedStore.apiModel,
             "temperature": 0.9,
             "messages": [
                 ["role": "system", "content": sys],
                 ["role": "user", "content": user]
             ]
         ]
+        return try await post(body: body)
+    }
+
+    /// 💘 丘比特陪练：陪用户练聊天，给出对方可能的 3 种回应 + 应对建议
+    static func practice(context: String, theirMsg: String, stage: String) async throws -> [String] {
+        let stageDesc = PersonaStore.shared.stageDesc[stage] ?? ""
+        let sys = """
+        你是「丘比特聊天陪练」。扮演用户正在聊天的对象，陪用户练习对话。
+        当前阶段：\(stage)（\(stageDesc)）。
+        输出 JSON 数组共 3 条：第1条是对方最可能的回应，第2条是对方另一个可能的回应（语气不同），第3条是给用户的一句具体应对建议。
+        口语化、像真人聊天，不要说明书腔。只输出 JSON 数组。
+        """
+        let user = "聊天上下文：\n\(context)\n\n对方最新一句：\(theirMsg.isEmpty ? "（无，请主动开局）" : theirMsg)"
+        let body: [String: Any] = [
+            "model": SharedStore.apiModel,
+            "temperature": 0.95,
+            "messages": [
+                ["role": "system", "content": sys],
+                ["role": "user", "content": user]
+            ]
+        ]
+        return try await post(body: body)
+    }
+
+    /// 📷 截图分析：图片以 base64 JPEG 发给支持视觉的模型
+    static func analyzeScreenshot(base64: String, stage: String) async throws -> [String] {
+        let stageDesc = PersonaStore.shared.stageDesc[stage] ?? ""
+        let sys = """
+        你是聊天截图分析师。仔细读图里的对话，输出 JSON 数组共 3 条：
+        第1条：对方的态度与好感信号（要具体，指出图里哪句话说明了什么）；
+        第2条：当前聊天的节奏问题（谁在追逐、有没有话题终结、情绪趋势）；
+        第3条：下一步策略 + 一条可以直接复制发送的回复。
+        当前阶段：\(stage)（\(stageDesc)）。口语化、直接给结论。只输出 JSON 数组。
+        """
+        let body: [String: Any] = [
+            "model": SharedStore.apiModel,
+            "temperature": 0.7,
+            "messages": [
+                ["role": "system", "content": sys],
+                ["role": "user", "content": [
+                    ["type": "text", "text": "请分析这张聊天截图，按上面 3 条输出。"],
+                    ["type": "image_url", "image_url": ["url": "data:image/jpeg;base64,\(base64)"]]
+                ]]
+            ]
+        ]
+        return try await post(body: body)
+    }
+
+    /// 统一的 POST + 解析
+    private static func post(body: [String: Any]) async throws -> [String] {
+        let key = SharedStore.apiKey
+        guard !key.isEmpty else { throw LLMError.noKey }
+        guard let url = URL(string: SharedStore.apiBase) else { throw LLMError.http("接口地址无效：\(SharedStore.apiBase)") }
+
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 60
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
 
         let (data, resp) = try await URLSession.shared.data(for: req)
@@ -84,8 +133,8 @@ enum APIClient {
         if let s = t.firstIndex(of: "["), let e = t.lastIndex(of: "]"), s < e {
             t = String(t[s...e])
         }
-        if let arr = try? JSONSerialization.jsonObject(with: Data(t.utf8)) as? [String], arr.count == 3 {
-            return arr
+        if let arr = try? JSONSerialization.jsonObject(with: Data(t.utf8)) as? [String], !arr.isEmpty {
+            return Array(arr.prefix(3))
         }
         // 兜底：按行拆
         let lines = text.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }

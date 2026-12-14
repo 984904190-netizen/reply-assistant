@@ -4,34 +4,57 @@ struct SettingsView: View {
     @State private var apiKey = SharedStore.apiKey
     @State private var apiBase = SharedStore.apiBase
     @State private var apiModel = SharedStore.apiModel
+    @State private var pName = ""
+    @State private var pEm = "🎭"
+    @State private var pDesc = ""
+    @State private var tip = ""
     @Environment(\.presentationMode) private var presentation
 
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("大模型 API（OpenAI 兼容）")) {
-                    SecureField("API Key（只存本机 App Group）", text: $apiKey)
+                Section(header: Text("⚙️ 接入大模型 API")) {
+                    SecureField("API Key（sk-...）", text: $apiKey)
                     TextField("接口地址", text: $apiBase)
                         .autocapitalization(.none).disableAutocorrection(true)
                     TextField("模型名", text: $apiModel)
                         .autocapitalization(.none).disableAutocorrection(true)
-                    Text("示例：\nDeepSeek → https://api.deepseek.com/v1/chat/completions + deepseek-chat\nOpenAI → https://api.openai.com/v1/chat/completions + gpt-4o-mini\n截图分析需选带视觉能力的模型")
+                    Text("OpenAI 兼容接口：OpenAI / DeepSeek / 通义 / Kimi / 本地 Ollama（http://localhost:11434/v1/chat/completions）。截图分析需换成支持视觉的模型（如 gpt-4o-mini / qwen-vl）。不填 Key 运行在演示模式。Key 只存本机。")
+                        .font(.caption2).foregroundColor(.secondary)
+                }
+
+                Section(header: Text("🎭 定制专属人设")) {
+                    TextField("人设名称（如：东北大哥）", text: $pName)
+                    TextField("Emoji 图标", text: $pEm)
+                    TextField("说话风格（越具体越好）", text: $pDesc)
+                    Button("保存人设") {
+                        guard !pName.isEmpty || !pDesc.isEmpty else { return }
+                        _ = SharedStore.addCustomPersona(name: pName, em: pEm, desc: pDesc)
+                        pName = ""; pEm = "🎭"; pDesc = ""
+                        tip = "✅ 已保存，去「🎭 我的」分组里选它"
+                    }
+                    Text("人设保存在本机，出现在「🎭 我的」分组里；键盘内点 ⚙️ 也能加。")
                         .font(.caption2).foregroundColor(.secondary)
                 }
 
                 Section(header: Text("键盘启用步骤（首次必做）")) {
-                    Text("1. 手机「设置 → 通用 → 键盘 → 键盘」\n2. 「添加新键盘」→ 选「嘴替键盘」\n3. 点它 → 打开「允许完全访问」（键盘联网生成回复必需）\n4. 在微信里切到嘴替键盘，选模式点 ✨ 生成")
+                    Text("1. 设置 → 通用 → 键盘 → 键盘\n2. 添加新键盘 → 选「嘴替键盘」\n3. 点它 → 打开「允许完全访问」（联网和读剪贴板必需）\n4. 在微信切到嘴替键盘，选模式，点 ✨ 生成，点「插入」直接发")
                         .font(.footnote)
                 }
 
-                Section(header: Text("iOS 使用须知")) {
-                    Text("• iOS 沙盒拿不到微信聊天内容：对方消息请先复制，再切键盘点 ✨（键盘会从剪贴板读取）\n• 主 App 里的聊天记录会作为上下文共享给键盘（最近30条）\n• 剪贴板内容不会被上传，仅拼进当次生成请求")
+                Section(header: Text("使用须知")) {
+                    Text("• iOS 沙盒拿不到微信聊天内容：对方消息请先复制，再切键盘点 ✨\n• 主 App 里输入的消息会作为上下文给键盘（最近30条）\n• 📷 截图分析：在主 App 选图，或在键盘里先复制图片再点 📷\n• 🧹 清空上下文 / 📋 粘贴剪贴板 / 💘 丘比特陪练 都在键盘底栏")
                         .font(.footnote).foregroundColor(.secondary)
+                }
+
+                if !tip.isEmpty {
+                    Section { Text(tip).font(.footnote).foregroundColor(.green) }
                 }
 
                 Section {
                     Button("清空聊天上下文", role: .destructive) {
                         SharedStore.clearHistory()
+                        tip = "✅ 已清空"
                     }
                 }
             }
@@ -45,6 +68,7 @@ struct SettingsView: View {
                         SharedStore.apiModel = apiModel.trimmingCharacters(in: .whitespaces)
                         presentation.wrappedValue.dismiss()
                     }
+                    .fontWeight(.bold)
                 }
             }
         }
