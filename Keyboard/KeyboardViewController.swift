@@ -1,127 +1,146 @@
 import UIKit
 
-/// 嘴替键盘：模式选择 → 读取剪贴板（对方消息）→ 调大模型生成 3 条 → 直接插入输入框
+/// 嘴替键盘：原型同款黄色主题 + 14 分组模式库 + 🧹📷📋✨🔥💘 全入口
 class KeyboardViewController: UIInputViewController {
 
-    private let db = PersonaStore.shared
     private var curGroupIdx = 0
     private var curMode: ModeItem?
     private var results: [String] = []
     private var showingResults = false
+    private var showingSettings = false
 
     private let container = UIStackView()
     private var heightConstraint: NSLayoutConstraint!
 
-    // MARK: - 布局
+    private let accent = UIColor(red: 0xff/255, green: 0xd6/255, blue: 0x0a/255, alpha: 1)
+    private let pink   = UIColor(red: 0xff/255, green: 0x7a/255, blue: 0xa2/255, alpha: 1)
+    private let kbBg   = UIColor(red: 0xdc/255, green: 0xdf/255, blue: 0xe3/255, alpha: 1)
+
+    private var groups: [ModeGroup] { PersonaStore.allGroups() }
+    private var stage: String { SharedStore.stage }
+
+    // MARK: - 生命周期
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        // 兜底：某些 host App（备忘录/短信）在输入法切换时会读取键盘主语言，
-        // 缺失会让 iOS 的听写语言查询抛出 "key cannot be nil" 并闪退。
+        // iOS 27 备忘录/短信切换键盘时会查询键盘主语言，缺失会抛 "key cannot be nil" 闪退
         primaryLanguage = "zh-Hans"
-        curMode = db.groups.first?.modes.first
+        curMode = groups.first?.modes.first
         setupUI()
     }
 
     private func setupUI() {
+        view.backgroundColor = kbBg
         container.axis = .vertical
         container.spacing = 6
         container.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(container)
-        heightConstraint = view.heightAnchor.constraint(equalToConstant: 300)
+
+        heightConstraint = view.heightAnchor.constraint(equalToConstant: 380)
+        heightConstraint.priority = UILayoutPriority(999)
         NSLayoutConstraint.activate([
-            container.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
-            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
-            container.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -8),
+            container.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 6),
+            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 6),
+            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -6),
+            container.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -6),
             heightConstraint
         ])
-        renderHeader()
-        renderGroupTabs()
-        renderModes()
+        render()
     }
 
-    private func auxButton(_ title: String, action: Selector) -> UIButton {
+    // MARK: - 整体渲染
+
+    private func render() {
+        container.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        container.addArrangedSubview(makeTopBar())
+
+        if showingSettings {
+            container.addArrangedSubview(makeSettings())
+        } else if showingResults {
+            container.addArrangedSubview(makeResults())
+        } else {
+            container.addArrangedSubview(makeTabs())
+            container.addArrangedSubview(makeGrid())
+            container.addArrangedSubview(makeStageRow())
+        }
+        container.addArrangedSubview(makeActions())
+    }
+
+    private func button(_ title: String, action: Selector, tag: Int = 0) -> UIButton {
         let b = UIButton(type: .system)
         b.setTitle(title, for: .normal)
-        b.titleLabel?.font = .systemFont(ofSize: 14, weight: .medium)
-        b.backgroundColor = .secondarySystemBackground
-        b.layer.cornerRadius = 8
+        b.tag = tag
+        b.titleLabel?.font = .systemFont(ofSize: 13, weight: .medium)
+        b.backgroundColor = UIColor.white.withAlphaComponent(0.85)
+        b.setTitleColor(UIColor(red: 0.1, green: 0.1, blue: 0.1, alpha: 1), for: .normal)
+        b.layer.cornerRadius = 9
+        b.layer.borderColor = UIColor(red: 0.82, green: 0.83, blue: 0.85, alpha: 1).cgColor
+        b.layer.borderWidth = 1
         b.addTarget(self, action: action, for: .touchUpInside)
         return b
     }
 
-    /// 顶栏：切键盘 | 当前模式 | 🔥 | ✨ | 完成
-    private func renderHeader() {
+    private func makeTopBar() -> UIView {
         let row = UIStackView()
         row.axis = .horizontal
-        row.spacing = 8
-        row.distribution = .fill
-
+        row.spacing = 6
         if needsInputModeSwitchKey {
-            row.addArrangedSubview(auxButton("🌐", action: #selector(tapGlobe)))
+            let globe = button("🌐", action: #selector(tapGlobe))
+            globe.widthAnchor.constraint(equalToConstant: 36).isActive = true
+            row.addArrangedSubview(globe)
         }
-        let modeBtn = auxButton(curMode.map { "\($0.em) \($0.name)" } ?? "选模式", action: #selector(tapModeToggle))
-        modeBtn.titleLabel?.font = .systemFont(ofSize: 15, weight: .semibold)
-        row.addArrangedSubview(modeBtn)
-
-        row.addArrangedSubview(auxButton("📖", action: #selector(tapContext)))
-        row.addArrangedSubview(auxButton("⚙️", action: #selector(tapSettings)))
-        row.addArrangedSubview(auxButton("🔥", action: #selector(tapProactive)))
-        let gen = auxButton("✨ 生成", action: #selector(tapGenerate))
-        gen.backgroundColor = .systemBlue
-        gen.setTitleColor(.white, for: .normal)
-        gen.contentEdgeInsets = UIEdgeInsets(top: 6, left: 14, bottom: 6, right: 14)
-        row.addArrangedSubview(gen)
-        row.addArrangedSubview(auxButton("完成", action: #selector(tapDone)))
-
-        let wrap = UIStackView(arrangedSubviews: [row])
-        wrap.axis = .vertical
-        container.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        container.addArrangedSubview(wrap)
+        let mode = button(curMode.map { "\($0.em) \($0.name)" } ?? "选模式", action: #selector(tapModeToggle))
+        mode.titleLabel?.font = .systemFont(ofSize: 14, weight: .semibold)
+        row.addArrangedSubview(mode)
+        let diag = button("📖", action: #selector(tapContext))
+        diag.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        row.addArrangedSubview(diag)
+        let gear = button("⚙️", action: #selector(tapSettings))
+        gear.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        row.addArrangedSubview(gear)
+        let done = button("完成", action: #selector(tapDone))
+        done.widthAnchor.constraint(equalToConstant: 52).isActive = true
+        row.addArrangedSubview(done)
+        return row
     }
 
-    private func renderGroupTabs() {
-        guard !showingResults else { return }
+    private func makeTabs() -> UIView {
         let scroll = UIScrollView()
         scroll.showsHorizontalScrollIndicator = false
         let row = UIStackView()
         row.axis = .horizontal
-        row.spacing = 8
-        for (idx, g) in db.groups.enumerated() {
-            let b = UIButton(type: .system)
-            b.setTitle(g.name, for: .normal)
-            b.titleLabel?.font = .systemFont(ofSize: 12)
-            b.contentEdgeInsets = UIEdgeInsets(top: 4, left: 10, bottom: 4, right: 10)
-            b.layer.cornerRadius = 12
-            b.backgroundColor = idx == curGroupIdx ? .systemBlue : .secondarySystemBackground
-            b.setTitleColor(idx == curGroupIdx ? .white : .label, for: .normal)
-            b.addAction(UIAction { [weak self] _ in
-                self?.curGroupIdx = idx
-                self?.showingResults = false
-                self?.renderGroupTabs()
-                self?.renderModes()
-            }, for: .touchUpInside)
+        row.spacing = 6
+        row.translatesAutoresizingMaskIntoConstraints = false
+        for (idx, g) in groups.enumerated() {
+            let b = button(g.name, action: #selector(tapGroup(_:)), tag: idx)
+            if idx == curGroupIdx {
+                b.backgroundColor = accent
+                b.titleLabel?.font = .boldSystemFont(ofSize: 13)
+                b.layer.borderColor = UIColor(red: 0.9, green: 0.72, blue: 0, alpha: 1).cgColor
+            }
+            b.heightAnchor.constraint(equalToConstant: 30).isActive = true
             row.addArrangedSubview(b)
         }
         scroll.addSubview(row)
-        row.frame = CGRect(x: 0, y: 0, width: 1200, height: 30)
-        scroll.contentSize = CGSize(width: 1200, height: 30)
-        container.addArrangedSubview(scroll)
-        scroll.heightAnchor.constraint(equalToConstant: 30).isActive = true
+        NSLayoutConstraint.activate([
+            row.topAnchor.constraint(equalTo: scroll.topAnchor),
+            row.bottomAnchor.constraint(equalTo: scroll.bottomAnchor),
+            row.leadingAnchor.constraint(equalTo: scroll.leadingAnchor),
+            row.trailingAnchor.constraint(equalTo: scroll.trailingAnchor),
+            row.heightAnchor.constraint(equalToConstant: 30),
+            scroll.heightAnchor.constraint(equalToConstant: 30)
+        ])
+        return scroll
     }
 
-    /// 模式宫格 或 结果列表
-    private func renderModes() {
-        guard !showingResults else { renderResults(); return }
-        guard let group = db.groups.indices.contains(curGroupIdx) ? db.groups[curGroupIdx] : nil else { return }
-
+    private func makeGrid() -> UIView {
         let grid = UIStackView()
         grid.axis = .vertical
         grid.spacing = 6
+        let modes = groups.indices.contains(curGroupIdx) ? groups[curGroupIdx].modes : []
         var row: UIStackView?
-        for (i, m) in group.modes.enumerated() {
-            if i % 5 == 0 {
+        for (i, m) in modes.enumerated() {
+            if i % 4 == 0 {
                 let r = UIStackView()
                 r.axis = .horizontal
                 r.spacing = 6
@@ -129,89 +148,129 @@ class KeyboardViewController: UIInputViewController {
                 grid.addArrangedSubview(r)
                 row = r
             }
-            let b = UIButton(type: .system)
-            b.setTitle("\(m.em)\(m.name)", for: .normal)
-            b.titleLabel?.font = .systemFont(ofSize: 12)
-            b.backgroundColor = curMode?.id == m.id ? .systemBlue : .secondarySystemBackground
-            b.setTitleColor(curMode?.id == m.id ? .white : .label, for: .normal)
-            b.layer.cornerRadius = 8
-            b.addAction(UIAction { [weak self] _ in
-                self?.curMode = m
-                self?.renderHeader()
-                self?.renderModes()
-            }, for: .touchUpInside)
+            let b = button("\(m.em)\n\(m.name)", action: #selector(tapMode(_:)))
+            b.titleLabel?.numberOfLines = 2
+            b.titleLabel?.font = .systemFont(ofSize: 11)
+            b.heightAnchor.constraint(equalToConstant: 42).isActive = true
+            if curMode?.id == m.id {
+                b.backgroundColor = accent
+                b.titleLabel?.font = .boldSystemFont(ofSize: 11)
+            }
+            b.accessibilityIdentifier = "mode:\(m.id)"
             row?.addArrangedSubview(b)
         }
-        if let r = row { while r.arrangedSubviews.count < 5 { r.addArrangedSubview(UIView()) } }
-
-        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
-        container.addArrangedSubview(grid)
-
-        if hasFullAccess == false {
-            let hint = UILabel()
-            hint.text = "⚠️ 未开「允许完全访问」：无法联网生成和读取剪贴板（设置→键盘→嘴替键盘）"
-            hint.font = .systemFont(ofSize: 11)
-            hint.textColor = .systemOrange
-            hint.numberOfLines = 2
-            container.addArrangedSubview(hint)
-        }
+        if let r = row { while r.arrangedSubviews.count < 4 { r.addArrangedSubview(UIView()) } }
+        return grid
     }
 
-    /// 结果列表：点条目直接插入输入框
-    private func renderResults() {
-        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
+    private func makeStageRow() -> UIView {
+        let scroll = UIScrollView()
+        scroll.showsHorizontalScrollIndicator = false
+        let row = UIStackView()
+        row.axis = .horizontal
+        row.spacing = 6
+        row.translatesAutoresizingMaskIntoConstraints = false
+        for s in PersonaStore.shared.stages {
+            let b = button(s, action: #selector(tapStage(_:)))
+            if s == stage {
+                b.backgroundColor = pink
+                b.setTitleColor(.white, for: .normal)
+                b.layer.borderColor = UIColor(red: 1, green: 0.36, blue: 0.54, alpha: 1).cgColor
+            }
+            b.heightAnchor.constraint(equalToConstant: 28).isActive = true
+            row.addArrangedSubview(b)
+        }
+        scroll.addSubview(row)
+        NSLayoutConstraint.activate([
+            row.topAnchor.constraint(equalTo: scroll.topAnchor),
+            row.bottomAnchor.constraint(equalTo: scroll.bottomAnchor),
+            row.leadingAnchor.constraint(equalTo: scroll.leadingAnchor),
+            row.trailingAnchor.constraint(equalTo: scroll.trailingAnchor),
+            row.heightAnchor.constraint(equalToConstant: 28),
+            scroll.heightAnchor.constraint(equalToConstant: 28)
+        ])
+        return scroll
+    }
+
+    private func makeActions() -> UIView {
+        let row = UIStackView()
+        row.axis = .horizontal
+        row.spacing = 6
+        for (t, a) in [("🧹", #selector(tapClear)), ("📷", #selector(tapScreenshot)), ("📋", #selector(tapPaste))] {
+            let b = button(t, action: a)
+            b.titleLabel?.font = .systemFont(ofSize: 18)
+            b.widthAnchor.constraint(equalToConstant: 40).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 44).isActive = true
+            row.addArrangedSubview(b)
+        }
+        let gen = button("✨ 生成回复", action: #selector(tapGenerate))
+        gen.backgroundColor = accent
+        gen.titleLabel?.font = .boldSystemFont(ofSize: 15)
+        gen.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        row.addArrangedSubview(gen)
+        for (t, a) in [("🔥", #selector(tapProactive)), ("💘", #selector(tapPractice))] {
+            let b = button(t, action: a)
+            b.backgroundColor = UIColor(red: 1, green: 0.82, blue: 0.86, alpha: 1)
+            b.titleLabel?.font = .systemFont(ofSize: 18)
+            b.widthAnchor.constraint(equalToConstant: 40).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 44).isActive = true
+            row.addArrangedSubview(b)
+        }
+        return row
+    }
+
+    private func makeResults() -> UIView {
+        let box = UIStackView()
+        box.axis = .vertical
+        box.spacing = 6
+        let hint = UILabel()
+        hint.text = results.isEmpty ? "点顶部模式名返回模式列表" : "点「插入」直接发到输入框"
+        hint.font = .systemFont(ofSize: 10)
+        hint.textColor = .gray
+        box.addArrangedSubview(hint)
+
         for (i, r) in results.enumerated() {
-            let row = UIStackView()
-            row.axis = .horizontal
-            row.spacing = 8
-            let label = UILabel()
-            label.text = "\(i + 1). \(r)"
-            label.font = .systemFont(ofSize: 13)
-            label.numberOfLines = 3
-            row.addArrangedSubview(label)
-            let btn = UIButton(type: .system)
-            btn.setTitle("插入", for: .normal)
-            btn.titleLabel?.font = .boldSystemFont(ofSize: 12)
-            btn.addAction(UIAction { [weak self] _ in
-                self?.textDocumentProxy.insertText(r)
-                SharedStore.appendHistory(role: "me", text: r)
-                self?.showingResults = false
-                self?.renderGroupTabs()
-                self?.renderModes()
-            }, for: .touchUpInside)
-            row.addArrangedSubview(btn)
             let wrap = UIView()
-            wrap.backgroundColor = .secondarySystemBackground
-            wrap.layer.cornerRadius = 8
-            row.translatesAutoresizingMaskIntoConstraints = false
-            wrap.addSubview(row)
+            wrap.backgroundColor = .white
+            wrap.layer.cornerRadius = 10
+            let lab = UILabel()
+            lab.text = r
+            lab.font = .systemFont(ofSize: 12)
+            lab.numberOfLines = 4
+            lab.translatesAutoresizingMaskIntoConstraints = false
+            let ins = button("插入", action: #selector(tapInsert(_:)))
+            ins.tag = i
+            ins.translatesAutoresizingMaskIntoConstraints = false
+            ins.backgroundColor = accent
+            ins.titleLabel?.font = .boldSystemFont(ofSize: 11)
+            ins.widthAnchor.constraint(equalToConstant: 46).isActive = true
+            wrap.addSubview(lab)
+            wrap.addSubview(ins)
             NSLayoutConstraint.activate([
-                row.topAnchor.constraint(equalTo: wrap.topAnchor, constant: 6),
-                row.bottomAnchor.constraint(equalTo: wrap.bottomAnchor, constant: -6),
-                row.leadingAnchor.constraint(equalTo: wrap.leadingAnchor, constant: 10),
-                row.trailingAnchor.constraint(equalTo: wrap.trailingAnchor, constant: -10)
+                lab.topAnchor.constraint(equalTo: wrap.topAnchor, constant: 8),
+                lab.leadingAnchor.constraint(equalTo: wrap.leadingAnchor, constant: 10),
+                lab.bottomAnchor.constraint(equalTo: wrap.bottomAnchor, constant: -8),
+                ins.topAnchor.constraint(equalTo: wrap.topAnchor, constant: 8),
+                ins.trailingAnchor.constraint(equalTo: wrap.trailingAnchor, constant: -8),
+                ins.bottomAnchor.constraint(equalTo: wrap.bottomAnchor, constant: -8),
+                lab.trailingAnchor.constraint(equalTo: ins.leadingAnchor, constant: -6)
             ])
-            container.addArrangedSubview(wrap)
+            box.addArrangedSubview(wrap)
         }
+        return box
     }
 
-    // MARK: - 动作
+    private func makeSettings() -> UIView {
+        let box = UIStackView()
+        box.axis = .vertical
+        box.spacing = 6
 
-    @objc private func tapGlobe() { advanceToNextInputMode() }
+        let title = UILabel()
+        title.text = "⚙️ 键盘设置（本机保存，自签可用）"
+        title.font = .boldSystemFont(ofSize: 12)
+        box.addArrangedSubview(title)
 
-    @objc private func tapModeToggle() {
-        showingResults = false
-        renderGroupTabs()
-        renderModes()
-    }
-
-    @objc private func tapDone() { dismissKeyboard() }
-
-    /// ⚙️ 键盘内设置：自签环境下不依赖主 App/App Group，键盘自己配 API Key
-    @objc private func tapSettings() {
-        showingResults = true
-        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
-        let makeField: (String, String, Bool) -> UITextField = { text, ph, secure in
+        func field(_ text: String, _ ph: String, _ secure: Bool, _ tag: Int) -> UITextField {
             let tf = UITextField()
             tf.text = text
             tf.placeholder = ph
@@ -220,102 +279,216 @@ class KeyboardViewController: UIInputViewController {
             tf.isSecureTextEntry = secure
             tf.autocapitalizationType = .none
             tf.autocorrectionType = .no
+            tf.tag = tag
+            tf.heightAnchor.constraint(equalToConstant: 30).isActive = true
             return tf
         }
-        let keyField = makeField(SharedStore.apiKey, "API Key（DeepSeek: sk-...）", true)
-        let modelField = makeField(SharedStore.apiModel, "模型名（deepseek-chat）", false)
-        let baseField = makeField(SharedStore.apiBase, "接口地址", false)
-        let title = UILabel()
-        title.text = "键盘设置（保存后直接用，无需主App）"
-        title.font = .boldSystemFont(ofSize: 12)
-        let save = auxButton("保存设置 ✅", action: #selector(saveKeyboardSettings))
-        save.tag = 100
-        container.addArrangedSubview(title)
-        container.addArrangedSubview(keyField)
-        container.addArrangedSubview(modelField)
-        container.addArrangedSubview(baseField)
-        container.addArrangedSubview(save)
-        // 用 tag 暂存三个输入框引用
-        keyField.tag = 101; modelField.tag = 102; baseField.tag = 103
+        box.addArrangedSubview(field(SharedStore.apiKey, "API Key（sk-...）", true, 101))
+        box.addArrangedSubview(field(SharedStore.apiModel, "模型名（gpt-4o-mini / qwen-vl）", false, 102))
+        box.addArrangedSubview(field(SharedStore.apiBase, "OpenAI 兼容接口地址", false, 103))
+
+        let title2 = UILabel()
+        title2.text = "🎭 定制人设（加入「🎭 我的」分组）"
+        title2.font = .boldSystemFont(ofSize: 12)
+        box.addArrangedSubview(title2)
+        box.addArrangedSubview(field("", "人设名称", false, 201))
+        box.addArrangedSubview(field("", "Emoji（如 🎭）", false, 202))
+        box.addArrangedSubview(field("", "说话风格描述", false, 203))
+
+        let row = UIStackView()
+        row.axis = .horizontal
+        row.spacing = 6
+        let save = button("保存设置 ✅", action: #selector(saveKeyboardSettings))
+        save.backgroundColor = accent
+        save.titleLabel?.font = .boldSystemFont(ofSize: 12)
+        let back = button("返回", action: #selector(backFromSettings))
+        row.addArrangedSubview(save)
+        row.addArrangedSubview(back)
+        box.addArrangedSubview(row)
+
         let hint = UILabel()
-        hint.text = "不填 Key 也能用（内置演示文案）。DeepSeek 最省钱。"
-        hint.font = .systemFont(ofSize: 10); hint.textColor = .gray
-        container.addArrangedSubview(hint)
+        hint.text = "不填 Key 也能用（内置演示）；📷 截图需支持视觉的模型。"
+        hint.font = .systemFont(ofSize: 10)
+        hint.textColor = .gray
+        box.addArrangedSubview(hint)
+        return box
+    }
+
+    // MARK: - 动作
+
+    @objc private func tapGlobe() { advanceToNextInputMode() }
+    @objc private func tapDone() { dismissKeyboard() }
+
+    @objc private func tapModeToggle() {
+        showingResults = false
+        showingSettings = false
+        render()
+    }
+
+    @objc private func tapGroup(_ sender: UIButton) {
+        curGroupIdx = sender.tag
+        if groups.indices.contains(curGroupIdx) { curMode = groups[curGroupIdx].modes.first }
+        showingResults = false
+        showingSettings = false
+        render()
+    }
+
+    @objc private func tapMode(_ sender: UIButton) {
+        guard let id = sender.accessibilityIdentifier?.replacingOccurrences(of: "mode:", with: ""),
+              let m = PersonaStore.mode(id: id) else { return }
+        curMode = m
+        showingResults = false
+        showingSettings = false
+        render()
+    }
+
+    @objc private func tapStage(_ sender: UIButton) {
+        guard let title = sender.currentTitle else { return }
+        SharedStore.stage = title
+        render()
+    }
+
+    @objc private func tapClear() {
+        SharedStore.clearHistory()
+        results = []
+        showingResults = false
+        showToast("🧹 已清空上下文和结果")
+    }
+
+    @objc private func tapPaste() {
+        guard hasFullAccess else { return showToast("❌ 请先打开「允许完全访问」") }
+        let s = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !s.isEmpty else { return showToast("📋 剪贴板没有文字") }
+        SharedStore.appendHistory(role: "them", text: s)
+        showToast("📋 已把剪贴板文字加入上下文，点 ✨ 生成")
+    }
+
+    @objc private func tapScreenshot() {
+        guard hasFullAccess else { return showToast("❌ 截图分析需要打开「允许完全访问」") }
+        guard let img = UIPasteboard.general.image else {
+            return showToast("📷 请先复制一张聊天截图，或到主 App 点 📷 选图")
+        }
+        let resized = resize(img, maxSide: 1024)
+        guard let data = resized.jpegData(compressionQuality: 0.7) else { return showToast("📷 图片处理失败") }
+        runTask(label: "📷 截图分析中…") {
+            try await APIClient.analyzeScreenshot(base64: data.base64EncodedString(), stage: self.stage)
+        }
+    }
+
+    @objc private func tapGenerate() {
+        let clip = hasFullAccess ? (UIPasteboard.general.string ?? "") : ""
+        generate(theirMsg: clip)
+    }
+
+    @objc private func tapProactive() { generate(theirMsg: "") }
+
+    @objc private func tapPractice() {
+        runTask(label: "💘 陪练中…") {
+            try await APIClient.practice(context: SharedStore.contextText(limit: 8),
+                                         theirMsg: UIPasteboard.general.string ?? "",
+                                         stage: self.stage)
+        }
+    }
+
+    @objc private func tapInsert(_ sender: UIButton) {
+        guard sender.tag < results.count else { return }
+        let text = results[sender.tag]
+        textDocumentProxy.insertText(text)
+        SharedStore.appendHistory(role: "me", text: text)
+        showingResults = false
+        render()
+    }
+
+    @objc private func tapSettings() {
+        showingSettings = true
+        showingResults = false
+        render()
+    }
+
+    @objc private func backFromSettings() {
+        showingSettings = false
+        render()
     }
 
     @objc private func saveKeyboardSettings() {
-        func field(_ tag: Int) -> UITextField? { container.viewWithTag(tag) as? UITextField }
-        SharedStore.apiKey = field(101)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
-        SharedStore.apiModel = field(102)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
-        let base = field(103)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
-        SharedStore.apiBase = base.isEmpty ? "https://api.openai.com/v1/chat/completions" : base
+        func f(_ tag: Int) -> String { (container.viewWithTag(tag) as? UITextField)?.text?.trimmingCharacters(in: .whitespaces) ?? "" }
+        SharedStore.apiKey = f(101)
+        SharedStore.apiModel = f(102).isEmpty ? "gpt-4o-mini" : f(102)
+        SharedStore.apiBase = f(103).isEmpty ? "https://api.openai.com/v1/chat/completions" : f(103)
+
+        let name = f(201), em = f(202), desc = f(203)
+        if !name.isEmpty || !desc.isEmpty {
+            _ = SharedStore.addCustomPersona(name: name, em: em, desc: desc)
+            curGroupIdx = groups.count - 1
+            if groups.indices.contains(curGroupIdx) { curMode = groups[curGroupIdx].modes.last }
+        }
+        showingSettings = false
         showingResults = false
-        renderGroupTabs(); renderModes()
-        let ok = UILabel()
-        ok.text = "✅ 已保存到键盘本机"
-        ok.font = .systemFont(ofSize: 11); ok.textColor = .systemGreen
-        container.addArrangedSubview(ok)
+        showToast("✅ 已保存（人设已加入 🎭 我的）")
     }
 
-    /// 📖 上下文诊断：现在显示键盘自己的状态（自签版不依赖 App Group）
     @objc private func tapContext() {
         let msgs = SharedStore.historyMessages()
-        let context = SharedStore.contextText(limit: 8)
         let keyOn = !SharedStore.apiKey.isEmpty
         let text = """
-        键盘自检（自签兼容版）
-        ✅ 键盘已加载，界面正常显示
-        \(keyOn ? "✅ API Key 已配置（键盘内 ⚙️ 设置）" : "⚠️ 未配置 API Key（点 ⚙️ 填写，或用内置演示文案）")
-        \(hasFullAccess ? "✅ 完全访问已开（可联网+读剪贴板）" : "❌ 完全访问未开：请到 设置→键盘→嘴替键盘 打开")
-        本机上下文 \(msgs.count) 条\(context.isEmpty ? "" : "：\n" + context)
+        键盘自检（原型同款版）
+        ✅ 键盘已加载 · 分组 \(groups.count) 个
+        \(keyOn ? "✅ API Key 已配置" : "⚠️ 未配置 Key（点 ⚙️ 填，或用演示文案）")
+        \(hasFullAccess ? "✅ 完全访问已开" : "❌ 完全访问未开：设置→键盘→嘴替键盘 打开")
+        本机上下文 \(msgs.count) 条
         """
+        results = [text]
         showingResults = true
-        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
-        let tv = UITextView()
-        tv.text = text
-        tv.font = .systemFont(ofSize: 12)
-        tv.isEditable = false
-        tv.backgroundColor = .secondarySystemBackground
-        tv.layer.cornerRadius = 8
-        tv.heightAnchor.constraint(equalToConstant: 170).isActive = true
-        container.addArrangedSubview(tv)
-        let hint = UILabel()
-        hint.text = "点顶部模式名返回模式列表"
-        hint.font = .systemFont(ofSize: 11)
-        hint.textColor = .gray
-        container.addArrangedSubview(hint)
+        showingSettings = false
+        render()
     }
 
-    @objc private func tapProactive() { generate(theirMsg: "", proactive: true) }
+    // MARK: - 生成
 
-    @objc private func tapGenerate() {
-        // 对标心动嘴替「键盘内分析」：从剪贴板拿对方刚发的消息
-        let clip = hasFullAccess ? (UIPasteboard.general.string ?? "") : ""
-        generate(theirMsg: clip, proactive: false)
-    }
-
-    private func generate(theirMsg: String, proactive: Bool) {
+    private func generate(theirMsg: String) {
         guard let mode = curMode else { return }
-        showingResults = true
-        results = ["⏳ 生成中，请稍候…"]
-        renderResults()
-
-        let context = SharedStore.contextText(limit: 30)
-        let stage = SharedStore.stage
-        Task { [weak self] in
-            guard let self else { return }
-            do {
-                let replies: [String]
-                if SharedStore.apiKey.isEmpty {
-                    replies = db.demos[mode.id] ?? db.genericDemo
-                } else {
-                    replies = try await APIClient.generate(mode: mode, context: context, theirMsg: theirMsg, stage: stage)
-                }
-                self.results = replies
-            } catch {
-                self.results = ["❌ \(error.localizedDescription)"]
+        runTask(label: "⏳ 生成中…") {
+            let context = SharedStore.contextText(limit: 30)
+            if SharedStore.apiKey.isEmpty {
+                let pool = PersonaStore.shared.demos[mode.id] ?? PersonaStore.shared.genericDemo
+                return pool.isEmpty ? ["⚠️ 演示库为空，请点 ⚙️ 配置 API Key"] : Array(pool.prefix(3))
             }
-            self.renderResults()
+            return try await APIClient.generate(mode: mode, context: context,
+                                                theirMsg: theirMsg, stage: self.stage)
+        }
+    }
+
+    private func runTask(label: String, work: @escaping () async throws -> [String]) {
+        results = [label]
+        showingResults = true
+        showingSettings = false
+        render()
+        Task {
+            do {
+                let r = try await work()
+                await MainActor.run { self.results = r; self.render() }
+            } catch {
+                await MainActor.run { self.results = ["❌ \(error.localizedDescription)"]; self.render() }
+            }
+        }
+    }
+
+    private func showToast(_ text: String) {
+        results = [text]
+        showingResults = true
+        showingSettings = false
+        render()
+    }
+
+    private func resize(_ image: UIImage, maxSide: CGFloat) -> UIImage {
+        let size = image.size
+        let scale = min(1, maxSide / max(size.width, size.height))
+        guard scale < 1 else { return image }
+        let target = CGSize(width: size.width * scale, height: size.height * scale)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: target))
         }
     }
 }
