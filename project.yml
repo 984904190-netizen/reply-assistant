@@ -23,6 +23,9 @@ targets:
     sources:
       - path: App
       - path: Shared
+        excludes:
+          # 拼音库只给键盘扩展用，主 App 不打包（省 ~1.1MB）
+          - "PinyinDB.json"
     dependencies:
       - target: KeyboardExt
     info:

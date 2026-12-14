@@ -8,6 +8,13 @@ class KeyboardViewController: UIInputViewController {
     private var results: [String] = []
     private var showingResults = false
     private var showingSettings = false
+    private var showingTyping = false          // 全拼输入面板
+    private lazy var typingPanel: TypingPanel = {
+        let p = TypingPanel()
+        p.translatesAutoresizingMaskIntoConstraints = false
+        p.onAction = { [weak self] act in self?.handleTyping(act) }
+        return p
+    }()
 
     private let container = UIStackView()
     private var heightConstraint: NSLayoutConstraint!
@@ -45,7 +52,25 @@ class KeyboardViewController: UIInputViewController {
             container.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -6),
             heightConstraint
         ])
+        typingPanel.translatesAutoresizingMaskIntoConstraints = false
+        typingPanel.onAction = { [weak self] act in self?.handleTyping(act) }
         render()
+    }
+
+    private func handleTyping(_ act: TypingPanel.Action) {
+        switch act {
+        case .insertText(let t):
+            textDocumentProxy.insertText(t)
+        case .deleteBackward:
+            textDocumentProxy.deleteBackward()
+        case .newline:
+            textDocumentProxy.insertText("\n")
+        case .switchToModes:
+            showingTyping = false
+            render()
+        case .toggleChinese:
+            break
+        }
     }
 
     // MARK: - 整体渲染
@@ -54,7 +79,9 @@ class KeyboardViewController: UIInputViewController {
         container.arrangedSubviews.forEach { $0.removeFromSuperview() }
         container.addArrangedSubview(makeTopBar())
 
-        if showingSettings {
+        if showingTyping {
+            container.addArrangedSubview(typingPanel)
+        } else if showingSettings {
             container.addArrangedSubview(makeSettings())
         } else if showingResults {
             container.addArrangedSubview(makeResults())
@@ -62,8 +89,15 @@ class KeyboardViewController: UIInputViewController {
             container.addArrangedSubview(makeTabs())
             container.addArrangedSubview(makeGrid())
             container.addArrangedSubview(makeStageRow())
+            container.addArrangedSubview(makeActions())
         }
-        container.addArrangedSubview(makeActions())
+        updateHeight()
+    }
+
+    /// 打字面板比模式面板需要更多纵向空间（候选条 + 4 行字母键）。
+    private func updateHeight() {
+        let h: CGFloat = showingTyping ? 344 : 380
+        heightConstraint.constant = h
     }
 
     private func button(_ title: String, action: Selector, tag: Int = 0) -> UIButton {
@@ -95,6 +129,10 @@ class KeyboardViewController: UIInputViewController {
         let diag = button("📖", action: #selector(tapContext))
         diag.widthAnchor.constraint(equalToConstant: 36).isActive = true
         row.addArrangedSubview(diag)
+        let kb = button(showingTyping ? "😎" : "⌨️", action: #selector(tapTypingToggle))
+        kb.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        kb.accessibilityIdentifier = "typingToggle"
+        row.addArrangedSubview(kb)
         let gear = button("⚙️", action: #selector(tapSettings))
         gear.widthAnchor.constraint(equalToConstant: 36).isActive = true
         row.addArrangedSubview(gear)
@@ -216,6 +254,13 @@ class KeyboardViewController: UIInputViewController {
             b.heightAnchor.constraint(equalToConstant: 44).isActive = true
             row.addArrangedSubview(b)
         }
+        // ⌨️ 打字：切到全拼输入面板
+        let type = button("⌨️", action: #selector(tapTypingToggle))
+        type.accessibilityIdentifier = "openTyping"
+        type.titleLabel?.font = .systemFont(ofSize: 18)
+        type.widthAnchor.constraint(equalToConstant: 40).isActive = true
+        type.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        row.addArrangedSubview(type)
         return row
     }
 
@@ -318,6 +363,16 @@ class KeyboardViewController: UIInputViewController {
 
     @objc private func tapGlobe() { advanceToNextInputMode() }
     @objc private func tapDone() { dismissKeyboard() }
+
+    @objc private func tapTypingToggle() {
+        showingTyping.toggle()
+        showingResults = false
+        showingSettings = false
+        if showingTyping {
+            typingPanel.warmUp()      // 提前加载拼音库，避免首次按键卡顿
+        }
+        render()
+    }
 
     @objc private func tapModeToggle() {
         showingResults = false
