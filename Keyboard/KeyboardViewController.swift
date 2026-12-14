@@ -63,6 +63,7 @@ class KeyboardViewController: UIInputViewController {
         row.addArrangedSubview(modeBtn)
 
         row.addArrangedSubview(auxButton("📖", action: #selector(tapContext)))
+        row.addArrangedSubview(auxButton("⚙️", action: #selector(tapSettings)))
         row.addArrangedSubview(auxButton("🔥", action: #selector(tapProactive)))
         let gen = auxButton("✨ 生成", action: #selector(tapGenerate))
         gen.backgroundColor = .systemBlue
@@ -203,16 +204,68 @@ class KeyboardViewController: UIInputViewController {
 
     @objc private func tapDone() { dismissKeyboard() }
 
-    /// 📖 上下文诊断：直接显示从主 App 读到的聊天记录，用于验证 App Group 签名是否生效
+    /// ⚙️ 键盘内设置：自签环境下不依赖主 App/App Group，键盘自己配 API Key
+    @objc private func tapSettings() {
+        showingResults = true
+        container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
+        let makeField: (String, String, Bool) -> UITextField = { text, ph, secure in
+            let tf = UITextField()
+            tf.text = text
+            tf.placeholder = ph
+            tf.font = .systemFont(ofSize: 12)
+            tf.borderStyle = .roundedRect
+            tf.isSecureTextEntry = secure
+            tf.autocapitalizationType = .none
+            tf.autocorrectionType = .no
+            return tf
+        }
+        let keyField = makeField(SharedStore.apiKey, "API Key（DeepSeek: sk-...）", true)
+        let modelField = makeField(SharedStore.apiModel, "模型名（deepseek-chat）", false)
+        let baseField = makeField(SharedStore.apiBase, "接口地址", false)
+        let title = UILabel()
+        title.text = "键盘设置（保存后直接用，无需主App）"
+        title.font = .boldSystemFont(ofSize: 12)
+        let save = auxButton("保存设置 ✅", action: #selector(saveKeyboardSettings))
+        save.tag = 100
+        container.addArrangedSubview(title)
+        container.addArrangedSubview(keyField)
+        container.addArrangedSubview(modelField)
+        container.addArrangedSubview(baseField)
+        container.addArrangedSubview(save)
+        // 用 tag 暂存三个输入框引用
+        keyField.tag = 101; modelField.tag = 102; baseField.tag = 103
+        let hint = UILabel()
+        hint.text = "不填 Key 也能用（内置演示文案）。DeepSeek 最省钱。"
+        hint.font = .systemFont(ofSize: 10); hint.textColor = .gray
+        container.addArrangedSubview(hint)
+    }
+
+    @objc private func saveKeyboardSettings() {
+        func field(_ tag: Int) -> UITextField? { container.viewWithTag(tag) as? UITextField }
+        SharedStore.apiKey = field(101)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
+        SharedStore.apiModel = field(102)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
+        let base = field(103)?.text?.trimmingCharacters(in: .whitespaces) ?? ""
+        SharedStore.apiBase = base.isEmpty ? "https://api.openai.com/v1/chat/completions" : base
+        showingResults = false
+        renderGroupTabs(); renderModes()
+        let ok = UILabel()
+        ok.text = "✅ 已保存到键盘本机"
+        ok.font = .systemFont(ofSize: 11); ok.textColor = .systemGreen
+        container.addArrangedSubview(ok)
+    }
+
+    /// 📖 上下文诊断：现在显示键盘自己的状态（自签版不依赖 App Group）
     @objc private func tapContext() {
         let msgs = SharedStore.historyMessages()
         let context = SharedStore.contextText(limit: 8)
-        let text: String
-        if msgs.isEmpty {
-            text = "❌ 读不到主 App 的上下文（0 条）\n\n说明 App Group 没生效：签名时需在全能签里保留 entitlement「com.apple.security.application-groups = group.com.replybuddy.shared」。\n\n不影响基础使用：复制对方消息后点 ✨ 照样能生成。"
-        } else {
-            text = "✅ 成功读到主 App 的 \(msgs.count) 条上下文：\n\n" + context
-        }
+        let keyOn = !SharedStore.apiKey.isEmpty
+        let text = """
+        键盘自检（自签兼容版）
+        ✅ 键盘已加载，界面正常显示
+        \(keyOn ? "✅ API Key 已配置（键盘内 ⚙️ 设置）" : "⚠️ 未配置 API Key（点 ⚙️ 填写，或用内置演示文案）")
+        \(hasFullAccess ? "✅ 完全访问已开（可联网+读剪贴板）" : "❌ 完全访问未开：请到 设置→键盘→嘴替键盘 打开")
+        本机上下文 \(msgs.count) 条\(context.isEmpty ? "" : "：\n" + context)
+        """
         showingResults = true
         container.arrangedSubviews.dropFirst().forEach { $0.removeFromSuperview() }
         let tv = UITextView()

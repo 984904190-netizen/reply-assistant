@@ -33,11 +33,7 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
-    entitlements:
-      path: App/ReplyAssistant.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.com.replybuddy.shared
+    # 自签兼容：不声明 App Group entitlement（避免证书不匹配导致键盘扩展被系统杀掉）
 
   # 键盘扩展：微信内直接生成/插入回复
   KeyboardExt:
@@ -58,11 +54,7 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
           NSExtensionAttributes:
             RequestsOpenAccess: true
-    entitlements:
-      path: Keyboard/KeyboardExt.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.com.replybuddy.shared
+    # 自签兼容：同上，无 App Group
 
 schemes:
   ReplyAssistant:

@@ -38,11 +38,12 @@ enum PersonaStore {
     }()
 }
 
-// MARK: - App Group 共享存储（主 App 与键盘扩展之间共享配置与上下文）
+// MARK: - 本地存储（自签兼容版：不使用 App Group，避免 entitlement 与证书不匹配导致键盘被系统杀掉）
+// 主 App 与键盘扩展是两个独立进程，各自用 UserDefaults.standard 存自己的配置。
+// 键盘内提供 ⚙️ 设置面板直接配置 API Key，不再依赖主 App 写入共享区。
 
 enum SharedStore {
-    static let appGroupId = "group.com.replybuddy.shared"
-    private static var d: UserDefaults { UserDefaults(suiteName: appGroupId) ?? .standard }
+    private static var d: UserDefaults { .standard }
 
     static var apiKey: String {
         get { d.string(forKey: "api_key") ?? "" }
