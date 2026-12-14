@@ -76,7 +76,7 @@ struct ContentView: View {
                 }
                 Color.clear.frame(height: 1).id("bottom")
             }
-            .onChange(of: history) { _ in
+            .onChange(of: history.map { "\($0.0)|\($0.1)" }.joined(separator: "\n")) { _ in
                 withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
             }
         }
