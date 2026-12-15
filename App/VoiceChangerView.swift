@@ -19,6 +19,7 @@ struct VoiceChangerView: View {
     @State private var processing = false
     @State private var status = ""
     @State private var showSettings = false
+    @State private var showTools = false
     @Environment(\.presentationMode) private var presentation
 
     private let accent = Color(red: 1, green: 214/255, blue: 10/255)
@@ -51,6 +52,29 @@ struct VoiceChangerView: View {
                             session.stopPlayback()
                         }
                     }
+
+                    // 免注册工具箱入口
+                    Button {
+                        showTools = true
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "globe.americas.fill")
+                                .font(.system(size: 18))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("更多免注册变声工具")
+                                    .font(.subheadline).fontWeight(.semibold)
+                                Text("网页版 + 电脑本机，点开即用")
+                                    .font(.caption2).foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption).foregroundColor(.secondary)
+                        }
+                        .padding(12)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
 
                     // 说明卡
                     VStack(spacing: 6) {
@@ -261,6 +285,9 @@ struct VoiceChangerView: View {
             }
             .sheet(isPresented: $showSettings) {
                 VoiceKeySettings(apiKey: $apiKey, mode: $mode)
+            }
+            .sheet(isPresented: $showTools) {
+                VoiceToolsView()
             }
         }
         .navigationViewStyle(.stack)
