@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var status = ""
     @State private var generating = false
     @State private var showSettings = false
+    @State private var showVoiceChanger = false
     @State private var showingResults = false
     @State private var history = SharedStore.historyMessages()
     @State private var stage = SharedStore.stage
@@ -38,12 +39,14 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     HStack(spacing: 12) {
+                        Button("🎙️") { showVoiceChanger = true }
                         Button("🎭") { showSettings = true }
                         Button("⚙️") { showSettings = true }
                     }
                 }
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
+            .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
         }
         .navigationViewStyle(.stack)
     }

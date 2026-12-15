@@ -36,6 +36,7 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: "用于录制你的声音进行 AI 变声，录音仅在你主动发起时采集，变声后音频可自行导出"
     # 自签兼容：不声明 App Group entitlement（避免证书不匹配导致键盘扩展被系统杀掉）
 
   # 键盘扩展：微信内直接生成/插入回复
