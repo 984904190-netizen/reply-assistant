@@ -1,13 +1,31 @@
 import Foundation
 import AVFoundation
 
-// MARK: - 目标音色（ElevenLabs 官方预置音色，免费账户可用）
+// MARK: - 双模式
+
+enum VoiceChangerMode: String, CaseIterable, Identifiable {
+    case local = "local"
+    case ai = "ai"
+
+    var id: String { rawValue }
+    var title: String { self == .local ? "本地免费" : "高质量 AI" }
+}
+
+// MARK: - 目标音色
 
 struct VoiceOption: Identifiable, Hashable {
-    let id: String        // ElevenLabs voice_id
+    let id: String        // 本地音色为 local_xxx；AI 音色为 ElevenLabs voice_id
     let name: String
     let emoji: String
     let direction: String // 男→女 / 女→男
+
+    // 本地免费模式的音频参数（pitch 为音分，100 = 1 个半音）
+    var pitch: Float = 0
+    var low: Float = 0
+    var mid: Float = 0
+    var presence: Float = 0
+    var air: Float = 0
+    var isLocal: Bool = false
 }
 
 enum VoiceChangerError: LocalizedError {
@@ -15,32 +33,50 @@ enum VoiceChangerError: LocalizedError {
     case noRecording
     case http(Int, String)
     case emptyAudio
+    case localProcess(String)
 
     var errorDescription: String? {
         switch self {
         case .noKey:
-            return "未配置 ElevenLabs API Key。请在 ⚙️ 设置里填写（免费注册即可，每月约 10 分钟额度）"
+            return "未配置 ElevenLabs API Key。请切到「本地免费」模式，或点 ⚙️ 填写 Key"
         case .noRecording:
             return "请先录音"
         case .http(let code, let msg):
             switch code {
             case 401: return "API Key 无效（401），请检查 ElevenLabs Key"
             case 403: return "无权使用该音色（403），免费账户只能用官方预置音色"
-            case 429: return "免费额度已用完（429），下月重置或升级套餐"
+            case 429: return "免费额度已用完（429），可切到本地免费模式或下月重试"
             case 422: return "音频不符合要求（422），请重录一段更清晰的声音"
             default:  return "变声失败（\(code)）：\(String(msg.prefix(160)))"
             }
         case .emptyAudio:
             return "服务返回的音频为空，请重试"
+        case .localProcess(let msg):
+            return "本地变声失败：\(msg)"
         }
     }
 }
 
-// MARK: - 变声网络引擎
+// MARK: - 变声引擎
 
 enum VoiceChanger {
 
-    /// 官方预置音色（免费账户即可用）。男变女选女声，女变男选男声。
+    /// 本地免费音色：不联网、不注册、不花钱；变调 + EQ 共振峰补偿。
+    /// 效果比 AI 模式略有处理感，但完全免费且隐私不出本机。
+    static let localVoices: [VoiceOption] = [
+        VoiceOption(id: "local_female_warm",   name: "温柔女声", emoji: "👩", direction: "男→女",
+                    pitch: 520,  low: -7, mid: -2, presence: 5, air: 8,  isLocal: true),
+        VoiceOption(id: "local_female_bright", name: "甜美女声", emoji: "👧", direction: "男→女",
+                    pitch: 680,  low: -8, mid: -3, presence: 7, air: 9,  isLocal: true),
+        VoiceOption(id: "local_male_deep",     name: "低沉男声", emoji: "🧔", direction: "女→男",
+                    pitch: -520, low: 6,  mid: 2,  presence: -3, air: -6, isLocal: true),
+        VoiceOption(id: "local_male_warm",     name: "磁性男声", emoji: "👨", direction: "女→男",
+                    pitch: -380, low: 5,  mid: 1,  presence: -2, air: -5, isLocal: true),
+        VoiceOption(id: "local_male_young",    name: "青年男声", emoji: "👦", direction: "女→男",
+                    pitch: -280, low: 3,  mid: 1,  presence: 0,  air: -3, isLocal: true)
+    ]
+
+    /// ElevenLabs 官方预置音色（AI 模式，免费账户可用）
     static let voices: [VoiceOption] = [
         VoiceOption(id: "EXAVITQu4vr4xnSDxMaL", name: "温柔女声", emoji: "👩", direction: "男→女"),
         VoiceOption(id: "21m00Tcm4TlvDq8ikWAM", name: "自然女声", emoji: "👧", direction: "男→女"),
@@ -50,6 +86,110 @@ enum VoiceChanger {
         VoiceOption(id: "29vD33N1CtxCmqQRPOHJ", name: "青年男声", emoji: "👦", direction: "女→男")
     ]
 
+    // MARK: 本地免费变声
+    /// 使用 AVAudioEngine：AudioUnitTimePitch 调整音高，AVAudioUnitEQ 做共振峰/明暗补偿。
+    /// 全程在本机完成，不需要 API Key，不上传音频。
+    static func convertLocal(voice: VoiceOption, wav: Data) async throws -> Data {
+        guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
+
+        return try await Task.detached(priority: .userInitiated) {
+            let fm = FileManager.default
+            let inURL = fm.temporaryDirectory.appendingPathComponent("vc_in_\(UUID().uuidString).wav")
+            let outURL = fm.temporaryDirectory.appendingPathComponent("vc_out_\(UUID().uuidString).wav")
+            defer {
+                try? fm.removeItem(at: inURL)
+                try? fm.removeItem(at: outURL)
+            }
+            try wav.write(to: inURL)
+
+            let inputFile = try AVAudioFile(forReading: inURL)
+            let format = inputFile.processingFormat
+            let outputFile = try AVAudioFile(forWriting: outURL, settings: inputFile.fileFormat.settings)
+
+            let engine = AVAudioEngine()
+            let player = AVAudioPlayerNode()
+            let pitchNode = AVAudioUnitTimePitch()
+            pitchNode.pitch = voice.pitch * 100   // 音分：100 = 1 个半音
+            pitchNode.rate = 1.0
+            pitchNode.overlap = 8
+
+            let eq = AVAudioUnitEQ(numberOfBands: 4)
+            func band(_ index: Int,
+                      type: AVAudioUnitEQFilterType,
+                      freq: Float,
+                      bw: Float,
+                      gain: Float) {
+                let b = eq.bands[index]
+                b.filterType = type
+                b.frequency = freq
+                b.bandwidth = bw
+                b.gain = gain
+                b.bypass = false
+            }
+            band(0, type: .lowShelf, freq: 180,  bw: 0.5, gain: voice.low)
+            band(1, type: .peaking,  freq: 700,  bw: 1.0, gain: voice.mid)
+            band(2, type: .peaking,  freq: 2200, bw: 1.2, gain: voice.presence)
+            band(3, type: .highShelf, freq: 5200, bw: 0.5, gain: voice.air)
+
+            engine.attach(player)
+            engine.attach(pitchNode)
+            engine.attach(eq)
+            engine.connect(player, to: pitchNode, format: format)
+            engine.connect(pitchNode, to: eq, format: format)
+            engine.connect(eq, to: engine.mainMixerNode, format: format)
+            engine.prepare()
+
+            let lock = NSLock()
+            var writeError: Error?
+            let done = DispatchSemaphore(value: 0)
+
+            eq.installTap(onBus: 0, bufferSize: 4096, format: format) { buffer, _ in
+                do {
+                    try outputFile.write(from: buffer)
+                } catch {
+                    lock.lock()
+                    writeError = error
+                    lock.unlock()
+                }
+            }
+
+            do {
+                try engine.start()
+                player.scheduleFile(inputFile, at: nil) {
+                    done.signal()
+                }
+                player.play()
+
+                let result = done.wait(timeout: .now() + 120)
+                if result == .timedOut {
+                    throw VoiceChangerError.localProcess("处理超时，请重录一段短一点的声音")
+                }
+                // 等最后一个 buffer 写完
+                Thread.sleep(forTimeInterval: 0.15)
+            } catch {
+                engine.stop()
+                eq.removeTap(onBus: 0)
+                lock.lock()
+                let e = writeError
+                lock.unlock()
+                throw VoiceChangerError.localProcess((e ?? error).localizedDescription)
+            }
+
+            engine.stop()
+            eq.removeTap(onBus: 0)
+
+            lock.lock()
+            let e = writeError
+            lock.unlock()
+            if let e = e {
+                throw VoiceChangerError.localProcess(e.localizedDescription)
+            }
+
+            return try Data(contentsOf: outURL)
+        }.value
+    }
+
+    // MARK: ElevenLabs AI 变声
     /// 把录音上传到 ElevenLabs Voice Changer，返回变声后的 MP3 数据。
     /// 保留原话、节奏、情绪、停顿，只换音色——不是 TTS 念稿。
     static func convert(apiKey: String, voice: VoiceOption, wav: Data) async throws -> Data {
@@ -109,7 +249,7 @@ final class VoiceSession: ObservableObject {
     private var timer: Timer?
     private var recordURL: URL?
 
-    private let maxDuration: TimeInterval = 60   // 免费额度有限，单次限 60 秒
+    private let maxDuration: TimeInterval = 60
 
     var hasRecording: Bool { recordURL != nil }
     var durationText: String {
@@ -131,7 +271,6 @@ final class VoiceSession: ObservableObject {
             return
         }
 
-        // 设置音频会话：录音 + 播放都可用
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth])
         try? session.setActive(true)
@@ -156,7 +295,6 @@ final class VoiceSession: ObservableObject {
             recorder = r
             isRecording = true
             duration = 0
-            // startRecording 运行在 @MainActor，Timer 回调也在主 RunLoop，无需再切线程
             timer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
                 guard let self = self, let rec = self.recorder else { return }
                 self.duration = rec.currentTime

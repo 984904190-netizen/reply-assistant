@@ -42,8 +42,8 @@ struct SettingsView: View {
                         .font(.footnote)
                 }
 
-                Section(header: Text("🎙️ AI 变声")) {
-                    Text("主 App 右上角点 🎙️ 进入变声棚：录一段话 → 选男声/女声 → 变声 → 导出分享。真人声优级效果，保留你的语气情绪，不是机器念稿。Key 在变声页右上角 ⚙️ 单独配置（ElevenLabs 免费注册，每月约 10 分钟额度）。")
+                Section(header: Text("🎙️ 变声（双模式）")) {
+                    Text("主 App 右上角点 🎙️ 进入变声棚，录一段话 → 选音色 → 变声 → 导出分享。\n\n• 本地免费：默认模式，免注册、免 Key、不联网、完全免费；音频只在本机处理，导出 WAV。\n• 高质量 AI：ElevenLabs 真人声优级效果，保留语气情绪，需联网和 Key，导出 MP3。Key 在变声页右上角 ⚙️ 单独配置。")
                         .font(.footnote).foregroundColor(.secondary)
                 }
 

@@ -2,13 +2,19 @@ import SwiftUI
 import UIKit
 import AVFoundation
 
-/// AI 变声录音棚：录一段 → 选音色 → 变声 → 播放/导出
-/// 用 ElevenLabs Voice Changer v2，保留原话的节奏与情绪，只换音色（真人声优级，非 TTS 念稿）
+/// 变声录音棚：双模式
+/// - 本地免费：本机 DSP 变调 + EQ，免注册、免 Key、不联网
+/// - 高质量 AI：ElevenLabs Voice Changer v2，真人声优级，需 Key
 @MainActor
 struct VoiceChangerView: View {
+    private static let initialMode: VoiceChangerMode =
+        VoiceChangerMode(rawValue: SharedStore.voiceMode) ?? .local
+
     @StateObject private var session = VoiceSession()
     @State private var apiKey = SharedStore.elevenKey
-    @State private var selectedVoice: VoiceOption = VoiceChanger.voices[0]
+    @State private var mode: VoiceChangerMode = VoiceChangerView.initialMode
+    @State private var selectedVoice: VoiceOption =
+        VoiceChangerView.initialMode == .local ? VoiceChanger.localVoices[0] : VoiceChanger.voices[0]
     @State private var resultData: Data?
     @State private var processing = false
     @State private var status = ""
@@ -18,45 +24,80 @@ struct VoiceChangerView: View {
     private let accent = Color(red: 1, green: 214/255, blue: 10/255)
     private let pink = Color(red: 1, green: 122/255, blue: 162/255)
 
+    private var availableVoices: [VoiceOption] {
+        mode == .local ? VoiceChanger.localVoices : VoiceChanger.voices
+    }
+
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
 
+                    // 模式切换
+                    VStack(spacing: 8) {
+                        Picker("变声模式", selection: $mode) {
+                            ForEach(VoiceChangerMode.allCases) { m in
+                                Text(m.title).tag(m)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .onChange(of: mode) { newMode in
+                            SharedStore.voiceMode = newMode.rawValue
+                            selectedVoice = newMode == .local
+                                ? VoiceChanger.localVoices[0]
+                                : VoiceChanger.voices[0]
+                            resultData = nil
+                            status = ""
+                            session.stopPlayback()
+                        }
+                    }
+
                     // 说明卡
                     VStack(spacing: 6) {
-                        Text("🎙️ 真人级 AI 变声")
+                        Text(mode == .local ? "🎙️ 本地免费变声" : "🎙️ 真人级 AI 变声")
                             .font(.title3).fontWeight(.bold)
-                        Text("录一段话，换个声音说——保留你原本的语气、情绪和节奏，只换音色。不是机器人念稿。")
+                        Text(mode == .local
+                             ? "不注册、不要 Key、不联网、完全免费。录一段话换个声音说，本地处理，音频不上传。"
+                             : "保留你原本的语气、情绪和节奏，只换音色。不是机器人念稿，需联网和 Key。")
                             .font(.caption).foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                     }
-                    .padding(.top, 8)
+                    .padding(.top, 2)
 
                     // 音色选择
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("选择目标音色").font(.headline)
+                        HStack {
+                            Text("选择目标音色").font(.headline)
+                            Spacer()
+                            Text(mode == .local ? "导出 WAV" : "导出 MP3")
+                                .font(.caption2).foregroundColor(.secondary)
+                        }
                         ForEach(["男 → 女", "女 → 男"], id: \.self) { dir in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(dir).font(.caption).foregroundColor(.secondary)
-                                HStack(spacing: 8) {
-                                    ForEach(VoiceChanger.voices.filter { $0.direction == dir }) { v in
-                                        Button {
-                                            selectedVoice = v
-                                            resultData = nil
-                                            status = ""
-                                        } label: {
-                                            VStack(spacing: 3) {
-                                                Text(v.emoji).font(.system(size: 22))
-                                                Text(v.name).font(.caption2)
+                            let list = availableVoices.filter { $0.direction == dir }
+                            if !list.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(dir).font(.caption).foregroundColor(.secondary)
+                                    HStack(spacing: 8) {
+                                        ForEach(list) { v in
+                                            Button {
+                                                selectedVoice = v
+                                                resultData = nil
+                                                status = ""
+                                            } label: {
+                                                VStack(spacing: 3) {
+                                                    Text(v.emoji).font(.system(size: 22))
+                                                    Text(v.name).font(.caption2)
+                                                }
+                                                .frame(maxWidth: .infinity, minHeight: 62)
+                                                .background(selectedVoice.id == v.id ? accent : Color(.systemBackground))
+                                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                                .overlay(RoundedRectangle(cornerRadius: 12)
+                                                    .stroke(selectedVoice.id == v.id
+                                                            ? Color(red: 0.9, green: 0.72, blue: 0)
+                                                            : Color(.systemGray4), lineWidth: 1))
                                             }
-                                            .frame(maxWidth: .infinity, minHeight: 62)
-                                            .background(selectedVoice.id == v.id ? accent : Color(.systemBackground))
-                                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                                            .overlay(RoundedRectangle(cornerRadius: 12)
-                                                .stroke(selectedVoice.id == v.id ? Color(red: 0.9, green: 0.72, blue: 0) : Color(.systemGray4), lineWidth: 1))
+                                            .buttonStyle(.plain)
                                         }
-                                        .buttonStyle(.plain)
                                     }
                                 }
                             }
@@ -66,7 +107,7 @@ struct VoiceChangerView: View {
 
                     // 录音区
                     VStack(spacing: 12) {
-                        Text(session.isRecording ? "● 录音中" : (session.hasRecording ? "录音完成" : "按住或点击开始录音"))
+                        Text(session.isRecording ? "● 录音中" : (session.hasRecording ? "录音完成" : "点击开始录音"))
                             .font(.subheadline).fontWeight(.medium)
                             .foregroundColor(session.isRecording ? .red : .primary)
 
@@ -74,7 +115,6 @@ struct VoiceChangerView: View {
                             .font(.system(size: 34, weight: .light, design: .monospaced))
                             .foregroundColor(session.isRecording ? .red : .primary)
 
-                        // 音量条
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
                                 RoundedRectangle(cornerRadius: 4).fill(Color(.systemGray5))
@@ -128,7 +168,7 @@ struct VoiceChangerView: View {
                             if processing {
                                 ProgressView().progressViewStyle(.circular)
                             }
-                            Text(processing ? "变声中…（约几秒）" : "✨ 开始变声")
+                            Text(processing ? "变声中…" : (mode == .local ? "✨ 本地免费变声" : "✨ AI 变声"))
                                 .font(.headline)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
@@ -180,7 +220,6 @@ struct VoiceChangerView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
 
-                    // 状态/提示
                     if !status.isEmpty {
                         Text(status)
                             .font(.footnote)
@@ -196,10 +235,15 @@ struct VoiceChangerView: View {
                             .padding(.horizontal)
                     }
 
-                    // 额度说明
+                    // 模式说明
                     VStack(spacing: 4) {
-                        Text("💡 免费账户每月约 10 分钟额度，单次最长 60 秒")
-                        Text("音效真人声优级，需联网。Key 只存本机，不上传。")
+                        if mode == .local {
+                            Text("✅ 完全本机处理，不上传、不注册、不花钱")
+                            Text("本地模式是变调 + 音色补偿，效果自然度和 AI 模式有差距")
+                        } else {
+                            Text("💡 免费账户每月约 10 分钟额度，单次最长 60 秒")
+                            Text("真人声优级效果，需联网。Key 只存本机，不上传。")
+                        }
                     }
                     .font(.caption2).foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -208,7 +252,7 @@ struct VoiceChangerView: View {
                 .padding(.horizontal, 16)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("AI 变声")
+            .navigationTitle("变声棚")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -216,7 +260,7 @@ struct VoiceChangerView: View {
                 }
             }
             .sheet(isPresented: $showSettings) {
-                VoiceKeySettings(apiKey: $apiKey)
+                VoiceKeySettings(apiKey: $apiKey, mode: $mode)
             }
         }
         .navigationViewStyle(.stack)
@@ -233,26 +277,38 @@ struct VoiceChangerView: View {
             status = "❌ 请先录音"
             return
         }
-        if SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            status = "❌ 请先点右上角 ⚙️ 填写 ElevenLabs API Key（免费注册）"
+        if mode == .ai &&
+            SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            status = "❌ AI 模式需点右上角 ⚙️ 填写 ElevenLabs Key；或切到「本地免费」模式"
             return
         }
+
         processing = true
         status = ""
         resultData = nil
         session.stopPlayback()
 
+        let currentMode = mode
+        let currentVoice = selectedVoice
+
         Task {
             do {
-                let mp3 = try await VoiceChanger.convert(
-                    apiKey: SharedStore.elevenKey,
-                    voice: selectedVoice,
-                    wav: wav
-                )
+                let output: Data
+                if currentMode == .local {
+                    output = try await VoiceChanger.convertLocal(voice: currentVoice, wav: wav)
+                } else {
+                    output = try await VoiceChanger.convert(
+                        apiKey: SharedStore.elevenKey,
+                        voice: currentVoice,
+                        wav: wav
+                    )
+                }
                 await MainActor.run {
-                    resultData = mp3
+                    resultData = output
                     processing = false
-                    status = "已用「\(selectedVoice.name)」完成变声"
+                    status = currentMode == .local
+                        ? "已用本地免费「\(currentVoice.name)」完成变声，未联网"
+                        : "已用 AI「\(currentVoice.name)」完成变声"
                 }
             } catch {
                 await MainActor.run {
@@ -263,10 +319,11 @@ struct VoiceChangerView: View {
         }
     }
 
-    /// 导出/分享音频：写成临时 mp3 文件，调系统分享面板
+    /// 导出/分享：本地模式为 WAV，AI 模式为 MP3
     private func shareAudio(_ data: Data) {
+        let ext = mode == .local ? "wav" : "mp3"
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("变声_\(selectedVoice.name)_\(Int(Date().timeIntervalSince1970)).mp3")
+            .appendingPathComponent("变声_\(selectedVoice.name)_\(Int(Date().timeIntervalSince1970)).\(ext)")
         do {
             try data.write(to: url)
         } catch {
@@ -295,21 +352,27 @@ struct VoiceChangerView: View {
     }
 }
 
-/// 变声专用的 Key 设置（独立小面板）
+/// 变声专用的 Key 设置（仅 AI 模式需要）
 struct VoiceKeySettings: View {
     @Binding var apiKey: String
+    @Binding var mode: VoiceChangerMode
     @Environment(\.presentationMode) private var presentation
 
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("ElevenLabs API Key（变声用）")) {
+                Section(header: Text("ElevenLabs API Key（高质量 AI 模式用）")) {
                     SecureField("粘贴 Key", text: $apiKey)
                         .autocapitalization(.none).disableAutocorrection(true)
-                    Text("获取步骤：\n1. 打开 elevenlabs.io 注册（免费）\n2. Profile → API Keys → Create New Key\n3. 复制粘贴到上面\n\n免费账户每月约 10 分钟变声额度。Key 只存本机。")
+                    Text("本地免费模式不需要 Key。\nAI 模式获取步骤：\n1. 打开 elevenlabs.io 注册（免费）\n2. Profile → API Keys → Create New Key\n3. 复制粘贴到上面\n\n免费账户每月约 10 分钟变声额度。Key 只存本机。")
                         .font(.caption).foregroundColor(.secondary)
                 }
                 Section {
+                    Button("切到本地免费模式（不需要 Key）") {
+                        mode = .local
+                        SharedStore.voiceMode = VoiceChangerMode.local.rawValue
+                        presentation.wrappedValue.dismiss()
+                    }
                     Link("去 ElevenLabs 官网注册", destination: URL(string: "https://elevenlabs.io")!)
                 }
             }

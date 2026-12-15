@@ -75,10 +75,16 @@ enum SharedStore {
         set { d.set(newValue, forKey: "api_model") }
     }
 
-    /// ElevenLabs API Key（变声用，与文本大模型 Key 分开存，只存本机）
+    /// ElevenLabs API Key（AI 变声用，与文本大模型 Key 分开存，只存本机）
     static var elevenKey: String {
         get { d.string(forKey: "eleven_key") ?? "" }
         set { d.set(newValue, forKey: "eleven_key") }
+    }
+
+    /// 变声模式：local = 本机免费免注册；ai = ElevenLabs 真人声优级
+    static var voiceMode: String {
+        get { d.string(forKey: "voice_mode") ?? "local" }
+        set { d.set(newValue, forKey: "voice_mode") }
     }
     static var stage: String {
         get { d.string(forKey: "stage") ?? "暧昧期" }
