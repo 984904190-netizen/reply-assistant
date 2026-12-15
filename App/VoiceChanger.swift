@@ -92,7 +92,7 @@ enum VoiceChanger {
     static func convertLocal(voice: VoiceOption, wav: Data) async throws -> Data {
         guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
 
-        return try await Task.detached(priority: .userInitiated) {
+        let task = Task.detached(priority: .userInitiated) {
             let fm = FileManager.default
             let inURL = fm.temporaryDirectory.appendingPathComponent("vc_in_\(UUID().uuidString).wav")
             let outURL = fm.temporaryDirectory.appendingPathComponent("vc_out_\(UUID().uuidString).wav")
@@ -127,8 +127,8 @@ enum VoiceChanger {
                 b.bypass = false
             }
             band(0, type: .lowShelf, freq: 180,  bw: 0.5, gain: voice.low)
-            band(1, type: .peaking,  freq: 700,  bw: 1.0, gain: voice.mid)
-            band(2, type: .peaking,  freq: 2200, bw: 1.2, gain: voice.presence)
+            band(1, type: .parametric, freq: 700,  bw: 1.0, gain: voice.mid)
+            band(2, type: .parametric, freq: 2200, bw: 1.2, gain: voice.presence)
             band(3, type: .highShelf, freq: 5200, bw: 0.5, gain: voice.air)
 
             engine.attach(player)
@@ -186,7 +186,8 @@ enum VoiceChanger {
             }
 
             return try Data(contentsOf: outURL)
-        }.value
+        }
+        return try await task.value
     }
 
     // MARK: ElevenLabs AI 变声
