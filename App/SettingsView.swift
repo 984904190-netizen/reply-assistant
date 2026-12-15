@@ -42,6 +42,11 @@ struct SettingsView: View {
                         .font(.footnote)
                 }
 
+                Section(header: Text("🎙️ AI 变声")) {
+                    Text("主 App 右上角点 🎙️ 进入变声棚：录一段话 → 选男声/女声 → 变声 → 导出分享。真人声优级效果，保留你的语气情绪，不是机器念稿。Key 在变声页右上角 ⚙️ 单独配置（ElevenLabs 免费注册，每月约 10 分钟额度）。")
+                        .font(.footnote).foregroundColor(.secondary)
+                }
+
                 Section(header: Text("使用须知")) {
                     Text("• iOS 沙盒拿不到微信聊天内容：对方消息请先复制，再切键盘点 ✨\n• 主 App 里输入的消息会作为上下文给键盘（最近30条）\n• 📷 截图分析：在主 App 选图，或在键盘里先复制图片再点 📷\n• 🧹 清空上下文 / 📋 粘贴剪贴板 / 💘 丘比特陪练 都在键盘底栏")
                         .font(.footnote).foregroundColor(.secondary)

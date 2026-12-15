@@ -74,6 +74,12 @@ enum SharedStore {
         get { d.string(forKey: "api_model") ?? "gpt-4o-mini" }
         set { d.set(newValue, forKey: "api_model") }
     }
+
+    /// ElevenLabs API Key（变声用，与文本大模型 Key 分开存，只存本机）
+    static var elevenKey: String {
+        get { d.string(forKey: "eleven_key") ?? "" }
+        set { d.set(newValue, forKey: "eleven_key") }
+    }
     static var stage: String {
         get { d.string(forKey: "stage") ?? "暧昧期" }
         set { d.set(newValue, forKey: "stage") }
