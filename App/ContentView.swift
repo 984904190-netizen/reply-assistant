@@ -79,22 +79,24 @@ struct ContentView: View {
                 withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
             }
         }
-        .frame(maxHeight: 280)
+        // 空间紧张时优先压缩聊天区，保证下方模式宫格稳定可见
+        .frame(maxHeight: 200)
+        .layoutPriority(-1)
     }
 
     private var emptyHint: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 9) {
             ZStack {
-                Circle().fill(ds.accent.opacity(0.18)).frame(width: 56, height: 56)
-                Text("💬").font(.system(size: 28))
+                Circle().fill(ds.accent.opacity(0.20)).frame(width: 46, height: 46)
+                Text("💬").font(.system(size: 23))
             }
-            Text("把对方发来的消息粘贴到下面").font(.subheadline).fontWeight(.semibold)
+            Text("把对方发来的消息粘贴到下面").font(.subheadline.weight(.semibold))
             Text("黑话模式可粘贴要解析的话 · 📷 可发聊天截图 · 💘 陪练开聊")
-                .font(.caption).foregroundColor(.secondary)
+                .font(.caption2).foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 26).padding(.horizontal, 24)
+        .padding(.vertical, 10).padding(.horizontal, 24)
     }
 
     private func bubble(role: String, text: String) -> some View {
@@ -205,14 +207,19 @@ struct ContentView: View {
             }
             .padding(.top, 10).padding(.bottom, 8)
 
-            // 模式宫格
+            // 模式宫格（固定高度 + 垂直滚动，避免被聊天区挤压到消失）
             if groups.indices.contains(curGroupIdx) {
-                LazyVGrid(columns: columns, spacing: 9) {
-                    ForEach(groups[curGroupIdx].modes) { m in
-                        modeCell(m)
+                ScrollView(.vertical, showsIndicators: false) {
+                    LazyVGrid(columns: columns, spacing: 9) {
+                        ForEach(groups[curGroupIdx].modes) { m in
+                            modeCell(m)
+                        }
                     }
+                    .padding(.horizontal, 14)
+                    .padding(.top, 2)
                 }
-                .padding(.horizontal, 14)
+                .frame(height: 168)
+                .layoutPriority(1)
             }
 
             // 阶段条
