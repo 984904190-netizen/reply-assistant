@@ -22,9 +22,40 @@ struct PersonaDB: Codable {
     let stages: [String]
     let stageDesc: [String: String]
     let demos: [String: [String]]
-    var corpus: [String: [String]] = [:]   // 真实开源话术库（5353 条）
+    var corpus: [String: [String]] = [:]   // 运行时从 CorpusDB.json 合并，JSON 里可以没有
 
     var isParseMode: (String) -> Bool { { parseIds.contains($0) } }
+
+    // 关键修复：自定义解码，任一字段缺失都用默认值兜底。
+    // 系统自动合成的 Codable 解码遇到缺失的非 Optional 字段会抛 keyNotFound，
+    // 整个 PersonaDB 解码失败 → 走空库 → 分组/宫格全部消失、按钮变灰。
+    enum CodingKeys: String, CodingKey {
+        case groups, parseIds, genericDemo, stages, stageDesc, demos, corpus
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        groups      = try c.decodeIfPresent([ModeGroup].self, forKey: .groups) ?? []
+        parseIds    = try c.decodeIfPresent([String].self, forKey: .parseIds) ?? []
+        genericDemo = try c.decodeIfPresent([String].self, forKey: .genericDemo) ?? []
+        stages      = try c.decodeIfPresent([String].self, forKey: .stages) ?? ["暧昧期", "热恋期", "冷静期", "分手边缘"]
+        stageDesc   = try c.decodeIfPresent([String: String].self, forKey: .stageDesc) ?? [:]
+        demos       = try c.decodeIfPresent([String: [String]].self, forKey: .demos) ?? [:]
+        corpus      = try c.decodeIfPresent([String: [String]].self, forKey: .corpus) ?? [:]
+    }
+
+    // 自定义 init(from:) 后编译器不再自动合成成员初始化器，这里显式补回（空库 fallback 用）
+    init(groups: [ModeGroup], parseIds: [String], genericDemo: [String],
+         stages: [String], stageDesc: [String: String], demos: [String: [String]],
+         corpus: [String: [String]] = [:]) {
+        self.groups = groups
+        self.parseIds = parseIds
+        self.genericDemo = genericDemo
+        self.stages = stages
+        self.stageDesc = stageDesc
+        self.demos = demos
+        self.corpus = corpus
+    }
 }
 
 enum PersonaStore {
