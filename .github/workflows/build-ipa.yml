@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     # macos-14 公共 runner 队列比 macos-15 短得多（macos-15 常年排队 10+ 分钟）
-    runs-on: macos-15
+    runs-on: macos-13
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
