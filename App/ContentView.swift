@@ -1,7 +1,8 @@
 import SwiftUI
 import PhotosUI
 
-/// 主 App：与网页原型同款界面（黄色主题 / 聊天气泡 / 分组宫格 / 阶段条 / 全功能按钮）
+/// 主 App：精致版黄色主题 / 聊天气泡 / 分组宫格 / 阶段条 / 全功能按钮
+/// 设计系统见 App/DesignSystem.swift，全部功能逻辑与改动前一致。
 struct ContentView: View {
     @State private var curGroupIdx = 0
     @State private var curMode: ModeItem? = PersonaStore.allGroups().first?.modes.first
@@ -17,11 +18,9 @@ struct ContentView: View {
     @State private var photoItem: PhotosPickerItem?
 
     private let db = PersonaStore.shared
-    private let accent = Color(red: 1, green: 214/255, blue: 10/255)
-    private let green  = Color(red: 149/255, green: 236/255, blue: 105/255)
-    private let pink   = Color(red: 1, green: 122/255, blue: 162/255)
-    private let columns = [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6),
-                           GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)]
+    private let ds = DesignSystem.shared
+    private let columns = [GridItem(.flexible(), spacing: 9), GridItem(.flexible(), spacing: 9),
+                           GridItem(.flexible(), spacing: 9), GridItem(.flexible(), spacing: 9)]
 
     private var groups: [ModeGroup] { PersonaStore.allGroups() }
 
@@ -29,19 +28,18 @@ struct ContentView: View {
         NavigationView {
             VStack(spacing: 0) {
                 chatArea
-                Divider()
                 inputBar
                 if showingResults { resultsArea } else { keyboardPanel }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(ds.pageBg.ignoresSafeArea())
             .navigationTitle("回复助手")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    HStack(spacing: 12) {
-                        Button("🎙️") { showVoiceChanger = true }
-                        Button("🎭") { showSettings = true }
-                        Button("⚙️") { showSettings = true }
+                    HStack(spacing: 10) {
+                        toolbarIcon("🎙️") { showVoiceChanger = true }
+                        toolbarIcon("🎭") { showSettings = true }
+                        toolbarIcon("⚙️") { showSettings = true }
                     }
                 }
             }
@@ -49,6 +47,19 @@ struct ContentView: View {
             .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
         }
         .navigationViewStyle(.stack)
+        .accentColor(ds.ink)
+    }
+
+    private func toolbarIcon(_ icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(icon).font(.system(size: 17))
+                .frame(width: 34, height: 34)
+                .background(ds.card)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(ds.hairline, lineWidth: 1))
+                .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - 聊天气泡区
@@ -57,23 +68,10 @@ struct ContentView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 if history.isEmpty {
-                    Text("👆 输入「对方发来的消息」｜黑话模式粘贴要解析的话｜📷 发聊天截图｜💘 陪练")
-                        .font(.footnote).foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.top, 24).padding(.horizontal, 16)
+                    emptyHint
                 }
                 ForEach(Array(history.enumerated()), id: \.offset) { _, m in
-                    HStack {
-                        if m.role == "me" { Spacer(minLength: 44) }
-                        Text(m.text)
-                            .font(.body)
-                            .padding(.horizontal, 13).padding(.vertical, 10)
-                            .background(m.role == "them" ? Color(.systemBackground) : green)
-                            .foregroundColor(m.role == "them" ? .primary : Color(red: 0.1, green: 0.1, blue: 0.1))
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                        if m.role == "them" { Spacer(minLength: 44) }
-                    }
-                    .padding(.horizontal, 12).padding(.vertical, 3)
+                    bubble(role: m.role, text: m.text)
                 }
                 Color.clear.frame(height: 1).id("bottom")
             }
@@ -84,120 +82,228 @@ struct ContentView: View {
         .frame(maxHeight: 280)
     }
 
+    private var emptyHint: some View {
+        VStack(spacing: 12) {
+            ZStack {
+                Circle().fill(ds.accent.opacity(0.18)).frame(width: 56, height: 56)
+                Text("💬").font(.system(size: 28))
+            }
+            Text("把对方发来的消息粘贴到下面").font(.subheadline).fontWeight(.semibold)
+            Text("黑话模式可粘贴要解析的话 · 📷 可发聊天截图 · 💘 陪练开聊")
+                .font(.caption).foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 26).padding(.horizontal, 24)
+    }
+
+    private func bubble(role: String, text: String) -> some View {
+        let isMe = role == "me"
+        return HStack(alignment: .bottom, spacing: 8) {
+            if !isMe {
+                avatar(for: role)
+            } else {
+                Spacer(minLength: 44)
+            }
+            Text(text)
+                .font(.body)
+                .padding(.horizontal, 14).padding(.vertical, 10)
+                .background(isMe ? AnyView(ds.greenGradient) : AnyView(ds.card))
+                .foregroundColor(isMe ? ds.ink : .primary)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .shadow(color: ds.shadowColor, radius: 5, x: 0, y: 2)
+                .contextMenu {
+                    Button("复制") { UIPasteboard.general.string = text }
+                }
+            if isMe {
+                avatar(for: role)
+            } else {
+                Spacer(minLength: 44)
+            }
+        }
+        .padding(.horizontal, 14).padding(.vertical, 3)
+    }
+
+    private func avatar(for role: String) -> some View {
+        let isMe = role == "me"
+        return ZStack {
+            Circle().fill(isMe ? ds.accent : ds.pink.opacity(0.22))
+            Text(isMe ? "我" : "他").font(.system(size: 12, weight: .bold))
+                .foregroundColor(isMe ? ds.ink : ds.pink)
+        }
+        .frame(width: 28, height: 28)
+    }
+
     // MARK: - 输入栏
 
     private var inputBar: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             Button { showSettings = true } label: {
-                Text("⚙️").font(.system(size: 20))
+                Image(systemName: "gearshape.fill").font(.system(size: 17))
+                    .foregroundColor(.secondary)
+                    .frame(width: 38, height: 38)
+                    .background(ds.fieldBg)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
+            .buttonStyle(.plain)
+
             TextField("对方的话 / 润色草稿 / 要解析的黑话…", text: $input)
-                .textFieldStyle(.roundedBorder)
+                .font(.body)
+                .padding(.horizontal, 14)
+                .frame(height: 42)
+                .background(ds.fieldBg)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(ds.hairline, lineWidth: 1))
                 .onSubmit(sendIncoming)
+
             Button(action: sendIncoming) {
-                Text("➤").font(.system(size: 20, weight: .bold))
+                Image(systemName: "arrow.up").font(.system(size: 19, weight: .bold))
+                    .foregroundColor(ds.ink)
+                    .frame(width: 42, height: 42)
+                    .background(ds.accentGradient)
+                    .clipShape(Circle())
+                    .shadow(color: ds.accent.opacity(0.5), radius: 7, x: 0, y: 3)
             }
-            .frame(width: 42, height: 42)
-            .background(green)
-            .clipShape(Circle())
+            .buttonStyle(.plain)
+            .disabled(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .opacity(input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(Color(.systemBackground))
+        .padding(.horizontal, 14).padding(.vertical, 10)
+        .background(ds.card)
     }
 
-    // MARK: - 键盘面板（原型同款）
+    // MARK: - 键盘面板（精致版）
 
     private var keyboardPanel: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 0) {
+            // 分组标签
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
+                HStack(spacing: 7) {
                     ForEach(Array(groups.enumerated()), id: \.offset) { idx, g in
                         Button {
-                            curGroupIdx = idx
-                            curMode = groups[idx].modes.first
-                        } label: {
-                            Text(g.name).font(.footnote).fontWeight(idx == curGroupIdx ? .bold : .regular)
-                                .padding(.horizontal, 12).padding(.vertical, 7)
-                                .background(idx == curGroupIdx ? accent : Color.white.opacity(0.85))
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 12)
-            }
-
-            if groups.indices.contains(curGroupIdx) {
-                LazyVGrid(columns: columns, spacing: 6) {
-                    ForEach(groups[curGroupIdx].modes) { m in
-                        Button {
-                            curMode = m
-                        } label: {
-                            VStack(spacing: 2) {
-                                Text(m.em).font(.system(size: 16))
-                                Text(m.name).font(.system(size: 11))
-                                    .lineLimit(1).minimumScaleFactor(0.8)
+                            withAnimation(.easeInOut(duration: 0.15)) {
+                                curGroupIdx = idx
+                                curMode = groups[idx].modes.first
                             }
-                            .frame(maxWidth: .infinity, minHeight: 46)
-                            .background(curMode?.id == m.id ? accent : Color.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .overlay(RoundedRectangle(cornerRadius: 10)
-                                .stroke(curMode?.id == m.id ? Color(red: 0.9, green: 0.72, blue: 0) : Color(.systemGray4), lineWidth: 1))
+                        } label: {
+                            Text(g.name)
+                                .font(.footnote.weight(idx == curGroupIdx ? .bold : .medium))
+                                .foregroundColor(idx == curGroupIdx ? ds.ink : .secondary)
+                                .padding(.horizontal, 13).padding(.vertical, 8)
+                                .background(idx == curGroupIdx ? AnyView(ds.accentGradient) : AnyView(ds.card))
+                                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                    .stroke(idx == curGroupIdx ? ds.accentDeep : ds.hairline, lineWidth: idx == curGroupIdx ? 1.5 : 1))
+                                .shadow(color: idx == curGroupIdx ? ds.accent.opacity(0.35) : ds.shadowColor,
+                                        radius: idx == curGroupIdx ? 6 : 3, x: 0, y: 2)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 14)
+            }
+            .padding(.top, 10).padding(.bottom, 8)
+
+            // 模式宫格
+            if groups.indices.contains(curGroupIdx) {
+                LazyVGrid(columns: columns, spacing: 9) {
+                    ForEach(groups[curGroupIdx].modes) { m in
+                        modeCell(m)
+                    }
+                }
+                .padding(.horizontal, 14)
             }
 
+            // 阶段条
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
+                HStack(spacing: 7) {
                     ForEach(db.stages, id: \.self) { s in
                         Button {
-                            stage = s
-                            SharedStore.stage = s
+                            withAnimation(.easeInOut(duration: 0.15)) {
+                                stage = s
+                                SharedStore.stage = s
+                            }
                         } label: {
-                            Text(s).font(.footnote)
-                                .padding(.horizontal, 12).padding(.vertical, 6)
-                                .background(s == stage ? pink : Color.white)
-                                .foregroundColor(s == stage ? .white : .primary)
-                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                            HStack(spacing: 4) {
+                                if s == stage { Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)) }
+                                Text(s).font(.caption.weight(s == stage ? .bold : .medium))
+                            }
+                            .foregroundColor(s == stage ? .white : ds.ink)
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(s == stage ? AnyView(ds.pinkGradient) : AnyView(ds.card))
+                            .clipShape(Capsule())
+                            .shadow(color: s == stage ? ds.pink.opacity(0.35) : ds.shadowColor, radius: 4, x: 0, y: 2)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 14)
             }
+            .padding(.top, 10).padding(.bottom, 10)
 
-            HStack(spacing: 6) {
-                actionButton("🧹") { clearAll() }
+            // 操作栏
+            HStack(spacing: 8) {
+                squareAction("🧹", tint: ds.card) { clearAll() }
                 screenshotButton
-                actionButton("📋") { pasteText() }
+                squareAction("📋", tint: ds.card) { pasteText() }
                 Button {
                     generate(theirMsg: input.trimmingCharacters(in: .whitespacesAndNewlines))
                 } label: {
-                    Text(generating ? "生成中…" : "✨ 生成回复")
-                        .font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                    HStack(spacing: 6) {
+                        if generating { ProgressView().progressViewStyle(.circular).tint(ds.ink) }
+                        Text(generating ? "生成中…" : "生成回复")
+                            .font(.subheadline.bold())
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 46)
+                    .foregroundColor(ds.ink)
+                    .background(ds.accentGradient)
+                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .shadow(color: ds.accent.opacity(0.5), radius: 8, x: 0, y: 3)
                 }
-                .background(accent).clipShape(RoundedRectangle(cornerRadius: 12))
-                .foregroundColor(Color(red: 0.1, green: 0.1, blue: 0.1))
+                .buttonStyle(.plain)
                 .disabled(generating || curMode == nil)
-                actionButton("🔥", tint: Color(red: 1, green: 0.82, blue: 0.86)) { generate(theirMsg: "") }
-                actionButton("💘", tint: Color(red: 1, green: 0.82, blue: 0.86)) { practice() }
+                .opacity(curMode == nil ? 0.5 : 1)
+                squareAction("🔥", tint: ds.pinkSoft) { generate(theirMsg: "") }
+                squareAction("💘", tint: ds.pinkSoft) { practice() }
             }
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
+            .padding(.horizontal, 14)
+            .padding(.bottom, 12)
         }
-        .padding(.top, 8)
-        .background(Color(red: 220/255, green: 223/255, blue: 227/255))
+        .background(ds.panelBg)
     }
 
-    private func actionButton(_ title: String, tint: Color = Color.white, action: @escaping () -> Void) -> some View {
+    private func modeCell(_ m: ModeItem) -> some View {
+        let selected = curMode?.id == m.id
+        return Button {
+            withAnimation(.easeInOut(duration: 0.12)) { curMode = m }
+        } label: {
+            VStack(spacing: 4) {
+                Text(m.em).font(.system(size: 20))
+                Text(m.name).font(.system(size: 11, weight: selected ? .semibold : .regular))
+                    .lineLimit(1).minimumScaleFactor(0.75)
+                    .foregroundColor(selected ? ds.ink : .primary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(selected ? AnyView(ds.accentGradient) : AnyView(ds.card))
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(selected ? ds.accentDeep : ds.hairline, lineWidth: selected ? 2 : 1))
+            .shadow(color: selected ? ds.accent.opacity(0.4) : ds.shadowColor, radius: selected ? 7 : 4, x: 0, y: 2)
+            .scaleEffect(selected ? 1.02 : 1)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func squareAction(_ title: String, tint: Color, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title).font(.system(size: 18))
-                .frame(width: 40, height: 44)
+                .frame(width: 42, height: 46)
                 .background(tint)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .stroke(ds.hairline, lineWidth: 1))
+                .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
         }
         .buttonStyle(.plain)
     }
@@ -207,9 +313,12 @@ struct ContentView: View {
         if #available(iOS 16.0, *) {
             PhotosPicker(selection: $photoItem, matching: .images) {
                 Text("📷").font(.system(size: 18))
-                    .frame(width: 40, height: 44)
-                    .background(Color.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .frame(width: 42, height: 46)
+                    .background(ds.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        .stroke(ds.hairline, lineWidth: 1))
+                    .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
             }
             .onChange(of: photoItem) { item in
                 guard let item else { return }
@@ -220,7 +329,7 @@ struct ContentView: View {
                 }
             }
         } else {
-            actionButton("📷") { status = "截图分析需要 iOS 16 以上" }
+            squareAction("📷", tint: ds.card) { status = "截图分析需要 iOS 16 以上" }
         }
     }
 
@@ -228,33 +337,45 @@ struct ContentView: View {
 
     private var resultsArea: some View {
         ScrollView {
-            VStack(spacing: 8) {
+            VStack(spacing: 10) {
                 if !status.isEmpty {
-                    Text(status).font(.footnote).foregroundColor(.secondary)
+                    HStack(spacing: 6) {
+                        Image(systemName: "info.circle.fill").font(.caption)
+                        Text(status).font(.caption)
+                    }
+                    .foregroundColor(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 ForEach(Array(results.enumerated()), id: \.offset) { _, r in
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: 10) {
                         Text(r).font(.body).frame(maxWidth: .infinity, alignment: .leading)
-                        Button("复制") {
+                        Button {
                             UIPasteboard.general.string = r
                             SharedStore.appendHistory(role: "me", text: r)
                             history = SharedStore.historyMessages()
                             status = "已复制并记入上下文 → 去微信长按粘贴"
+                        } label: {
+                            Text("复制").font(.caption.bold())
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(ds.accentGradient)
+                                .foregroundColor(ds.ink)
+                                .clipShape(Capsule())
                         }
-                        .font(.footnote)
+                        .buttonStyle(.plain)
                     }
-                    .padding(12)
-                    .background(Color(.systemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .padding(14)
+                    .background(ds.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .shadow(color: ds.shadowColor, radius: 5, x: 0, y: 2)
                 }
                 Button("← 返回模式列表") {
                     showingResults = false
                     results = []
                     status = ""
                 }
-                .font(.footnote).padding(.top, 4)
+                .font(.caption).foregroundColor(.secondary).padding(.top, 4)
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
+            .padding(.horizontal, 14).padding(.vertical, 10)
         }
     }
 

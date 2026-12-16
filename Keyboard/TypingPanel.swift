@@ -25,12 +25,13 @@ final class TypingPanel: UIView {
     private var shiftOn = false
     private var showSymbols = false
 
-    private let accent = UIColor(red: 0xff/255, green: 0xd6/255, blue: 0x0a/255, alpha: 1)
+    private let ds = DesignSystemUIKit.shared
+    private let accent = DesignSystemUIKit.shared.accent
     private let keyBg = UIColor.white
 
     // 静态版本用于默认参数（默认参数不能引用实例成员）
     private static let defaultKeyBg = UIColor.white
-    private static let defaultModKeyBg = UIColor(red: 0.17, green: 0.19, blue: 0.22, alpha: 1)
+    private static let defaultModKeyBg = UIColor(red: 0.20, green: 0.22, blue: 0.25, alpha: 1)
 
     private let candidateBar = UIScrollView()
     private let candidateRow = UIStackView()
@@ -58,7 +59,7 @@ final class TypingPanel: UIView {
     // MARK: - 布局
 
     private func setupUI() {
-        backgroundColor = UIColor(red: 0.82, green: 0.84, blue: 0.86, alpha: 1)
+        backgroundColor = ds.panelBg
 
         // 候选条
         candidateBar.showsHorizontalScrollIndicator = false
@@ -104,14 +105,16 @@ final class TypingPanel: UIView {
                          fontSize: CGFloat = 19, action: Selector) -> UIButton {
         let b = UIButton(type: .custom)
         b.setTitle(title, for: .normal)
-        b.titleLabel?.font = .systemFont(ofSize: fontSize, weight: .regular)
+        b.titleLabel?.font = .systemFont(ofSize: fontSize, weight: .medium)
         b.backgroundColor = bg
         b.setTitleColor(fg, for: .normal)
-        b.layer.cornerRadius = 6
+        b.layer.cornerRadius = 8
+        b.layer.cornerCurve = .continuous
         b.layer.shadowColor = UIColor.black.cgColor
-        b.layer.shadowOpacity = 0.25
-        b.layer.shadowOffset = CGSize(width: 0, height: 1)
-        b.layer.shadowRadius = 0
+        b.layer.shadowOpacity = 0.16
+        b.layer.shadowOffset = CGSize(width: 0, height: 1.5)
+        b.layer.shadowRadius = 2
+        b.layer.masksToBounds = false
         b.addTarget(self, action: action, for: .touchUpInside)
         if let w = width { b.widthAnchor.constraint(equalToConstant: w).isActive = true }
         return b
@@ -262,9 +265,14 @@ final class TypingPanel: UIView {
             let b = UIButton(type: .system)
             b.setTitle(c, for: .normal)
             b.titleLabel?.font = .systemFont(ofSize: 15)
-            b.setTitleColor(.black, for: .normal)
-            b.backgroundColor = .white
-            b.layer.cornerRadius = 6
+            b.setTitleColor(ds.ink, for: .normal)
+            b.backgroundColor = ds.card
+            b.layer.cornerRadius = 7
+            b.layer.cornerCurve = .continuous
+            b.layer.shadowColor = UIColor.black.cgColor
+            b.layer.shadowOpacity = 0.10
+            b.layer.shadowOffset = CGSize(width: 0, height: 1)
+            b.layer.shadowRadius = 2
             b.addTarget(self, action: #selector(tapCandidate(_:)), for: .touchUpInside)
             b.accessibilityIdentifier = "cand:\(c)"
             candidateRow.addArrangedSubview(b)
@@ -273,8 +281,8 @@ final class TypingPanel: UIView {
         if candidateRow.arrangedSubviews.isEmpty {
             let hint = UILabel()
             hint.text = isChinese ? "打拼音出中文 · 顶部 😎 回到模式面板" : "English mode · 顶部 😎 回到模式面板"
-            hint.font = .systemFont(ofSize: 12)
-            hint.textColor = UIColor.white.withAlphaComponent(0.9)
+            hint.font = .systemFont(ofSize: 12, weight: .medium)
+            hint.textColor = UIColor.black.withAlphaComponent(0.45)
             candidateRow.addArrangedSubview(hint)
         }
     }

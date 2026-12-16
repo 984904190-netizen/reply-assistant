@@ -19,9 +19,10 @@ class KeyboardViewController: UIInputViewController {
     private let container = UIStackView()
     private var heightConstraint: NSLayoutConstraint!
 
-    private let accent = UIColor(red: 0xff/255, green: 0xd6/255, blue: 0x0a/255, alpha: 1)
-    private let pink   = UIColor(red: 0xff/255, green: 0x7a/255, blue: 0xa2/255, alpha: 1)
-    private let kbBg   = UIColor(red: 0xdc/255, green: 0xdf/255, blue: 0xe3/255, alpha: 1)
+    private let ds     = DesignSystemUIKit.shared
+    private let accent = DesignSystemUIKit.shared.accent
+    private let pink   = DesignSystemUIKit.shared.pink
+    private let kbBg   = DesignSystemUIKit.shared.panelBg
 
     private var groups: [ModeGroup] { PersonaStore.allGroups() }
     private var stage: String { SharedStore.stage }
@@ -101,15 +102,17 @@ class KeyboardViewController: UIInputViewController {
     }
 
     private func button(_ title: String, action: Selector, tag: Int = 0) -> UIButton {
-        let b = UIButton(type: .system)
+        let b = PressButton(type: .system)
         b.setTitle(title, for: .normal)
         b.tag = tag
         b.titleLabel?.font = .systemFont(ofSize: 13, weight: .medium)
-        b.backgroundColor = UIColor.white.withAlphaComponent(0.85)
-        b.setTitleColor(UIColor(red: 0.1, green: 0.1, blue: 0.1, alpha: 1), for: .normal)
-        b.layer.cornerRadius = 9
-        b.layer.borderColor = UIColor(red: 0.82, green: 0.83, blue: 0.85, alpha: 1).cgColor
+        b.backgroundColor = ds.card
+        b.setTitleColor(ds.ink, for: .normal)
+        b.layer.cornerRadius = 10
+        b.layer.cornerCurve = .continuous
+        b.layer.borderColor = ds.hairline.cgColor
         b.layer.borderWidth = 1
+        ds.applyCardShadow(to: b.layer, radius: 3, opacity: 0.07)
         b.addTarget(self, action: action, for: .touchUpInside)
         return b
     }
@@ -125,6 +128,8 @@ class KeyboardViewController: UIInputViewController {
         }
         let mode = button(curMode.map { "\($0.em) \($0.name)" } ?? "选模式", action: #selector(tapModeToggle))
         mode.titleLabel?.font = .systemFont(ofSize: 14, weight: .semibold)
+        mode.backgroundColor = ds.accentSoft
+        mode.layer.borderColor = ds.accent.cgColor
         row.addArrangedSubview(mode)
         let diag = button("📖", action: #selector(tapContext))
         diag.widthAnchor.constraint(equalToConstant: 36).isActive = true
@@ -137,7 +142,11 @@ class KeyboardViewController: UIInputViewController {
         gear.widthAnchor.constraint(equalToConstant: 36).isActive = true
         row.addArrangedSubview(gear)
         let done = button("完成", action: #selector(tapDone))
-        done.widthAnchor.constraint(equalToConstant: 52).isActive = true
+        done.titleLabel?.font = .systemFont(ofSize: 13, weight: .bold)
+        done.backgroundColor = ds.ink
+        done.setTitleColor(.white, for: .normal)
+        done.layer.borderColor = UIColor.clear.cgColor
+        done.widthAnchor.constraint(equalToConstant: 54).isActive = true
         row.addArrangedSubview(done)
         return row
     }
@@ -153,10 +162,12 @@ class KeyboardViewController: UIInputViewController {
             let b = button(g.name, action: #selector(tapGroup(_:)), tag: idx)
             if idx == curGroupIdx {
                 b.backgroundColor = accent
+                b.setTitleColor(ds.ink, for: .normal)
                 b.titleLabel?.font = .boldSystemFont(ofSize: 13)
                 b.layer.borderColor = UIColor(red: 0.9, green: 0.72, blue: 0, alpha: 1).cgColor
+                ds.applyCardShadow(to: b.layer, radius: 5, opacity: 0.16)
             }
-            b.heightAnchor.constraint(equalToConstant: 30).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 32).isActive = true
             row.addArrangedSubview(b)
         }
         scroll.addSubview(row)
@@ -189,10 +200,13 @@ class KeyboardViewController: UIInputViewController {
             let b = button("\(m.em)\n\(m.name)", action: #selector(tapMode(_:)))
             b.titleLabel?.numberOfLines = 2
             b.titleLabel?.font = .systemFont(ofSize: 11)
-            b.heightAnchor.constraint(equalToConstant: 42).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 46).isActive = true
             if curMode?.id == m.id {
                 b.backgroundColor = accent
                 b.titleLabel?.font = .boldSystemFont(ofSize: 11)
+                b.layer.borderColor = UIColor(red: 0.9, green: 0.72, blue: 0, alpha: 1).cgColor
+                b.layer.borderWidth = 2
+                ds.applyCardShadow(to: b.layer, radius: 6, opacity: 0.18)
             }
             b.accessibilityIdentifier = "mode:\(m.id)"
             row?.addArrangedSubview(b)
@@ -210,12 +224,16 @@ class KeyboardViewController: UIInputViewController {
         row.translatesAutoresizingMaskIntoConstraints = false
         for s in PersonaStore.shared.stages {
             let b = button(s, action: #selector(tapStage(_:)))
+            b.layer.cornerRadius = 14
+            b.layer.cornerCurve = .continuous
             if s == stage {
                 b.backgroundColor = pink
                 b.setTitleColor(.white, for: .normal)
-                b.layer.borderColor = UIColor(red: 1, green: 0.36, blue: 0.54, alpha: 1).cgColor
+                b.titleLabel?.font = .boldSystemFont(ofSize: 13)
+                b.layer.borderColor = UIColor.clear.cgColor
+                ds.applyCardShadow(to: b.layer, radius: 5, opacity: 0.20)
             }
-            b.heightAnchor.constraint(equalToConstant: 28).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 30).isActive = true
             row.addArrangedSubview(b)
         }
         scroll.addSubview(row)
@@ -243,15 +261,20 @@ class KeyboardViewController: UIInputViewController {
         }
         let gen = button("✨ 生成回复", action: #selector(tapGenerate))
         gen.backgroundColor = accent
+        gen.setTitleColor(ds.ink, for: .normal)
         gen.titleLabel?.font = .boldSystemFont(ofSize: 15)
-        gen.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        gen.layer.borderColor = UIColor(red: 0.9, green: 0.72, blue: 0, alpha: 1).cgColor
+        gen.layer.borderWidth = 1.5
+        ds.applyCardShadow(to: gen.layer, radius: 7, opacity: 0.20)
+        gen.heightAnchor.constraint(equalToConstant: 46).isActive = true
         row.addArrangedSubview(gen)
         for (t, a) in [("🔥", #selector(tapProactive)), ("💘", #selector(tapPractice))] {
             let b = button(t, action: a)
-            b.backgroundColor = UIColor(red: 1, green: 0.82, blue: 0.86, alpha: 1)
+            b.backgroundColor = ds.pinkSoft
+            b.layer.borderColor = ds.pink.withAlphaComponent(0.35).cgColor
             b.titleLabel?.font = .systemFont(ofSize: 18)
             b.widthAnchor.constraint(equalToConstant: 40).isActive = true
-            b.heightAnchor.constraint(equalToConstant: 44).isActive = true
+            b.heightAnchor.constraint(equalToConstant: 46).isActive = true
             row.addArrangedSubview(b)
         }
         // ⌨️ 打字：切到全拼输入面板
@@ -259,7 +282,7 @@ class KeyboardViewController: UIInputViewController {
         type.accessibilityIdentifier = "openTyping"
         type.titleLabel?.font = .systemFont(ofSize: 18)
         type.widthAnchor.constraint(equalToConstant: 40).isActive = true
-        type.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        type.heightAnchor.constraint(equalToConstant: 46).isActive = true
         row.addArrangedSubview(type)
         return row
     }
@@ -276,8 +299,10 @@ class KeyboardViewController: UIInputViewController {
 
         for (i, r) in results.enumerated() {
             let wrap = UIView()
-            wrap.backgroundColor = .white
-            wrap.layer.cornerRadius = 10
+            wrap.backgroundColor = ds.card
+            wrap.layer.cornerRadius = 12
+            wrap.layer.cornerCurve = .continuous
+            ds.applyCardShadow(to: wrap.layer, radius: 5, opacity: 0.09)
             let lab = UILabel()
             lab.text = r
             lab.font = .systemFont(ofSize: 12)
@@ -287,8 +312,12 @@ class KeyboardViewController: UIInputViewController {
             ins.tag = i
             ins.translatesAutoresizingMaskIntoConstraints = false
             ins.backgroundColor = accent
+            ins.setTitleColor(ds.ink, for: .normal)
             ins.titleLabel?.font = .boldSystemFont(ofSize: 11)
-            ins.widthAnchor.constraint(equalToConstant: 46).isActive = true
+            ins.layer.cornerRadius = 10
+            ins.layer.cornerCurve = .continuous
+            ds.applyCardShadow(to: ins.layer, radius: 4, opacity: 0.18)
+            ins.widthAnchor.constraint(equalToConstant: 48).isActive = true
             wrap.addSubview(lab)
             wrap.addSubview(ins)
             NSLayoutConstraint.activate([
@@ -544,6 +573,19 @@ class KeyboardViewController: UIInputViewController {
         format.scale = 1
         return UIGraphicsImageRenderer(size: target, format: format).image { _ in
             image.draw(in: CGRect(origin: .zero, size: target))
+        }
+    }
+}
+
+/// 按压轻微缩放反馈的按钮，提升键盘点击手感。
+final class PressButton: UIButton {
+    override var isHighlighted: Bool {
+        didSet {
+            let scale: CGFloat = isHighlighted ? 0.94 : 1.0
+            UIView.animate(withDuration: 0.1, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+                self.transform = CGAffineTransform(scaleX: scale, y: scale)
+                self.alpha = isHighlighted ? 0.85 : 1.0
+            }
         }
     }
 }

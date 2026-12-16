@@ -49,6 +49,11 @@ targets:
     sources:
       - path: Keyboard
       - path: Shared
+        excludes:
+          # 闪退修复：话术库 828KB / 8288 条只在主 App 演示模式用，
+          # 键盘扩展加载它会让内存峰值翻倍，切键盘时被系统 Jetsam 杀掉=闪退。
+          # 键盘无 Key 时用 PersonaDB 内置的 347 条 demos 兜底，功能不丢。
+          - "CorpusDB.json"
     info:
       path: Keyboard/Info.plist
       properties:

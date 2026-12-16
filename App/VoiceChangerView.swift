@@ -22,8 +22,9 @@ struct VoiceChangerView: View {
     @State private var showTools = false
     @Environment(\.presentationMode) private var presentation
 
-    private let accent = Color(red: 1, green: 214/255, blue: 10/255)
-    private let pink = Color(red: 1, green: 122/255, blue: 162/255)
+    private let ds = DesignSystem.shared
+    private let accent = DesignSystem.shared.accent
+    private let pink = DesignSystem.shared.pink
 
     private var availableVoices: [VoiceOption] {
         mode == .local ? VoiceChanger.localVoices : VoiceChanger.voices
@@ -181,8 +182,9 @@ struct VoiceChangerView: View {
                         }
                     }
                     .padding(16)
-                    .background(Color(.systemBackground))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .background(ds.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: ds.shadowColor, radius: 8, x: 0, y: 3)
 
                     // 变声按钮
                     Button {
@@ -240,8 +242,9 @@ struct VoiceChangerView: View {
                                 .multilineTextAlignment(.center)
                         }
                         .padding(16)
-                        .background(Color(.systemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .background(ds.card)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .shadow(color: ds.shadowColor, radius: 8, x: 0, y: 3)
                     }
 
                     if !status.isEmpty {
