@@ -22,6 +22,7 @@ struct PersonaDB: Codable {
     let stages: [String]
     let stageDesc: [String: String]
     let demos: [String: [String]]
+    var corpus: [String: [String]] = [:]   // 真实开源话术库（5353 条）
 
     var isParseMode: (String) -> Bool { { parseIds.contains($0) } }
 }
@@ -30,12 +31,27 @@ enum PersonaStore {
     static let shared: PersonaDB = {
         guard let url = Bundle.main.url(forResource: "PersonaDB", withExtension: "json"),
               let data = try? Data(contentsOf: url),
-              let db = try? JSONDecoder().decode(PersonaDB.self, from: data)
+              var db = try? JSONDecoder().decode(PersonaDB.self, from: data)
         else {
             return PersonaDB(groups: [], parseIds: [], genericDemo: [], stages: [], stageDesc: [:], demos: [:])
         }
+        // 加载真实开源话术库并合并
+        if let cUrl = Bundle.main.url(forResource: "CorpusDB", withExtension: "json"),
+           let cData = try? Data(contentsOf: cUrl),
+           let corpus = try? JSONDecoder().decode([String: [String]].self, from: cData) {
+            db.corpus = corpus
+        }
         return db
     }()
+
+    /// 取某模式的候选：真实话术优先随机轮换，不足则补手写演示
+    static func replies(id: String, n: Int = 3) -> [String] {
+        let real = shared.corpus[id] ?? []
+        let hand = shared.demos[id] ?? []
+        let pool = real.count >= n ? real : real + hand
+        if pool.isEmpty { return Array(shared.genericDemo.prefix(n)) }
+        return Array(pool.shuffled().prefix(n))
+    }
 
     /// 内置分组 + 本机自定义人设分组（与网页版「🎭 我的」一致）
     static func allGroups() -> [ModeGroup] {
@@ -75,10 +91,16 @@ enum SharedStore {
         set { d.set(newValue, forKey: "api_model") }
     }
 
-    /// ElevenLabs API Key（变声用，与文本大模型 Key 分开存，只存本机）
+    /// ElevenLabs API Key（AI 变声用，与文本大模型 Key 分开存，只存本机）
     static var elevenKey: String {
         get { d.string(forKey: "eleven_key") ?? "" }
         set { d.set(newValue, forKey: "eleven_key") }
+    }
+
+    /// 变声模式：local = 本机免费免注册；ai = ElevenLabs 真人声优级
+    static var voiceMode: String {
+        get { d.string(forKey: "voice_mode") ?? "local" }
+        set { d.set(newValue, forKey: "voice_mode") }
     }
     static var stage: String {
         get { d.string(forKey: "stage") ?? "暧昧期" }

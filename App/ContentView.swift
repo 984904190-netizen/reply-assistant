@@ -306,8 +306,8 @@ struct ContentView: View {
             do {
                 let replies: [String]
                 if SharedStore.apiKey.isEmpty {
-                    let pool = db.demos[mode.id] ?? db.genericDemo
-                    replies = pool.isEmpty ? ["⚠️ 演示库为空，请在 ⚙️ 里配置 API Key"] : Array(pool.prefix(3))
+                    let r = PersonaStore.replies(id: mode.id, n: 3)
+                    replies = r.isEmpty ? ["⚠️ 演示库为空，请在 ⚙️ 里配置 API Key"] : r
                 } else {
                     replies = try await APIClient.generate(mode: mode, context: context,
                                                            theirMsg: theirMsg, stage: curStage)

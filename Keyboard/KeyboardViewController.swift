@@ -505,8 +505,8 @@ class KeyboardViewController: UIInputViewController {
         runTask(label: "⏳ 生成中…") {
             let context = SharedStore.contextText(limit: 30)
             if SharedStore.apiKey.isEmpty {
-                let pool = PersonaStore.shared.demos[mode.id] ?? PersonaStore.shared.genericDemo
-                return pool.isEmpty ? ["⚠️ 演示库为空，请点 ⚙️ 配置 API Key"] : Array(pool.prefix(3))
+                let replies = PersonaStore.replies(id: mode.id, n: 3)
+                return replies.isEmpty ? ["⚠️ 演示库为空，请点 ⚙️ 配置 API Key"] : replies
             }
             return try await APIClient.generate(mode: mode, context: context,
                                                 theirMsg: theirMsg, stage: self.stage)
