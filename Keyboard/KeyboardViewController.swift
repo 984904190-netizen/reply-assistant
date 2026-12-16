@@ -584,7 +584,7 @@ final class PressButton: UIButton {
             let scale: CGFloat = isHighlighted ? 0.94 : 1.0
             UIView.animate(withDuration: 0.1, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
                 self.transform = CGAffineTransform(scaleX: scale, y: scale)
-                self.alpha = isHighlighted ? 0.85 : 1.0
+                self.alpha = self.isHighlighted ? 0.85 : 1.0
             }
         }
     }
