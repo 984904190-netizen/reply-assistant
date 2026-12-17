@@ -79,7 +79,7 @@ struct ContentView: View {
     private var keyboardInstalled: Bool {
         let systemBundles = ["com.apple.keyboard", "com.apple.PassbookKeyboard",
                              "com.apple.CharacterPaletteIM", "com.apple.DictationIM"]
-        return UITextInputMode.activeInputModes.contains { mode in
+        return UITextInputMode.activeInputModes().contains { mode in
             let id = (mode.value(forKey: "identifier") as? String) ?? ""
             return !id.isEmpty && !systemBundles.contains { id.hasPrefix($0) }
         }
