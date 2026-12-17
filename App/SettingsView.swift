@@ -40,6 +40,13 @@ struct SettingsView: View {
                 Section(header: Text("键盘启用步骤（首次必做）")) {
                     Text("1. 设置 → 通用 → 键盘 → 键盘\n2. 添加新键盘 → 选「嘴替键盘」\n3. 点它 → 打开「允许完全访问」（联网和读剪贴板必需）\n4. 在微信切到嘴替键盘，选模式，点 ✨ 生成，点「插入」直接发")
                         .font(.footnote)
+                    Button("打开系统键盘设置") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                    Text("若「添加新键盘」里找不到「嘴替键盘」：说明签名工具没把键盘扩展签进包里。主 App 能装 ≠ 键盘能装。请换用会正确签名 App Extension 的签名方式重新签名。")
+                        .font(.caption2).foregroundColor(.orange)
                 }
 
                 Section(header: Text("🎙️ 变声（双模式）")) {
