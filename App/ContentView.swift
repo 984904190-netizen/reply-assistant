@@ -12,6 +12,7 @@ struct ContentView: View {
     @State private var generating = false
     @State private var showSettings = false
     @State private var showVoiceChanger = false
+    @State private var showKeyboardHelp = false
     @State private var showingResults = false
     @State private var history = SharedStore.historyMessages()
     @State private var stage = SharedStore.stage
@@ -37,14 +38,26 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     HStack(spacing: 10) {
+                        toolbarIcon("⌨️") { showKeyboardHelp = true }
                         toolbarIcon("🎙️") { showVoiceChanger = true }
-                        toolbarIcon("🎭") { showSettings = true }
                         toolbarIcon("⚙️") { showSettings = true }
                     }
                 }
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
+            .alert("键盘启用检测", isPresented: $showKeyboardHelp) {
+                Button("去系统设置添加") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button("知道了", role: .cancel) {}
+            } message: {
+                Text(keyboardInstalled
+                     ? "✅ 系统里已检测到第三方键盘。\n\n若「添加新键盘」列表里没有「嘴替键盘」，请回到微信输入框点键盘左上角 ⌨️ 图标切换。"
+                     : "⚠️ 系统里没有检测到任何第三方键盘。\n\n请到 设置 → 通用 → 键盘 → 键盘 → 添加新键盘，看是否有「嘴替键盘」。\n\n如果列表里根本没有它——说明签名工具（全能签）没有把键盘扩展签进安装包，主 App 能装但键盘不会显示。这种情况需要换签名方式。")
+            }
         }
         .navigationViewStyle(.stack)
         .accentColor(ds.ink)
@@ -60,6 +73,16 @@ struct ContentView: View {
                 .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
         }
         .buttonStyle(.plain)
+    }
+
+    /// 系统里是否已启用第三方键盘（系统自带的不计入）
+    private var keyboardInstalled: Bool {
+        let systemBundles = ["com.apple.keyboard", "com.apple.PassbookKeyboard",
+                             "com.apple.CharacterPaletteIM", "com.apple.DictationIM"]
+        return UITextInputMode.activeInputModes().contains { mode in
+            let id = (mode.value(forKey: "identifier") as? String) ?? ""
+            return !id.isEmpty && !systemBundles.contains { id.hasPrefix($0) }
+        }
     }
 
     // MARK: - 聊天气泡区
