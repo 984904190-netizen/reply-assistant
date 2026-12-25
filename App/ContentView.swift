@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var showingResults = false
     @State private var history = SharedStore.historyMessages()
     @State private var stage = SharedStore.stage
+    @State private var smartOn = SharedStore.smartOn
     @State private var photoItem: PhotosPickerItem?
 
     private let db = PersonaStore.shared
@@ -278,11 +279,25 @@ struct ContentView: View {
                 screenshotButton
                 squareAction("📋", tint: ds.card) { pasteText() }
                 Button {
+                    smartOn.toggle()
+                    SharedStore.smartOn = smartOn
+                } label: {
+                    Text(smartOn ? "🪄 ✓" : "🪄")
+                        .font(.subheadline.bold())
+                        .frame(width: 46, minHeight: 46)
+                        .foregroundColor(smartOn ? .white : ds.ink)
+                        .background(smartOn ? AnyShapeStyle(ds.pinkGradient) : AnyShapeStyle(ds.card))
+                        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous)
+                            .stroke(smartOn ? ds.pink.opacity(0.4) : ds.hairline, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                Button {
                     generate(theirMsg: input.trimmingCharacters(in: .whitespacesAndNewlines))
                 } label: {
                     HStack(spacing: 6) {
                         if generating { ProgressView().progressViewStyle(.circular).tint(ds.ink) }
-                        Text(generating ? "生成中…" : "生成回复")
+                        Text(generating ? "生成中…" : (smartOn ? "🪄 智能回复" : "生成回复"))
                             .font(.subheadline.bold())
                     }
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -292,8 +307,8 @@ struct ContentView: View {
                     .shadow(color: ds.accent.opacity(0.5), radius: 8, x: 0, y: 3)
                 }
                 .buttonStyle(.plain)
-                .disabled(generating || curMode == nil)
-                .opacity(curMode == nil ? 0.5 : 1)
+                .disabled(generating || (!smartOn && curMode == nil))
+                .opacity((!smartOn && curMode == nil) ? 0.5 : 1)
                 squareAction("🔥", tint: ds.pinkSoft) { generate(theirMsg: "") }
                 squareAction("💘", tint: ds.pinkSoft) { practice() }
             }
@@ -398,12 +413,18 @@ struct ContentView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .shadow(color: ds.shadowColor, radius: 5, x: 0, y: 2)
                 }
-                Button("← 返回模式列表") {
-                    showingResults = false
-                    results = []
-                    status = ""
+                HStack(spacing: 14) {
+                    Button("🔄 换一批") {
+                        generate(theirMsg: input.trimmingCharacters(in: .whitespacesAndNewlines))
+                    }
+                    .font(.caption.bold()).foregroundColor(ds.accentDeep).padding(.top, 4)
+                    Button("← 返回模式列表") {
+                        showingResults = false
+                        results = []
+                        status = ""
+                    }
+                    .font(.caption).foregroundColor(.secondary).padding(.top, 4)
                 }
-                .font(.caption).foregroundColor(.secondary).padding(.top, 4)
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
         }
@@ -442,11 +463,35 @@ struct ContentView: View {
     }
 
     private func generate(theirMsg: String) {
-        guard let mode = curMode else { return }
         if !theirMsg.isEmpty {
             SharedStore.appendHistory(role: "them", text: theirMsg)
             history = SharedStore.historyMessages()
         }
+        // 🪄 智能识别：自动识别关系+意图，检索真实话术（离线可用）
+        if smartOn {
+            var input = theirMsg
+            if input.isEmpty { input = history.last(where: { $0.role == "them" })?.text ?? "" }
+            guard !input.isEmpty else {
+                status = "🪄 请先输入对方的话，再点智能回复"
+                return
+            }
+            generating = true
+            showingResults = true
+            results = ["⏳ 智能识别中…"]
+            status = ""
+            Task {
+                let s = SmartReply.suggest(text: input, n: 6)
+                let badge = "🪄 \(s.relationEm)\(s.relationName) ｜ 模式："
+                    + s.ranked.prefix(3).map { SmartReply.name($0.id) }.joined(separator: "、")
+                let replies = s.replies.map { $0.text }
+                await MainActor.run {
+                    results = replies.isEmpty ? [badge, "没匹配到合适的回复——把人物关系和对方原话说清楚再试"] : [badge] + replies
+                    generating = false
+                }
+            }
+            return
+        }
+        guard let mode = curMode else { return }
         generating = true
         showingResults = true
         results = ["⏳ 生成中…"]

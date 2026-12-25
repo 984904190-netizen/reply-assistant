@@ -9,6 +9,8 @@ class KeyboardViewController: UIInputViewController {
     private var showingResults = false
     private var showingSettings = false
     private var showingTyping = false          // 全拼输入面板
+    private var lastBadge = ""                 // 最近一次智能识别的关系/模式徽标
+    private var lastAction: (() -> Void)? = nil  // 结果页「换一批」用，重新执行上次生成
     private lazy var typingPanel: TypingPanel = {
         let p = TypingPanel()
         p.translatesAutoresizingMaskIntoConstraints = false
@@ -134,6 +136,14 @@ class KeyboardViewController: UIInputViewController {
         let diag = button("📖", action: #selector(tapContext))
         diag.widthAnchor.constraint(equalToConstant: 36).isActive = true
         row.addArrangedSubview(diag)
+        let smart = button(SharedStore.smartOn ? "🪄✓" : "🪄", action: #selector(tapSmart))
+        smart.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        smart.accessibilityIdentifier = "smartToggle"
+        if SharedStore.smartOn {
+            smart.backgroundColor = pink
+            smart.setTitleColor(.white, for: .normal)
+        }
+        row.addArrangedSubview(smart)
         let kb = button(showingTyping ? "😎" : "⌨️", action: #selector(tapTypingToggle))
         kb.widthAnchor.constraint(equalToConstant: 36).isActive = true
         kb.accessibilityIdentifier = "typingToggle"
@@ -259,7 +269,8 @@ class KeyboardViewController: UIInputViewController {
             b.heightAnchor.constraint(equalToConstant: 44).isActive = true
             row.addArrangedSubview(b)
         }
-        let gen = button("✨ 生成回复", action: #selector(tapGenerate))
+        let gen = button(SharedStore.smartOn ? "🪄 智能回复" : "✨ 生成回复", action: #selector(tapGenerate))
+        gen.accessibilityIdentifier = "generate"
         gen.backgroundColor = accent
         gen.setTitleColor(ds.ink, for: .normal)
         gen.titleLabel?.font = .boldSystemFont(ofSize: 15)
@@ -292,9 +303,11 @@ class KeyboardViewController: UIInputViewController {
         box.axis = .vertical
         box.spacing = 6
         let hint = UILabel()
-        hint.text = results.isEmpty ? "点顶部模式名返回模式列表" : "点「插入」直接发到输入框"
+        hint.text = results.isEmpty ? "点顶部模式名返回模式列表" : (lastBadge.isEmpty ? "点「插入」直接发到输入框 · 可连续插入/换一批" : lastBadge)
         hint.font = .systemFont(ofSize: 10)
         hint.textColor = .gray
+        hint.numberOfLines = 1
+        hint.lineBreakMode = .byTruncatingHead
         box.addArrangedSubview(hint)
 
         for (i, r) in results.enumerated() {
@@ -331,6 +344,25 @@ class KeyboardViewController: UIInputViewController {
             ])
             box.addArrangedSubview(wrap)
         }
+
+        // 连续使用：插入后不退出结果页，「换一批」直接重新生成，不用来回按返回
+        let actRow = UIStackView()
+        actRow.axis = .horizontal
+        actRow.spacing = 6
+        let again = button("🔄 换一批", action: #selector(tapRegen))
+        again.accessibilityIdentifier = "regen"
+        again.backgroundColor = accent
+        again.setTitleColor(ds.ink, for: .normal)
+        again.titleLabel?.font = .boldSystemFont(ofSize: 12)
+        again.heightAnchor.constraint(equalToConstant: 32).isActive = true
+        actRow.addArrangedSubview(again)
+        let back = button("↩ 返回模式", action: #selector(tapModeToggle))
+        back.titleLabel?.font = .systemFont(ofSize: 12)
+        back.heightAnchor.constraint(equalToConstant: 32).isActive = true
+        actRow.addArrangedSubview(back)
+        let flex = UIView()
+        actRow.addArrangedSubview(flex)
+        box.addArrangedSubview(actRow)
         return box
     }
 
@@ -409,6 +441,14 @@ class KeyboardViewController: UIInputViewController {
         render()
     }
 
+    /// 🪄 智能识别开关
+    @objc private func tapSmart() {
+        SharedStore.smartOn.toggle()
+        showingResults = false
+        showingSettings = false
+        render()
+    }
+
     @objc private func tapGroup(_ sender: UIButton) {
         curGroupIdx = sender.tag
         if groups.indices.contains(curGroupIdx) { curMode = groups[curGroupIdx].modes.first }
@@ -461,10 +501,23 @@ class KeyboardViewController: UIInputViewController {
 
     @objc private func tapGenerate() {
         let clip = hasFullAccess ? (UIPasteboard.general.string ?? "") : ""
+        lastAction = { [weak self] in self?.tapGenerate() }
         generate(theirMsg: clip)
     }
 
-    @objc private func tapProactive() { generate(theirMsg: "") }
+    @objc private func tapProactive() {
+        lastAction = { [weak self] in self?.tapProactive() }
+        generate(theirMsg: "")
+    }
+
+    /// 🔄 结果页换一批：重新执行上一次生成动作（会重新读剪贴板，天然支持连续对话）
+    @objc private func tapRegen() {
+        if let act = lastAction {
+            act()
+        } else {
+            showToast("先点 ✨ 生成一次，再用 🔄 换一批")
+        }
+    }
 
     @objc private func tapPractice() {
         runTask(label: "💘 陪练中…") {
@@ -477,10 +530,11 @@ class KeyboardViewController: UIInputViewController {
     @objc private func tapInsert(_ sender: UIButton) {
         guard sender.tag < results.count else { return }
         let text = results[sender.tag]
+        if text.hasPrefix("🪄") { showToast("这行是识别信息，点下面的回复行插入") ; return }
         textDocumentProxy.insertText(text)
         SharedStore.appendHistory(role: "me", text: text)
-        showingResults = false
-        render()
+        // 插入后停留在结果页：可继续换一批或插入其他备选，不用按返回
+        showToast("✅ 已插入，可继续选其他回复或 🔄 换一批")
     }
 
     @objc private func tapSettings() {
@@ -530,6 +584,10 @@ class KeyboardViewController: UIInputViewController {
     // MARK: - 生成
 
     private func generate(theirMsg: String) {
+        if SharedStore.smartOn {
+            smartGenerate(theirMsg: theirMsg)
+            return
+        }
         guard let mode = curMode else { return }
         runTask(label: "⏳ 生成中…") {
             let context = SharedStore.contextText(limit: 30)
@@ -539,6 +597,32 @@ class KeyboardViewController: UIInputViewController {
             }
             return try await APIClient.generate(mode: mode, context: context,
                                                 theirMsg: theirMsg, stage: self.stage)
+        }
+    }
+
+    /// 🪄 智能识别生成：自动识别「人物关系 + 意图场景」，检索真实话术出回复。
+    /// 离线可用（无需 API Key）；首行是识别徽标，插入时自动跳过。
+    private func smartGenerate(theirMsg: String) {
+        if !theirMsg.isEmpty {
+            SharedStore.appendHistory(role: "them", text: theirMsg)
+        }
+        // 识别文本：剪贴板优先，否则用上下文里最后一条对方发言
+        var input = theirMsg
+        if input.isEmpty {
+            input = SharedStore.historyMessages().last(where: { $0.role == "them" })?.text ?? ""
+        }
+        guard !input.isEmpty else {
+            showToast("🪄 先复制对方的话（需开「允许完全访问」）再点生成")
+            return
+        }
+        runTask(label: "🪄 智能识别中…") {
+            let s = SmartReply.suggest(text: input, n: 6)
+            let badge = "🪄 \(s.relationEm)\(s.relationName) ｜ 模式："
+                + s.ranked.prefix(3).map { SmartReply.name($0.id) }.joined(separator: "、")
+            let replies = s.replies.map { $0.text }
+            return replies.isEmpty
+                ? [badge, "没匹配到合适的回复——把人物关系说清楚（如：领导 / 追的女生 / 房东）并带上对方原话，再点 🔄 换一批"]
+                : [badge] + replies
         }
     }
 

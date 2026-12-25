@@ -138,6 +138,12 @@ enum SharedStore {
         set { d.set(newValue, forKey: "stage") }
     }
 
+    /// 🪄 智能识别开关：开启后点 ✨ 不再按手动模式生成，而是自动识别关系/意图出回复
+    static var smartOn: Bool {
+        get { d.bool(forKey: "smart_on") }
+        set { d.set(newValue, forKey: "smart_on") }
+    }
+
     /// 聊天上下文（最近 N 条，跨 App/键盘共享）——对标心动嘴替的上下文记忆
     static func historyMessages() -> [(role: String, text: String)] {
         guard let arr = d.array(forKey: "history") as? [[String: String]] else { return [] }
