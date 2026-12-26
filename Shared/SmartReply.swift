@@ -16,6 +16,8 @@ struct SmartSuggestion {
     let relationEm: String      // 👔 / 🎯
     let ranked: [(id: String, score: Double)]      // 模式 Top6
     let replies: [(text: String, mode: String, modeName: String)]  // 可发送回复
+    let scene: String?                              // 命中的人物关系×场景
+    let decodeAsk: Bool                             // 是否明确求解读
 }
 
 enum SmartReply {
@@ -47,11 +49,11 @@ enum SmartReply {
 
     private static let rels: [Relation] = [
         Relation(key: "leader", name: "领导/上司", em: "👔", words: ["领导","老板","上司","张总","王总","李总","经理","主管","总监","boss","大老板","一把手"]),
-        Relation(key: "gov", name: "体制内", em: "🏛️", words: ["处长","局长","科长","主任","体制","单位","编制","公务员","处里","科里","班子成员","组织","党组"]),
+        Relation(key: "gov", name: "体制内", em: "🏛️", words: ["处长","局长","科长","主任","体制","单位","编制","公务员","处里","科里","班子成员","组织","党组","老同志"]),
         Relation(key: "colleague", name: "同事", em: "👥", words: ["同事","部门","跨部门","对接","组里","搭档","同组","项目组"]),
         Relation(key: "lover", name: "恋人/对象", em: "💑", words: ["女朋友","女友","老婆","媳妇","男朋友","男友","老公","对象","媳妇儿"]),
         Relation(key: "crush", name: "喜欢的人/暧昧", em: "💗", words: ["暗恋","心动","追她","追他","追的女生","追的男生","追的人","暧昧","暧昧对象","女神","男神","喜欢的人","喜欢的女生","喜欢的男生","相亲对象","她没回","他没回","女生","你是好人","好人卡"]),
-        Relation(key: "elder", name: "父母长辈", em: "👴", words: ["爸妈","我爸","我妈","父亲","母亲","长辈","爷爷奶奶","姥姥","姥爷","岳父","岳母","公公","婆婆","老人","叔叔","阿姨","爸爸","妈妈","奶奶","爷爷","外婆","外公","丈母娘","老丈人"]),
+        Relation(key: "elder", name: "父母长辈", em: "👴", words: ["爸妈","我爸","我妈","父亲","母亲","长辈","爷爷奶奶","姥姥","姥爷","岳父","岳母","公公","婆婆","老人","叔叔","阿姨","爸爸","妈妈","奶奶","爷爷","外婆","外公","丈母娘","老丈人","爸","妈"]),
         Relation(key: "relative", name: "亲戚", em: "🧧", words: ["亲戚","姑姑","舅舅","大姨","表哥","表姐","堂哥","表弟","过年","催婚","压岁钱","走亲戚"]),
         Relation(key: "friend", name: "朋友", em: "🤝", words: ["朋友","兄弟","哥们","姐妹","闺蜜","老铁","好基友","发小"]),
         Relation(key: "housing", name: "房东/中介", em: "🏠", words: ["房东","中介","租房","房租","押金","看房","房源","户型","买房","卖房","链家","贝壳"]),
@@ -61,7 +63,7 @@ enum SmartReply {
     ]
 
     /// 人物/亲属称谓是强信号；「对象」「朋友」这类泛词是弱信号
-    private static let strongWords: Set<String> = ["爸爸","妈妈","奶奶","爷爷","外婆","外公","姥爷","姥姥","舅舅","姑姑","大姨","伯父","领导","老板","经理","主管","总监","房东","中介","客服","闺蜜","兄弟","哥们","女朋友","男朋友","老婆","老公","媳妇","同事","亲戚","甲方","客户","销售","推销","女生","男生","刚加"]
+    private static let strongWords: Set<String> = ["爸爸","妈妈","爸","妈","奶奶","爷爷","外婆","外公","姥爷","姥姥","舅舅","姑姑","大姨","伯父","领导","老板","经理","主管","总监","房东","中介","客服","闺蜜","兄弟","哥们","女朋友","男朋友","老婆","老公","媳妇","同事","亲戚","甲方","客户","销售","推销","女生","男生","刚加","老同志"]
 
     // MARK: 意图→模式规则（与 JS 版逐条对应）
 
@@ -94,7 +96,7 @@ enum SmartReply {
         Rule(ids: ["jt"], w: 3, words: ["敬酒","喝酒","酒桌","干杯","挡酒","酒局","饭局"]),
         /* 情感·意图细分 */
         Rule(ids: ["jubiao"], w: 5, words: ["表白","被表白","拒绝表白","不喜欢他","不喜欢她","不想伤害","不想接受他","只想做朋友","你是好人","还是做朋友","做朋友吧","好人卡","我们不合适"]),
-        Rule(ids: ["cl","qt"], w: 3, words: ["进展太快","太快了","慢慢来","节奏太快","说在忙","最近在忙","先不聊","要下线","改天聊"]),
+        Rule(ids: ["cl","qt"], w: 1.5, words: ["进展太快","太快了","慢慢来","节奏太快","说在忙","最近在忙","先不聊","要下线","改天聊"]),
         Rule(ids: ["jr","zj"], w: 3.5, words: ["问工资","挣多少钱","工资多少","月薪多少","一个月挣","收入多少"]),
         Rule(ids: ["jubang","jj2"], w: 4, words: ["委婉","不方便去","去不了","推掉","不想去","婉拒"]),
         /* v47 压测补规则 */
@@ -161,7 +163,6 @@ enum SmartReply {
         Rule(ids: ["fl"], w: 3, words: ["随礼","份子","红包包多少","结婚随","回礼"]),
         Rule(ids: ["hbt"], w: 3, words: ["红包","转账给你","收下吧","压岁"]),
         Rule(ids: ["qr"], w: 3, words: ["求人","麻烦你","托关系","帮忙办","求您"]),
-        Rule(ids: ["qr"], w: 4, words: ["降价","压价","预算有限","便宜点","再降一点","优惠一点"]),
         Rule(ids: ["kc"], w: 3, words: ["在吗","在么","找我什么事","有事吗"]),
         Rule(ids: ["dx"], w: 3, words: ["谢谢","感谢","太感谢","多亏你"]),
         Rule(ids: ["mh"], w: 3, words: ["冲突","争执","谈判","谈崩","僵住了"]),
@@ -173,8 +174,8 @@ enum SmartReply {
         Rule(ids: ["tuijian"], w: 4, words: ["推销","办卡","了解一下","保险","贷款电话","课程推销","骚扰电话"]),
         Rule(ids: ["bxt"], w: 3, words: ["卖保险","保险推销","亲友卖保险"]),
         /* 砍价 */
-        Rule(ids: ["zb2"], w: 3, words: ["中介费","压价","砍价","便宜点","房子贵","租金","议价","这套房"]),
-        Rule(ids: ["kf"], w: 3, words: ["优惠","便宜","最低价","包邮","比别家","赠品","客服说"]),
+        Rule(ids: ["zb2"], w: 3, words: ["中介费","压价","砍价","便宜点","房子贵","租金","议价","这套房","涨房租","涨租"]),
+        Rule(ids: ["kf"], w: 3, words: ["优惠","便宜","最低价","包邮","比别家","赠品","客服说","报价","预算有限","再降一点"]),
         Rule(ids: ["wl"], w: 3, words: ["噪音","漏水","物业","邻居","扰民","装修吵","物业费"]),
         /* 节日 */
         Rule(ids: ["zhufu"], w: 3, words: ["祝福","节日快乐","新年好","元旦","中秋","节日发"]),
@@ -257,9 +258,12 @@ enum SmartReply {
     )
 
     // MARK: 「真人可发」硬过滤
-    // 解读体（领导台词'——实际是…）、分析文（本质是/潜台词）、案例题、分版教程体
-    // 都不是真人能直接发送的回复，检索时直接跳过。解读本职池豁免。
-    private static let decodePools: Set<String> = ["hc","lyy","kt","yw","sh","fc","jrx","fx","qt","d1"]
+    // 解读体（领导台词'——实际是…）、分析文（本质是/潜台词）、案例题、分版教程体、
+    // 元问题标题（「…怎么回」）都不是真人能直接发送的回复。
+    private static let decodePools: Set<String> = ["hc","lyy","kt","yw","sh","fc","jrx","fx","qt","d1","cl","zs"]
+    private static let decodeAskRegex = try? NSRegularExpression(
+        pattern: "什么意思|啥意思|怎么理解|如何理解|言外之意|潜台词|是不是暗示|是不是在暗示|是不是在说|帮我分析|分析一下|解读|翻译一下|什么套路|话里有话|代表什么|黑话|到底想说|什么叫|怎么解读|拆解一下|这句话说明"
+    )
     private static let whitelistOk: Set<String> = [
         "礼物不用贵，但得有‘我记得’——你随口说过想要的那种。",
         "我怀疑你的本质就是草莓味，甜而不腻。",
@@ -267,10 +271,155 @@ enum SmartReply {
         "但别光说'先验收'——退款和导入这两项复测过了才算验收，报表单独排期也得有个日子。"
     ]
     private static let replyHardRegex = try? NSRegularExpression(
-        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收|\\d+ \\| [A-Z] \\| [^|]{2,20} \\||主推话术|沈星|怎样回复比较好|百度知道|惜字如金|层层下压|不堪重负|退休后，老同事|对话三句后"
+        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收|\\d+ \\| [A-Z] \\| [^|]{2,20} \\||主推话术|沈星|怎样回复比较好|百度知道|惜字如金|层层下压|不堪重负|退休后，老同事|续任者|对话三句后|怎么回(复|答)?[？?]?$|如何回(复|答)?[？?]?$|该怎么说[？?]?$|怎么说、|肯定.{0,12}怎么回|如敬酒文化中的|避免与父母产生冲突|只有沟通才能做到|父母和我们生活的时代不一样|不立即.{0,8}回应|稍后以.{0,10}态度回复|然后继续轻聊|不提感情|敬酒的手势|杯口朝向对方|模糊语句一定要|想要真正解决被催婚|教学示例[:：]|示例[:：]|高情商话术[:：]|参考话术[:：]|参考回复[:：]|之后其他人才开始依次敬酒|顺序一般是先长辈|全员齐心协力才顺利完成，辛苦也值得。要点：|泡妞一般流程是先认识|他们虽然嘴上催婚|其实心里多少知道|她全程只做三件事|二十分钟后朋友自己说|^亲，您的订单是签收的|^亲爱的，关于您的仅退款申请|^您好！我们已经收到您的退款申请|^对[^）)]{1,6}[）)]|\\[具体内容\\]|\\[一句话自我介绍\\]|我的要求是XXXX|^没问题，不过你要等个两三月|它会区分|不把每一句话都解释成|直接判定对方|它会根据|本引擎|系统会自动"
     )
 
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
+
+    // MARK: 场景语义门控（与 Web context_engine.js 逐条对应）
+    private struct Scene {
+        let key: String
+        let trig: [String]
+        let modes: [String]
+        let must: [String]
+        let ban: [String]
+    }
+    private static let scenes: [Scene] = [
+        Scene(key:"quarrel", trig:["吵架了","生气说","不在乎她","不在乎我","不回消息不在乎","惹她生气","惹他生气"],
+              modes:["aj","hh","ld"],
+              must:["对不起","不回消息","忽略","感受","站你","认错","改","先听","别生气","哄","难受","我错","让你","不应该","没顾上"],
+              ban:["我已经消气啦","冷战这两天","你是不是还在生气？我已经消气啦","工资","妈，"]),
+        Scene(key:"cui_sheng", trig:["催生","二胎","什么时候生","生孩子","抱孙子","催我生"],
+              modes:["jr","jz","gsq"],
+              must:["二胎","孩子","生","计划","不着急","顺其自然","慢慢来","操心","两个","晚点","催","生育","再要","年后再说"],
+              ban:["介绍个","结婚","对象","工资多少","月薪","外甥","侄子","带孩子太辛苦","爸爸/妈妈我","微信给了亲戚","不被尊重","不是真的关心","别往心里去就好","互相找找话题"]),
+        Scene(key:"cuihuan_money", trig:["借我的钱","要回来","催他还钱","欠我钱","什么时候还","欠款"],
+              modes:["cuihuan","gsq"],
+              must:["什么时候还","方便","还钱","借","账","欠","催","年前","这周","之前说","麻烦","提醒","归还","转我"],
+              ban:["你要等个两三月","帮不上","手头也紧","实在帮不上","客户的那个账","借点钱","周转不开"]),
+        Scene(key:"first_chat", trig:["刚加的相亲对象","第一句该怎么开场","怎么开场","初次聊天","第一次聊天怎么","刚加上的人发来"],
+              modes:["kc","pwb","xs"],
+              must:["你好","嗨","认识","打招呼","聊","称呼","紧张","方便","缘","在吗","什么事","阳光","问候","期待","加上啦"],
+              ban:["方向盘","手就乱转","具体内容的方括号","一句话自我介绍","[具体内容]","工资","妈，"]),
+        Scene(key:"ask_salary", trig:["问工资","挣多少钱","工资多少","月薪多少","一个月挣","收入多少","一个月收入"],
+              modes:["jr","gsq","zj"],
+              must:["工资","收入","月薪","挣","够花","够用","糊口","攒","不方便","不说","别操心","过日子","开销","保密","辛苦钱","平安稳定"],
+              ban:["催婚","结婚","对象","缘分","孤单","带个对象","回来看","五一","体检","添衣","护膝","孩子都会打酱油","娘俩","介绍人","单独聊聊"]),
+        Scene(key:"cuihun", trig:["催婚","什么时候结婚","找对象了没","带对象回来","找对象","处对象","怎么还不带","啥时候办事","催我生","抱孙子"],
+              modes:["jr","jz","gsq"],
+              must:["结婚","对象","缘分","不着急","顺其自然","将就","留意","合适","事业","稳定","慢慢来","看缘分","成家","带回家","操心","催","先立业","不急"],
+              ban:["工资多少","月薪","渠道收入","五一再回来看","外甥","侄子","侄女","😂","带孩子太辛苦","这个月的开销","周末我来带","开销","爸爸/妈妈我","微信给了亲戚","不被尊重","不是真的关心","别往心里去就好","互相找找话题"]),
+        Scene(key:"rent_up", trig:["涨房租","房租要涨","涨五百","涨租","租金涨","房租涨了"],
+              modes:["zb2","kf","mh"],
+              must:["涨五百","涨租","涨了","涨幅度","原合同","原价","续一年","续租","预算","商量","折中","接受不了","长租","回话","物业","水电","搬","半期","半年"],
+              ban:["借你的","还我","两万块","五千","欠我","什么时候还","中介费能不能打折","带个对象","员工互助金","这次真不太方便"]),
+        Scene(key:"price_press", trig:["压价","预算有限","再降一点","降价","便宜点","再优惠","报价再","让利","砍价"],
+              modes:["kf","mh","zb2"],
+              must:["成本","交付","工期","范围","验收","付款","阶梯","工艺","供应链","最低能给","这个价我做不了","质量就得缩水","同步把","试一版","把账算明","价格可以商量","报价能再让","核一下","再让一点","降太多","核心配置"],
+              ban:["麻烦你了","后续你有需要","随时开口","一定尽力配合","借你的","还我","工资","敬您","亲,我最近预算有限","能不能再便宜一点呀","我最近预算有限","手头有点紧，能不能","这个价我确实喜欢","长期关注你家店","能不能再让一点"]),
+        Scene(key:"toast_leader", trig:["敬酒","过来敬","干杯","酒桌","酒局","挡酒"],
+              modes:["jt","bj","gsq"],
+              must:["敬","杯","干了","随意","酒量","谢谢","感谢","领导","关照","指导","团队","量力","喝","包涵","多担待","不劝酒","酒"],
+              ban:["怎么回","如何回","肯定自己","肯定你","肯定我在","大师","工资","妈，","顺序一般是","依次敬酒","之后其他人才"]),
+        Scene(key:"read_gap", trig:["已读不回","三天没回","没回我","不理我","不回消息","冷淡了","不搭理","一直没回"],
+              modes:["ld","gsq","sy"],
+              must:["不催","等","空","忙","打扰","没关系","想你","不急","在","留言","缓","压力","回","先","别多想","难受","和好","低头"],
+              ban:["我是XX","哈喽","小紧张","相亲","开场","谣言","土味","确认关系","别急着","工资","妈，"]),
+        Scene(key:"shes_busy", trig:["说在忙","最近在忙","先不聊","要下线","改天聊","忙完再说","在忙吗","忙着呢"],
+              modes:["ld","gsq","yy","sy"],
+              must:["不打扰","不急","等你","回聊","休息","吃饭","空","不占","慢慢来","先去","有空","惦记","别着急","不催","先忙","别惦记","压力"],
+              ban:["谣言","澄清","土味","表白","确认关系","我是XX","相亲","小紧张","别急着","工资","妈，","喜欢我的一大把","排在第一百号","约会忙不过来","嘿嘿","冷战","别耗着","还在生气","和好","心里挺难受","这辈子最爱的女人","缘分真的走到了终点","最爱的女人"]),
+        Scene(key:"decline_invite", trig:["不方便出来","去不了","不想去","推掉","婉拒","约不出来","不想出门","拒绝邀约"],
+              modes:["jubang","gsq","jj2"],
+              must:["不方便","去不了","排不开","走不开","改天","下次","抱歉","不巧","有事","歇","补上","不缺席","定不了","缓一缓","不合适","留位子","没法"],
+              ban:["妈，","带孩子","吃糖","工资","对象","缘分","敬您","干了","谣言","打完团","今天有事，明天有事"]),
+        Scene(key:"borrow_money", trig:["借钱","借两万","借点钱","周转","借车","借我的","开口借"],
+              modes:["jiebai","jj2","jubang"],
+              must:["手头","借","帮不上","周转","实在","余钱","没时间","不方便","能力","开销","房租","理财","信用卡","钱","不凑"],
+              ban:["还我","什么时候还","欠我","催你","两万块你看什么时候"]),
+        Scene(key:"refuse_overtime", trig:["周末加班","周六全员","周日来","今晚留下","熬夜赶","996"],
+              modes:["bo","gsq"],
+              must:["周末","加班","排不开","安排","配合","周五","明早","质量","时间","私事","家里","不耽误","已排","优先","先交","框架","数据","下周"],
+              ban:["工资","敬酒","妈，","谣言"]),
+        Scene(key:"ask_leave", trig:["请假","复诊","要去医院","带娃没人带"],
+              modes:["qj","gsq"],
+              must:["请假","休","医院","复诊","交接","审批","紧急","联系","安排","补","回岗","下午","半天","一天","身体","家里","在线"],
+              ban:["加班","敬酒","工资","妈，"]),
+        Scene(key:"leader_criticize", trig:["批评","把我叫到办公室","出了问题","挨骂"],
+              modes:["cr","sg"],
+              must:["批评","提醒","问题","复核","改","补","认","责任","流程","下次","避免","清单","核对","抱歉","您说得对","收下","重视"],
+              ban:["敬酒","工资","妈，","谣言","不想再跟你解释","那是你的问题","就这么定了"]),
+        Scene(key:"blame_shift", trig:["甩锅","背锅","推给我","不是我的问题","责任推给","明明不是我"],
+              modes:["sg","cr","gz"],
+              must:["分工","记录","截图","事实","时间","配合","协助","不是我","澄清","核","证据","反馈","推进","约定","说明","牵头","边界","回执","版本"],
+              ban:["不想再跟你解释","那是你的问题","就这么定了","你先冷静","爱咋咋地","随你怎么想","敬酒","工资","妈，"]),
+        Scene(key:"colleague_help", trig:["帮我做","帮我个忙","能不能帮","忙不过来","帮他做","帮他一下"],
+              modes:["jj2","jubang","tg"],
+              must:["帮","手头","排期","项目","时间","协调","下周","不勉强","对接","着急","尽量","没权限","不熟","没空"],
+              ban:["妈，","带孩子","敬酒","工资","借钱","借你的"]),
+        Scene(key:"seller_refund", trig:["不退款","不给退款","拖着不退","申请退款","退货"],
+              modes:["tuifei","kf","mh"],
+              must:["我想申请","我要退款","能退费吗","退费流程","为什么要扣","取消自动续费","诱导消费","我要投诉","不按约定退款","不退","麻烦","处理","退回来","按原路"],
+              ban:["借你的","还我","敬您","妈，","工资","商家存在虚假宣传","无故扣款、不按约定退款等行为","亲，您的订单","平台售后期","无法受理","联系厂家","亲，","我们已经收到","正在等待财务审核","我们将立即处理退款","感谢您的理解与支持","我于某时","订单号已提供","现要求立即退款"]),
+        Scene(key:"refuse_confession", trig:["被表白","拒绝表白","不喜欢他","不喜欢她","只想做朋友","好人卡","不想伤害他"],
+              modes:["jubiao","gsq"],
+              must:["抱歉","不喜欢","做朋友","不合适","不耽误","不想骗","感谢","谢谢","认真想","对不起","配不上","没有那种感觉","别误会","只能当","心意领了"],
+              ban:["别等了","等一个不喜欢你的人","残忍","答应","我愿意","在一起吧"]),
+        Scene(key:"sui_li", trig:["随礼","份子","随多少","红包包多少","结婚随"],
+              modes:["fl","hbt","gsq"],
+              must:["随礼","份子","红包","礼数","上回","包多少","心意","按上回","来往","回礼","这个数","不往上加"],
+              ban:["别人笑话我","随便找个人结婚","您替我过吗","催婚","工资","对象","咱们部门","大家随多少啊"]),
+        Scene(key:"in_law", trig:["丈母娘","老丈人","岳父","岳母","彩礼","见家长"],
+              modes:["yf","jz","gsq"],
+              must:["阿姨","叔叔","彩礼","房子","诚意","能力","规划","认真","聘","谢谢","上门","尊重","表态","婚后","婚礼","长辈","您放心"],
+              ban:["稀罕半天","不是孙子","催婚","工资多少","敬酒","父母过世后分遗产","遗产","手足","商量","做长辈的，可以提建议","最终听孩子父母的"]),
+        Scene(key:"miss_you", trig:["说想我","想你了","想我了","什么时候见","异地恋"],
+              modes:["nn","yr","gt","yy"],
+              must:["想你","见","见面","早","安排","车票","抱","陪","等","回","周末","下次","一起","订票","奔"],
+              ban:["做七天的情侣","恋爱这种事","续约","感觉一般就还是朋友","工资","妈，"]),
+        Scene(key:"comfort_breakup", trig:["分手了","失恋","很难过","找我倾诉","哭了"],
+              modes:["sa","qg"],
+              must:["难受","陪","慢慢来","不催","有我","歇","过去","想骂","抱","哭","在","心疼","没关系","听你说"],
+              ban:["哭）……我们分手了","就刚刚。我不知道该怎么办","我是不是真的很糟糕","工资","妈，"]),
+        Scene(key:"client_progress", trig:["催进度","怎么还没签","还没回复","催了好几次","问我进度","合同怎么还没"],
+              modes:["gz","sb","tg","kf"],
+              must:["进度","合同","节点","同步","确认","反馈","今天","明早","流程","催","马上","核实","安排","回您","跟进"],
+              ban:["休年假","周报已经提前交","小张会对接","工资","妈，"]),
+    ]
+
+    // MARK: 称谓关系门控
+    private struct KinRule { let words: [String]; let allow: [String] }
+    private static let kinRules: [KinRule] = [
+        KinRule(words:["妈，","妈,","妈妈，","爸，","爸,","爸妈","咱妈","我妈","咱爸","我爸"], allow:["妈","爸","父母","长辈","老人","家里","娘家","婆家","亲家"]),
+        KinRule(words:["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","爷爷","奶奶","外婆","外公"], allow:["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","爷爷","奶奶","外婆","外公","亲戚","长辈","过年","走亲戚","老人"]),
+        KinRule(words:["领导","老板","张总","王总","李总","主任","处长","科长","局长"], allow:["领导","老板","上司","总","经理","主管","主任","处长","科长","局长","公司","单位","体制","职场","开会","汇报","加班","请假","离职","涨薪","谈薪","敬酒","年会","项目","工作","处里","科里","公务员"]),
+        KinRule(words:["老婆","老公","宝贝","亲爱的","宝宝","媳妇"], allow:["女朋友","女友","老婆","媳妇","男朋友","男友","老公","恋人","对象","热恋","甜蜜","想你","晚安","纪念日","吵架","和好"]),
+        KinRule(words:["兄弟","哥们","老铁","闺蜜","姐妹","哥，"], allow:["朋友","兄弟","哥们","老铁","闺蜜","姐妹","发小","室友","同学","搭子"]),
+    ]
+    private static func matchesAny(_ s: String, _ words: [String]) -> Bool {
+        for w in words where s.contains(w) { return true }
+        return false
+    }
+    private static func kinOk(_ reply: String, _ text: String) -> Bool {
+        for r in kinRules {
+            for w in r.words where reply.contains(w) {
+                if !matchesAny(text, r.allow) { return false }
+            }
+        }
+        return true
+    }
+    private static func findScene(_ text: String) -> Scene? {
+        for s in scenes {
+            for w in s.trig where text.contains(w) { return s }
+        }
+        return nil
+    }
+    /// 解读精准锚定：只解读对方真正问到的那个词，不串到相邻潜台词
+    private static let decodeAnchors = ["对齐颗粒度","颗粒度","对齐","赋能","抓手","闭环","拉通","随便","我没生气","在干嘛","在忙吗","你猜","哦哦","嗯嗯","呵呵","改天吧","你最近很忙","很忙","原则上","再研究研究"]
+    private static func decodeAnchor(_ text: String) -> String? {
+        for a in decodeAnchors where text.contains(a) { return a }
+        return nil
+    }
 
     /// 关系识别：人物/亲属称谓强权重；「不喜欢的女生」「没有领导」这类否定前缀不算命中
     private static func detectRel(_ text: String) -> Relation? {
@@ -302,9 +451,14 @@ enum SmartReply {
 
     // MARK: 主入口：识别
 
-    static func analyze(_ text: String) -> (relationKey: String, relationName: String, relationEm: String, ranked: [(id: String, score: Double)]) {
+    static func analyze(_ text: String) -> (relationKey: String, relationName: String, relationEm: String, ranked: [(id: String, score: Double)], scene: String?, decodeAsk: Bool) {
+        let decodeAsk = isDecodeAsk(text)
+        let scene = decodeAsk ? nil : findScene(text)
         var hits: [String: Double] = [:]
         for r in rules {
+            // 非解读请求时，解读类规则的权重不参与真人回复
+            let isDecodeRule = r.ids.allSatisfy { decodePools.contains($0) }
+            if !decodeAsk && isDecodeRule { continue }
             var s = 0.0
             for w in r.words where text.contains(w) {
                 s += r.w * (w.count >= 4 ? 1.8 : (w.count >= 2 ? 1.2 : 1))
@@ -329,26 +483,55 @@ enum SmartReply {
                 "stranger": ["kc":3,"pwb":3,"ly":2,"xs":2],
             ]
             if let b = boosts[rel.key] {
-                for (id, v) in b where v > 0 { hits[id, default: 0] += v }
+                for (id, v) in b where v > 0 {
+                    if !decodeAsk && decodePools.contains(id) { continue }
+                    hits[id, default: 0] += v
+                }
             }
-        } else {
-            // 兜底：关系词一个都没命中时给通用场景轻加权
-            for id in ["gsq","fx","hc","kt"] { hits[id, default: 0] += 1.2 }
+        }
+        // 明确求解读时，按具体黑话/潜台词定向加权，避免解读池互抢首位
+        if decodeAsk {
+            if matchesAny(text, ["对齐","颗粒度","赋能","抓手","闭环","拉通","沉淀","打法","组合拳","向上管理","底层逻辑","顶层设计","生态","赛道"]) {
+                hits["hc", default: 0] += 12
+            }
+            if matchesAny(text, ["随便","在干嘛","在忙吗","我没生气","你猜","哦哦","嗯嗯","呵呵","改天吧"]) {
+                hits["qt", default: 0] += 14
+            }
+            if matchesAny(text, ["什么意思","啥意思","言外之意","暗示","这话什么","怎么理解"]) {
+                hits["lyy", default: 0] += 4
+            }
+        }
+        // 场景优先：专属真人池提到最前
+        if let sc = scene {
+            let strong = ["ask_salary","rent_up","price_press","toast_leader","read_gap","shes_busy","decline_invite","seller_refund","refuse_confession","blame_shift","quarrel","cui_sheng","cuihuan_money","first_chat","sui_li","in_law","miss_you","comfort_breakup","client_progress"].contains(sc.key)
+            let w = strong ? 24.0 : 14.0
+            for (i, id) in sc.modes.enumerated() { hits[id, default: 0] += w - Double(i) * 2 }
+        }
+        if rel == nil {
+            for id in ["gsq","fx","hc","kt"] {
+                if decodeAsk || !decodePools.contains(id) { hits[id, default: 0] += 1.2 }
+            }
         }
 
         let ranked = hits.map { (id: $0.key, score: ($0.value * 10).rounded() / 10) }
             .sorted { $0.score > $1.score }
             .prefix(6).map { $0 }
         let r = rel ?? Relation(key: "general", name: "通用场景", em: "🎯", words: [])
-        return (r.key, r.name, r.em, ranked)
+        return (r.key, r.name, r.em, ranked, scene?.key, decodeAsk)
+    }
+
+    private static func isDecodeAsk(_ text: String) -> Bool {
+        guard let re = decodeAskRegex else { return false }
+        return re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
     }
 
     // MARK: 检索：语料库中挑最贴合的真实回复
 
-    static func retrieve(_ id: String, _ text: String, _ n: Int) -> [String] {
+    static func retrieve(_ id: String, _ text: String, _ n: Int, scene: Scene? = nil) -> [String] {
         guard let pool = corpus[id], !pool.isEmpty else { return [] }
-        // 解读/翻译本职池豁免「真人可发」硬过滤（其本职内容就是解读文本）
-        let isDecode = decodePools.contains(id)
+        let decodeAsk = isDecodeAsk(text)
+        if !decodeAsk && decodePools.contains(id) { return [] }
+        let isDecode = decodeAsk && decodePools.contains(id)
         let q = bigrams(text)
 
         // 实字重合 bonus：去掉虚词后，回复与输入的重合实字越多越贴
@@ -366,6 +549,22 @@ enum SmartReply {
                let re = replyHardRegex,
                re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil {
                 continue
+            }
+            // 称谓门控：回复里叫错人直接剔除
+            if !kinOk(s, text) { continue }
+            // 场景语义门控：命中禁区剔除，命中贴题词加权
+            var sceneW = 1.0
+            if let sc = scene, !isDecode {
+                if matchesAny(s, sc.ban) { continue }
+                sceneW = matchesAny(s, sc.must) ? 5.0 : 0.15
+            }
+            // 解读请求锚定：优先解读输入中真正问到的那个词
+            if isDecode {
+                if let anchor = decodeAnchor(text), s.contains(anchor) {
+                    sceneW *= 3.0
+                } else if decodeAnchor(text) != nil {
+                    sceneW *= 0.5
+                }
             }
             let len = s.count
             var score = 0.0
@@ -392,7 +591,7 @@ enum SmartReply {
             if !kinHits.isEmpty {
                 kinW = kinHits.allSatisfy { text.contains($0) } ? 1 : 0.4
             }
-            let sc = (score * 2 + bonus + lenW * (0.5 + Double.random(in: 0...0.5))) * noiseW * kinW
+            let sc = (score * 2 + bonus + lenW * (0.95 + Double.random(in: 0...0.05))) * noiseW * kinW * sceneW
             scored.append((s, sc))
         }
         scored.sort { $0.score > $1.score }
@@ -413,12 +612,13 @@ enum SmartReply {
 
     static func suggest(text: String, n: Int = 6) -> SmartSuggestion {
         let a = analyze(text)
+        let scene = a.scene.flatMap { key in scenes.first { $0.key == key } }
         var seen = Set<String>()
         var replies: [(text: String, mode: String, modeName: String)] = []
         // 按模式排名加权分配：最贴合的模式出大头的回复，避免不相关池子稀释
         let quota = [4, 2, 1, 1]
         for (i, r) in a.ranked.prefix(4).enumerated() {
-            for s in retrieve(r.id, text, quota[min(i, quota.count - 1)]) {
+            for s in retrieve(r.id, text, quota[min(i, quota.count - 1)], scene: scene) {
                 let k = s.replacingOccurrences(of: " ", with: "")
                 if seen.insert(k).inserted {
                     replies.append((s, r.id, name(r.id)))
@@ -428,6 +628,7 @@ enum SmartReply {
             if replies.count >= n { break }
         }
         return SmartSuggestion(relationKey: a.relationKey, relationName: a.relationName,
-                               relationEm: a.relationEm, ranked: a.ranked, replies: replies)
+                               relationEm: a.relationEm, ranked: a.ranked, replies: replies,
+                               scene: a.scene, decodeAsk: a.decodeAsk)
     }
 }
