@@ -254,6 +254,20 @@ enum SmartReply {
         pattern: "^备注[:：]|^说人话[:：]|^提示[:：]|^示例[:：]|^怎么说[:：]|^分析[:：]|^策略[:：]|^[（(][^）)]{2,14}[）)]|第\\s*\\d+\\s*章|刷新认知|生动形象|咱能不能|要知道|其中最让人|所谓的|网友|段子里|看到网上|^A\\s*[:：]|敬酒大师|请允许我|作为.{0,6}大师|\\[附[^\\]]{0,20}\\]|祝福最好在|随便的人|上床|搂住|从后面|屁股"
     )
 
+    // MARK: 「真人可发」硬过滤
+    // 解读体（领导台词'——实际是…）、分析文（本质是/潜台词）、案例题、分版教程体
+    // 都不是真人能直接发送的回复，检索时直接跳过。解读本职池豁免。
+    private static let decodePools: Set<String> = ["hc","lyy","kt","yw","sh","fc","jrx","fx","qt","d1"]
+    private static let whitelistOk: Set<String> = [
+        "礼物不用贵，但得有‘我记得’——你随口说过想要的那种。",
+        "我怀疑你的本质就是草莓味，甜而不腻。",
+        "阿姨您放心，我现在可是“高质量单身选手”——事业刚起步/学习正关键/想多陪父母几年，等哪天我带个对象回来，保证",
+        "但别光说'先验收'——退款和导入这两项复测过了才算验收，报表单独排期也得有个日子。"
+    ]
+    private static let replyHardRegex = try? NSRegularExpression(
+        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收"
+    )
+
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
 
     /// 关系识别：人物/亲属称谓强权重；「不喜欢的女生」「没有领导」这类否定前缀不算命中
@@ -331,6 +345,8 @@ enum SmartReply {
 
     static func retrieve(_ id: String, _ text: String, _ n: Int) -> [String] {
         guard let pool = corpus[id], !pool.isEmpty else { return [] }
+        // 解读/翻译本职池豁免「真人可发」硬过滤（其本职内容就是解读文本）
+        let isDecode = decodePools.contains(id)
         let q = bigrams(text)
 
         // 实字重合 bonus：去掉虚词后，回复与输入的重合实字越多越贴
@@ -340,6 +356,12 @@ enum SmartReply {
 
         var scored: [(s: String, score: Double)] = []
         for s in pool {
+            // 「真人可发」硬过滤：解读体/引语台词/案例题/教程体不是真人回复，直接跳过
+            if !isDecode && !whitelistOk.contains(s),
+               let re = replyHardRegex,
+               re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil {
+                continue
+            }
             let len = s.count
             var score = 0.0
             if !q.isEmpty {
@@ -388,8 +410,10 @@ enum SmartReply {
         let a = analyze(text)
         var seen = Set<String>()
         var replies: [(text: String, mode: String, modeName: String)] = []
-        for r in a.ranked.prefix(4) {
-            for s in retrieve(r.id, text, 3) {
+        // 按模式排名加权分配：最贴合的模式出大头的回复，避免不相关池子稀释
+        let quota = [4, 2, 1, 1]
+        for (i, r) in a.ranked.prefix(4).enumerated() {
+            for s in retrieve(r.id, text, quota[min(i, quota.count - 1)]) {
                 let k = s.replacingOccurrences(of: " ", with: "")
                 if seen.insert(k).inserted {
                     replies.append((s, r.id, name(r.id)))
