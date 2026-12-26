@@ -284,7 +284,7 @@ struct ContentView: View {
                 } label: {
                     Text(smartOn ? "🪄 ✓" : "🪄")
                         .font(.subheadline.bold())
-                        .frame(width: 46, minHeight: 46)
+                        .frame(minWidth: 46, minHeight: 46)
                         .foregroundColor(smartOn ? .white : ds.ink)
                         .background(smartOn ? AnyShapeStyle(ds.pinkGradient) : AnyShapeStyle(ds.card))
                         .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
