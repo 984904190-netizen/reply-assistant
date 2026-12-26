@@ -152,7 +152,7 @@ enum SmartReply {
         Rule(ids: ["jnr"], w: 3, words: ["纪念日","周年","一周年","领证"]),
         Rule(ids: ["shengri"], w: 4, words: ["生日","生日快乐","过生日","蛋糕","礼物送什么"]),
         Rule(ids: ["jz"], w: 2, words: ["爸妈","父母","回家看看","体检","注意身体","天冷","天热","让老人"]),
-        Rule(ids: ["jr"], w: 4, words: ["催婚","相亲","什么时候结婚","带对象回来","找对象了没","啥时候办事"]),
+        Rule(ids: ["jr"], w: 4, words: ["催婚","相亲","什么时候结婚","带对象回来","找对象了没","啥时候办事","找对象","处对象","怎么还不带个回来"]),
         Rule(ids: ["yf"], w: 3, words: ["岳父","岳母","公公","婆婆","亲家","上门"]),
         Rule(ids: ["zj"], w: 3, words: ["说教","为我好","听我的","过来人","别嫌我啰嗦"]),
         Rule(ids: ["qg"], w: 3, words: ["心情不好","emo","崩溃","压力大","烦躁","不开心"]),
@@ -161,6 +161,8 @@ enum SmartReply {
         Rule(ids: ["fl"], w: 3, words: ["随礼","份子","红包包多少","结婚随","回礼"]),
         Rule(ids: ["hbt"], w: 3, words: ["红包","转账给你","收下吧","压岁"]),
         Rule(ids: ["qr"], w: 3, words: ["求人","麻烦你","托关系","帮忙办","求您"]),
+        Rule(ids: ["qr"], w: 4, words: ["降价","压价","预算有限","便宜点","再降一点","优惠一点"]),
+        Rule(ids: ["kc"], w: 3, words: ["在吗","在么","找我什么事","有事吗"]),
         Rule(ids: ["dx"], w: 3, words: ["谢谢","感谢","太感谢","多亏你"]),
         Rule(ids: ["mh"], w: 3, words: ["冲突","争执","谈判","谈崩","僵住了"]),
         /* 高频难题 */
@@ -208,7 +210,7 @@ enum SmartReply {
     // MARK: 模式名
 
     static let names: [String: String] = [
-        "gt":"甜蜜","ym":"幽默","sq":"深情","dr":"霸总","gl":"高冷","gsq":"高情商","d1":"怼一下","zs":"知识帮回",
+        "gt":"甜蜜","ym":"幽默","sq":"深情","dr":"霸总","gl":"高冷","gsq":"高情商","d1":"怼一下","zs":"知识帮回","qg":"情绪安慰",
         "kc":"开场白","pwb":"网聊破冰","ht":"暖场话题","xs":"相亲初聊","pp":"夸夸",
         "ln":"撩女生","lN":"撩男生","tw":"土味情话","cl":"情场老手","sy":"试探心意","yy":"邀约牵线","wa":"晚安话术",
         "wk":"文艺范","nn":"暖男","yr":"异地恋","jnr":"纪念日","aj":"道歉和好","sj":"撒娇","zb":"直球表白",
@@ -265,7 +267,7 @@ enum SmartReply {
         "但别光说'先验收'——退款和导入这两项复测过了才算验收，报表单独排期也得有个日子。"
     ]
     private static let replyHardRegex = try? NSRegularExpression(
-        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收"
+        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收|\\d+ \\| [A-Z] \\| [^|]{2,20} \\||主推话术|沈星|怎样回复比较好|百度知道|惜字如金|层层下压|不堪重负|退休后，老同事|对话三句后"
     )
 
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
@@ -350,8 +352,11 @@ enum SmartReply {
         let q = bigrams(text)
 
         // 实字重合 bonus：去掉虚词后，回复与输入的重合实字越多越贴
+        // 短输入（≤8字，如「在吗」）不去虚词且 bonus 加权——否则关键词被停用词清空
+        let trimmed = text.replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "\n", with: "")
+        let shortIn = trimmed.count <= 8
         let chars = Array(Set(text.filter { c in
-            c.unicodeScalars.allSatisfy { $0.properties.isIdeographic } && !stopChars.contains(c)
+            c.unicodeScalars.allSatisfy { $0.properties.isIdeographic } && !(shortIn ? Set<Character>() : stopChars).contains(c)
         }))
 
         var scored: [(s: String, score: Double)] = []
@@ -370,9 +375,9 @@ enum SmartReply {
                 score = Double(inter) / Double(max(6, q.count))
             }
             var bonus = 0.0
-            if chars.count >= 3 {
+            if chars.count >= 2 {
                 let hit = chars.filter { s.contains($0) }.count
-                bonus = Double(hit) / Double(chars.count) * 0.9
+                bonus = Double(hit) / Double(chars.count) * (shortIn ? 1.8 : 0.9)
             }
             // 长度适中优先（12–90 字）
             let lenW: Double = (len >= 12 && len <= 90) ? 1 : (len < 12 ? 0.55 : (len <= 130 ? 0.8 : 0.55))
