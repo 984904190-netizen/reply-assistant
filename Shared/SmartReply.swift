@@ -527,7 +527,7 @@ enum SmartReply {
 
     // MARK: 检索：语料库中挑最贴合的真实回复
 
-    static func retrieve(_ id: String, _ text: String, _ n: Int, scene: Scene? = nil) -> [String] {
+    private static func retrieve(_ id: String, _ text: String, _ n: Int, scene: Scene? = nil) -> [String] {
         guard let pool = corpus[id], !pool.isEmpty else { return [] }
         let decodeAsk = isDecodeAsk(text)
         if !decodeAsk && decodePools.contains(id) { return [] }
