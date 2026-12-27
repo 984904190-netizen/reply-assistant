@@ -281,6 +281,82 @@ enum SmartReply {
 
     // MARK: v55 精选真人回复库（人工校验，可原样复制发送）
     private static let curated: [String: [String]] = [
+        "crush_ask_salary": [
+            "够生活啦，不多，但踏实。怎么突然问这个，是在考察我呀？",
+            "收入还过得去，养自己没问题，日子慢慢来呗。",
+            "就普通上班族的水平，不算多，不过我挺知足的，你呢？",
+        ],
+        "colleague_ask_salary": [
+            "差不多够生活吧，具体数就不聊啦，咱们说点工作上的？",
+            "这个不太方便细说，互相理解哈，对了那个项目你跟到哪一步了？",
+            "各家薪资口径不一样，我也说不准，咱还是聊点别的吧。",
+        ],
+        "lover_reassure": [
+            "是不是我最近陪你少了？这周末我把时间空出来，就陪你，你去哪儿我都跟着。",
+            "我当然在乎你，可能是最近没表达够，往后我多说、多陪，别胡思乱想。",
+            "听你这么说我还挺心疼的，过来抱抱，今晚好好聊会儿，哪儿做得不好你说。",
+            "我哪儿都没变，就是最近有点忙忽略了你，以后我提前跟你报备，行吗？",
+        ],
+        "spouse_late": [
+            "知道了，饭我给你留着，路上慢点，别饿着。",
+            "好，我等你回来，锅里有汤，到家热一下就行，别太累。",
+            "收到，那你先忙，到家跟我说一声，我给你留灯。",
+        ],
+        "crush_formal": [
+            "哈哈被你发现了，我确实有点紧张，下次随意点聊。",
+            "没刻意，就是怕说错话，咱们放松点就好。",
+            "懂了，那我以后少铺垫，想到什么直接说。",
+        ],
+        "ask_property": [
+            "还没买，正在慢慢攒，不着急，日子是一起过出来的。",
+            "目前没买，有计划，但我不想把话说得太满，踏实过日子要紧。",
+            "这个现在还没定，我更看重两个人合不合适，你觉得呢？",
+        ],
+        "leader_extra_task": [
+            "周报我这边有本周的数据，可以整理一份给您参考，不过内容还是按您这边的口径来，您看行吗？",
+            "这块我手上数据齐，今天整理给您过目；涉及您那部分的表述，还是您确认一下更稳妥。",
+            "可以，我先按手头记录列个初稿，您再改，免得我写偏了。",
+        ],
+        "colleague_private_errand": [
+            "私活我实在搭不上手，上班时间咱们先把正事做完，你找别人问问？",
+            "这个不太方便，手头的工作我还得赶，你另找人帮一下吧。",
+            "不是不帮，是这事儿超出我职责范围了，我先把手上的活收尾。",
+        ],
+        "colleague_mock": [
+            "这个玩笑有点过，我听着不太舒服，咱们换个话题吧。",
+            "当着大家面这么说我不太好接，回头私下聊？",
+            "我这人比较实，不太接得住这种调侃，先打住吧。",
+        ],
+        "client_budget_cut": [
+            "预算砍一半，交付范围就得跟着调。我列个取舍清单，您定优先级，先把核心项保住。",
+            "这个我得先跟您对一下：预算和交付量是连着的，我按现有预算给个能落地的版本，您看哪些能先砍。",
+            "理解您控成本，但东西不减的话质量没法保。我出两版方案，您对比一下再定。",
+        ],
+        "client_scope_change": [
+            "临时加的这块明天全出风险太高。我先给个能用的版本，剩下的咱们排个时间，别耽误您用。",
+            "需求我记下了，但明天交付得调一下优先级，我今晚先保核心功能，其余的后面补。",
+            "可以改，不过得同步把时间往后挪一点，我怕赶出来反而有纰漏，您看怎么安排？",
+        ],
+        "rent_early": [
+            "合同里写的是每月约定日子，我这周资金不太好排，到日子我第一时间转您，行吗？",
+            "提前收我得临时凑一下，麻烦您按合同时间走，到时候我准时打给您，不拖。",
+            "我这边工资还没到，缓两天按原日子转您，放心不会赖。",
+        ],
+        "ask_house": [
+            "我最近在看，也在攒首付，心里有数，您别太操心，定下来第一时间告诉您。",
+            "买房这事我有规划，不急，先把基础打稳，真有消息我肯定先跟您说。",
+            "您放心，我一直在留意合适的，不盲目上车，真有进展我第一时间跟您汇报。",
+        ],
+        "praise_her": [
+            "挺好看的，这张拍得挺自然，看着状态不错。",
+            "好看呀，光线和角度都合适，不过本人应该比照片更有意思。",
+            "嗯，挺顺眼的，笑起来更舒服，改天一起出来拍照呗。",
+        ],
+        "property_damaged_firm": [
+            "东西是你弄坏的，咱俩按实际维修费来，我发你单据，别为这个伤了和气。",
+            "这个得说清楚，损坏是这边造成的，维修费我发你明细，咱们把事办了再聊别的。",
+            "我理解不是故意的，但总得有个说法，你这边看看怎么补一下？",
+        ],
         "leader_overtime": [
             "这周六我确实有点事走不开，要不我周日补上？或者您看别的同事那天方便吗。",
             "不好意思，这周六我约了事，能不能调到下周？我可以提前把手上的活理顺。",
@@ -592,7 +668,7 @@ enum SmartReply {
             "如果这个价确实超了预算，那我给您换个稍低一点的配置方案，您看合不合适。",
         ],
         "client_progress": [
-            "这边刚推进了一步，我今天内给您一个明确的时间点。",
+            "进度我推进了一步，今天内给您一个明确的时间点。",
             "已经催到对方了，明天上午给您回话，进展我一并同步。",
             "目前卡在确认环节，我已经发了消息催，今天下班前再跟您对一次。",
             "我理解您着急，这个节点确实关键。我现在就去盯着，有进展第一时间告诉您，不让您来回问。",
@@ -798,6 +874,21 @@ enum SmartReply {
 
     // MARK: v55 精选分类 → 场景 映射
     private static let curatedFor: [String: String] = [
+        "crush_ask_salary": "ask_salary",
+        "colleague_ask_salary": "ask_salary",
+        "lover_reassure": "love_reassure",
+        "spouse_late": "family_late",
+        "crush_formal": "crush_formal",
+        "ask_property": "ask_property",
+        "leader_extra_task": "leader_extra_task",
+        "colleague_private_errand": "colleague_private_errand",
+        "colleague_mock": "colleague_mock",
+        "client_budget_cut": "client_budget_cut",
+        "client_scope_change": "client_scope_change",
+        "rent_early": "rent_early",
+        "ask_house": "ask_house",
+        "property_damaged_firm": "property_damaged",
+        "praise_her": "praise_her",
         "leader_overtime": "refuse_overtime",
         "leader_leave": "ask_leave",
         "leader_criticize": "leader_criticize",
@@ -875,6 +966,22 @@ enum SmartReply {
 
     // MARK: v56b 精选分类 × 人物关系准入
     private static let curatedRel: [String: [String]] = [
+        "elder_ask_salary": ["elder", "relative"],
+        "colleague_ask_salary": ["colleague", "friend", "general", "client", "seller"],
+        "crush_ask_salary": ["crush", "lover"],
+        "spouse_late": ["lover"],
+        "crush_formal": ["crush"],
+        "ask_property": ["crush", "lover", "general"],
+        "leader_extra_task": ["leader", "boss", "gov"],
+        "colleague_private_errand": ["colleague", "general"],
+        "colleague_mock": ["colleague", "leader", "boss", "general"],
+        "client_budget_cut": ["client", "seller", "housing", "general"],
+        "client_scope_change": ["client", "seller", "general"],
+        "rent_early": ["housing"],
+        "ask_house": ["elder", "relative"],
+        "property_damaged_firm": ["friend", "colleague", "general", "lover", "crush"],
+        "praise_her": ["crush", "lover", "friend"],
+        "reply_praise": ["general", "crush", "lover", "friend"],
         "leader_blame": ["leader", "boss", "gov", "teacher"],
         "colleague_blame": ["colleague", "friend", "general", "client", "seller"],
         "leader_steal": ["leader", "boss", "gov"],
@@ -901,15 +1008,32 @@ enum SmartReply {
 
     // MARK: v56b 精选分类原话锚词
     private static let curatedHint: [String: [String]] = [
+        "crush_ask_salary": ["工资", "挣多少", "收入", "一个月挣"],
+        "colleague_ask_salary": ["工资", "挣多少", "月薪", "收入"],
+        "elder_ask_salary": ["工资", "够花", "挣多少"],
+        "lover_reassure": ["多陪", "陪陪我", "是不是不爱", "不爱我", "不在乎我", "没时间陪"],
+        "spouse_late": ["下班晚", "别等我", "别等他吃饭", "不回来吃"],
+        "crush_formal": ["太刻意", "太正式", "有点尬", "像背台词", "不自然"],
+        "ask_property": ["有没有房", "买房", "有房吗", "有车吗"],
+        "leader_extra_task": ["写周报", "代他写", "整理材料", "做个汇报"],
+        "colleague_private_errand": ["干私活", "私事", "跑腿", "帮我取"],
+        "colleague_mock": ["当众开我玩笑", "下不来台", "拿我开涮", "调侃", "损我"],
+        "client_budget_cut": ["预算砍", "砍一半", "东西不能减", "预算减"],
+        "client_scope_change": ["临时改需求", "改需求", "明天就要", "临时加"],
+        "rent_early": ["提前收房租", "提前交租", "提前收租"],
+        "ask_house": ["什么时候买房", "打算买房", "准备买房"],
+        "property_damaged_firm": ["不肯赔", "不赔", "赔不赔", "维修费", "得赔"],
+        "property_damaged": ["弄坏了", "打碎了", "摔了", "不小心"],
+        "praise_her": ["好看吗", "自拍", "我好看", "美吗", "帅吗", "穿这身"],
         "leader_blame": ["领导", "老板", "上司", "冤枉", "骂我", "批评我"],
         "colleague_blame": ["同事", "这锅我不背", "不是我负责", "分工", "不关我事", "甩锅"],
         "leader_steal": ["领导", "老板", "上司", "抢了功劳", "抢功"],
         "colleague_credit": ["同事", "抢了功劳", "抢功", "冒领"],
         "leader_toast": ["敬领导", "给领导", "领导敬"],
         "party_toast": ["饭局", "聚会", "酒桌", "敬酒"],
-        "lover_cold": ["冷战", "不理我", "不说话", "晾着", "别冷战"],
+        "lover_cold": ["冷战", "不理我", "不说话", "晾着"],
         "lover_cold_talk": ["冷战", "不理我", "不说话", "晾着"],
-        "lover_jealous": ["吃醋", "别的女生", "别的男生", "异性", "跟谁"],
+        "lover_jealous": ["吃醋", "别的女生", "别的男生", "异性"],
         "lover_angry": ["生气", "发火", "怒了", "不在乎", "不回消息"],
         "crush_quarrel": ["生气", "不高兴", "闹别扭"],
         "friend_borrow": ["借我", "借点", "周转", "能不能借"],
@@ -918,9 +1042,47 @@ enum SmartReply {
         "friend_ask_help": ["朋友", "帮我", "帮个忙"],
         "crush_open": ["刚认识", "第一次", "刚加"],
         "friend_first_chat": ["朋友", "第一次", "刚认识"],
-        "leader_criticize": ["批评", "做得不行", "改稿", "不行"],
+        "leader_criticize": ["批评", "做得不行", "改稿", "不行", "没达标", "差点火候", "差点意思"],
         "leader_paint": ["画饼", "年底", "明年"],
+        "leader_promise": ["晋升", "名额有限", "沉淀", "机会", "考核", "争取", "下次"],
         "leader_resign": ["离职", "辞职", "想走"],
+        "leader_leave": ["请假", "请个假", "请三天"],
+        "leader_overtime": ["加班", "周末", "周六", "调休"],
+        "crush_busy": ["在忙", "最近忙", "很累", "加班很累", "没空", "先不聊"],
+        "crush_read_gap": ["不回消息", "没回我", "已读不回", "不理我"],
+        "crush_reply": ["在吗", "在干嘛", "干嘛呢", "吃了没"],
+        "crush_confess_refuse": ["只做朋友", "做朋友吧", "好人", "没感觉", "拒绝"],
+        "crush_slow": ["太快", "慢慢来", "进展太快"],
+        "crush_miss_you": ["想你", "想见", "什么时候见"],
+        "crush_invite": ["约见面", "出来玩", "周末有空"],
+        "lover_anniversary": ["纪念日", "结婚纪念"],
+        "deflect_private": ["工资多少", "挣多少", "收入", "月薪", "有没有房", "买房", "私事"],
+        "client_progress": ["进度", "催一下", "什么时候给", "还没好"],
+        "client_price": ["便宜", "预算", "压价", "优惠", "打折", "更便宜"],
+        "seller_refund": ["退款", "退货", "退钱"],
+        "housing_rent_up": ["涨租", "涨房租", "房租涨"],
+        "cuihun": ["催婚", "什么时候结婚", "相亲"],
+        "cui_sheng": ["催生", "二胎", "什么时候生", "孩子"],
+        "elder_care_remind": ["多穿", "熬夜", "身体", "吃饭", "早点睡"],
+        "relative_sui_li": ["随礼", "份子"],
+        "relative_redpacket": ["红包", "压岁钱"],
+        "friend_comfort": ["失恋", "分手", "难过", "哭了", "倾诉"],
+        "friend_urge_back": ["还钱", "还我", "该还", "催我还"],
+        "decline_invite": ["不想去", "去不了", "约我", "聚餐", "打游戏", "邀请"],
+        "reply_praise": ["好看吗", "自拍", "夸我", "帅吗", "穿这身"],
+        "apology": ["对不起", "抱歉", "认错"],
+        "ask_leave": ["请假", "请个假", "请三天"],
+        "toast_leader": ["敬酒", "干杯", "来一杯"],
+        "colleague_help": ["帮我", "帮个忙", "搭把手"],
+        "credit_steal": ["抢功", "说成他的", "方案是我", "冒领"],
+    ]
+
+    // MARK: v56c 场景未命中时的中性安全回复
+    private static let neutralReplies: [String] = [
+        "嗯，我明白了，我先消化一下，晚点跟你细聊。",
+        "知道了，这事我记着，回头再跟你对一下。",
+        "我先确认下情况，别急着定，回头给你准信。",
+        "好，我听明白了，稍等我一下，回头回你。",
     ]
 
     // MARK: v55 场景中文名别名
@@ -1146,7 +1308,7 @@ enum SmartReply {
     // MARK: v56 场景首选锚词 —— 命中即为最直接回应（数组顺序即优先级）
     private static let sceneAnchor: [String: [String]] = [
         "cuihun": ["结婚", "成家", "什么时候结"],
-        "client_progress": ["进度", "节点", "准信", "时间点"],
+        "client_progress": ["推进", "时间点", "准信", "同步", "节点", "进度"],
         "leader_criticize": ["马上改", "改进", "改正", "重做", "返工", "我改"],
         "red_packet": ["红包", "心意", "收下"],
         "elder_care": ["多穿点", "多穿", "按时吃饭", "注意身体", "早点睡"],
@@ -1182,21 +1344,21 @@ enum SmartReply {
         ("client_progress", ["催进度", "问进度", "进度怎么样", "催结果", "什么时候给结果", "还没看到", "催了", "催我进度", "催得", "催着", "多催", "又催", "催一下"]),
         ("colleague_help", ["帮我做", "帮我个忙", "帮帮忙", "能不能帮", "帮我看下", "帮忙做", "帮他做", "帮她做", "让我帮", "搭把手", "借我手"]),
         ("borrow_money", ["找我借", "开口借", "借我点", "借点钱", "能借我", "要借我", "向我借", "跟我借", "借我"]),
-        ("refuse_overtime", ["周末加班", "周六加班", "加班到", "留下来加班", "今晚加班", "全员加班", "加班", "这天上班", "过来加班", "周末也要"]),
+        ("refuse_overtime", ["周末加班", "周六加班", "加班到", "留下来加班", "今晚加班", "全员加班", "这天上班", "过来加班", "周末也要"]),
         ("ask_leave", ["请一天", "请假一天", "想请假", "请个假", "批个假"]),
         ("toast_leader", ["敬酒", "干杯", "来一杯", "喝酒", "酒局", "挡酒"]),
         ("rent_up", ["涨房租", "涨租", "租金涨", "房租涨", "涨我房租", "要涨我", "涨五百"]),
-        ("price_press", ["压价", "降点价", "再降", "便宜点", "报价再", "让点利", "砍价", "预算有限", "降点", "优惠点", "打个折", "少点", "再降点", "能不能少"]),
+        ("price_press", ["压价", "降点价", "再降", "便宜点", "报价再", "让点利", "砍价", "预算有限", "降点", "优惠点", "打个折", "少点", "再降点", "能不能少", "别家更便宜", "人家便宜", "比你们便宜"]),
         ("seller_refund", ["退款", "不给退", "拖着不退", "退不了", "申请退"]),
-        ("cuihun", ["催婚", "催我结婚", "什么时候结婚", "找对象了", "带对象", "处对象", "啥时候办事"]),
+        ("cuihun", ["催婚", "催我结婚", "什么时候结婚", "找对象了", "带对象", "处对象", "啥时候办事", "催我相亲", "安排相亲", "去相亲", "介绍对象"]),
         ("cui_sheng", ["催生", "二胎", "什么时候生", "要孩子", "抱孙子", "催我生"]),
         ("ask_salary", ["问工资", "工资多少", "挣多少", "月薪", "一个月挣", "收入多少", "赚多少"]),
         ("sui_li", ["随礼", "份子", "随多少", "随份子", "结婚随"]),
         ("in_law", ["彩礼", "见家长", "丈母娘", "岳父", "岳母"]),
-        ("refuse_confession", ["表白", "喜欢我", "喜欢上了", "不想伤害", "只想做朋友", "好人卡", "说喜欢我", "跟我表白", "告白了"]),
+        ("refuse_confession", ["表白", "喜欢我", "喜欢上了", "不想伤害", "只想做朋友", "我们只做朋友", "你是个好人", "好人卡", "说喜欢我", "跟我表白", "告白了"]),
         ("miss_you", ["想我了", "想你了", "说想我", "异地恋", "什么时候见", "想见你", "说想你", "见一面", "约一下"]),
         ("read_gap", ["已读不回", "没回我", "不回消息", "不理我", "一直没回", "三天没回", "没回我消息", "没回我信息", "已读没回", "半天不回", "一天没回", "没动静"]),
-        ("shes_busy", ["在忙", "最近忙", "没空", "先不聊", "忙完再说", "要下线", "最近在忙", "这会儿忙", "手上有事", "改天聊"]),
+        ("shes_busy", ["在忙", "最近忙", "没空", "先不聊", "忙完再说", "要下线", "最近在忙", "这会儿忙", "手上有事", "改天聊", "加班很累", "加班累"]),
         ("reply_greeting", ["说在干嘛", "在干嘛呢", "发来在干嘛", "问我干嘛", "在干嘛？", "说在吗", "在吗", "发来在吗", "问我忙不忙", "说在吗？", "在干嘛", "干嘛呢", "干嘛", "忙吗", "吃了没", "睡了吗", "吃了么", "有空吗", "在忙吗", "一起吗", "出来玩吗"]),
         ("first_chat", ["刚认识", "刚加的", "刚加上", "新认识", "第一次聊", "刚通过好友", "加了微信", "刚认识女生", "刚认识的人", "刚认识她", "刚认识他", "刚加的她", "刚加的他"]),
         ("play_game", ["开黑", "组队", "上分", "缺一个", "一起打游戏", "五排"]),
@@ -1205,9 +1367,10 @@ enum SmartReply {
         ("gov_shift", ["值班", "换班", "排班", "调班", "替班", "轮到我值", "值班表"]),
         ("elder_care", ["多穿点", "别老熬夜", "注意身体", "天冷了", "多喝热水", "按时吃饭", "天冷", "早点睡", "别太累"]),
         ("crush_slow", ["进展太快", "想慢慢来", "太快了", "太急了", "慢慢来", "先做朋友"]),
-        ("leader_criticize", ["批评我", "说我", "挨骂", "做错了", "被骂", "出了错", "批评", "责怪我", "说我做的不行", "让我返工", "改稿", "改三遍", "改了", "返工", "让我改", "不满意", "重做"]),
+        ("leader_criticize", ["批评我", "挨骂", "做错了", "被骂", "出了错", "批评", "责怪我", "说我做的不行", "让我返工", "改稿", "改三遍", "返工", "让我改", "不满意", "重做", "差点火候", "差点意思", "没达标"]),
         ("blame_shift", ["甩锅", "背锅", "推给我", "不是我的问题", "责任推给", "栽赃", "怪到我头上", "让我背", "算我头上"]),
         ("comfort_breakup", ["失恋", "分手了", "她很难过", "找我倾诉", "哭了", "想不通", "很难过", "哭了怎么办"]),
+        ("leader_promise", ["晋升名额有限", "名额有限", "先好好沉淀", "沉淀一下", "晋升机会", "下次考核", "再沉淀"]),
     ]
 
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
@@ -1265,7 +1428,7 @@ enum SmartReply {
               modes:["jr", "gsq", "zj"],
               must:["工资", "收入", "月薪", "挣", "够花", "够用", "糊口", "攒", "不方便", "不说", "别操心", "过日子", "开销", "保密", "辛苦钱", "平安稳定"],
               ban:["催婚", "结婚", "对象", "缘分", "孤单", "带个对象", "回来看", "五一", "体检", "添衣", "护膝", "孩子都会打酱油", "娘俩", "介绍人", "单独聊聊"]),
-        Scene(key:"cuihun", trig:["催婚", "什么时候结婚", "找对象了没", "带对象回来", "找对象", "处对象", "怎么还不带", "啥时候办事", "催我生", "抱孙子", "催我结婚", "还不结婚", "啥时候结婚"],
+        Scene(key:"cuihun", trig:["催我相亲", "安排相亲", "去相亲", "介绍对象", "催婚", "什么时候结婚", "找对象了没", "带对象回来", "找对象", "处对象", "怎么还不带", "啥时候办事", "催我生", "抱孙子", "催我结婚", "还不结婚", "啥时候结婚"],
               modes:["jr", "jz", "gsq"],
               must:["结婚", "对象", "缘分", "不着急", "顺其自然", "将就", "留意", "合适", "事业", "稳定", "慢慢来", "看缘分", "成家", "带回家", "操心", "催", "先立业", "不急"],
               ban:["工资多少", "月薪", "渠道收入", "五一再回来看", "外甥", "侄子", "侄女", "😂", "带孩子太辛苦", "这个月的开销", "周末我来带", "开销", "爸爸/妈妈我", "微信给了亲戚", "不被尊重", "不是真的关心", "别往心里去就好", "互相找找话题"]),
@@ -1289,7 +1452,7 @@ enum SmartReply {
               modes:["ld", "gsq", "yy", "sy"],
               must:["不打扰", "不急", "等你", "回聊", "休息", "吃饭", "空", "不占", "慢慢来", "先去", "有空", "惦记", "别着急", "不催", "先忙", "别惦记", "压力"],
               ban:["谣言", "澄清", "土味", "表白", "确认关系", "我是XX", "相亲", "小紧张", "别急着", "工资", "妈，", "喜欢我的一大把", "排在第一百号", "约会忙不过来", "嘿嘿", "冷战", "别耗着", "还在生气", "和好", "心里挺难受", "这辈子最爱的女人", "缘分真的走到了终点", "最爱的女人"]),
-        Scene(key:"decline_invite", trig:["不方便出来", "去不了", "不想去", "推掉", "婉拒", "约不出来", "不想出门", "拒绝邀约", "喊我出去", "叫我出去", "约我吃饭", "约我出去", "喊我吃饭", "约我玩", "叫我吃饭", "请我吃饭", "约我爬山", "喊我出去吃饭", "邀请我", "约饭"],
+        Scene(key:"decline_invite", trig:["约我打游戏", "喊我打游戏", "一起打游戏", "明天要早起", "不方便出来", "去不了", "不想去", "推掉", "婉拒", "约不出来", "不想出门", "拒绝邀约", "喊我出去", "叫我出去", "约我吃饭", "约我出去", "喊我吃饭", "约我玩", "叫我吃饭", "请我吃饭", "约我爬山", "喊我出去吃饭", "邀请我", "约饭"],
               modes:["jubang", "gsq", "jj2"],
               must:["不方便", "去不了", "排不开", "走不开", "改天", "下次", "抱歉", "不巧", "有事", "歇", "补上", "不缺席", "定不了", "缓一缓", "不合适", "留位子", "没法"],
               ban:["妈，", "带孩子", "吃糖", "工资", "对象", "缘分", "敬您", "干了", "谣言", "打完团", "今天有事，明天有事"]),
@@ -1341,7 +1504,7 @@ enum SmartReply {
               modes:["nn", "yr", "gt", "yy"],
               must:["想你", "见面", "早点", "安排", "车票", "抱你", "陪你", "等你", "回来", "周末", "下次", "一起", "订票", "奔", "聊聊"],
               ban:["做七天的情侣", "恋爱这种事", "续约", "感觉一般就还是朋友", "找别人", "陪你爸", "秦皇岛", "算了，你", "工资", "妈，"]),
-        Scene(key:"credit_steal", trig:["被抢功", "功劳被他领", "明明是我做的", "表扬同事", "抢了我的功劳", "抢功劳", "把功劳抢了", "功劳被抢", "抢功", "冒领功劳", "抢了功劳", "功劳抢走", "被他领了", "方案是我做的", "这是我做的", "是我写的", "我做的", "这个是我做的", "我这边出的"],
+        Scene(key:"credit_steal", trig:["说成他的", "说成是", "会上说成", "把我的方案", "把我的成果", "当众领功", "被抢功", "功劳被他领", "明明是我做的", "表扬同事", "抢了我的功劳", "抢功劳", "把功劳抢了", "功劳被抢", "抢功", "冒领功劳", "抢了功劳", "功劳抢走", "被他领了", "方案是我做的", "这是我做的", "是我写的", "我做的", "这个是我做的", "我这边出的"],
               modes:["gz", "sg", "bo"],
               must:["分工", "记录", "成果", "贡献", "我做", "过程文档", "数据模型", "初稿", "版本记录", "时间戳", "留个底", "口径", "争功", "调研", "全流程", "材料"],
               ban:["现阶段已完成XX", "接下来计划XX", "目前卡在XX", "大老板过的东西", "半天、不用精细", "敬酒", "妈，", "工资"]),
@@ -1421,7 +1584,7 @@ enum SmartReply {
               modes:["jr", "jz", "gsq"],
               must:["谢谢", "有心了", "太喜欢", "不用", "心意"],
               ban:["这么贵重", "我何德何能"]),
-        Scene(key:"property_damaged", trig:["弄坏了", "弄坏我", "搞坏了", "摔坏了", "砸了", "弄脏了", "把我东西弄坏", "损坏", "弄丢了我", "把我东西搞坏", "弄坏东西"],
+        Scene(key:"property_damaged", trig:["不肯赔", "不赔", "赔不赔", "维修费", "弄坏了", "把我弄坏", "弄坏了", "弄坏我", "搞坏了", "摔坏了", "砸了", "弄脏了", "把我东西弄坏", "损坏", "弄丢了我", "把我东西搞坏", "弄坏东西"],
               modes:["jr", "jz", "gsq", "kc"],
               must:["没事", "别慌", "修", "换", "拍", "资料", "配合", "自责", "别急"],
               ban:["你赔我", "必须赔", "照价赔", "报警"]),
@@ -1456,6 +1619,54 @@ enum SmartReply {
         Scene(key:"lover_anniversary", trig:["纪念日", "结婚纪念日", "恋爱纪念日", "在一起几年", "纪念日快到了", "想给老婆说", "想给她说点", "感恩日子"],
               modes:["jnr", "gt", "sq"],
               must:["纪念日", "老婆", "一起", "日子", "陪", "感谢", "往后", "爱", "记得", "这些年"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"love_reassure", trig:["多陪陪", "陪陪我", "是不是不爱", "不爱我", "不在乎我", "没时间陪", "总是不在家", "想让你多陪"],
+              modes:["sq", "gt", "qg"],
+              must:["陪", "在乎", "当然", "心疼", "周末", "报备"],
+              ban:["妈，", "工资", "敬酒", "领导"]),
+        Scene(key:"family_late", trig:["下班晚", "别等我", "别等他吃饭", "今晚不回来吃", "晚点回", "加班晚"],
+              modes:["gt", "qg"],
+              must:["留", "等", "路上", "汤", "灯", "到家"],
+              ban:["妈，", "工资", "敬酒", "领导"]),
+        Scene(key:"crush_formal", trig:["太刻意", "太正式", "有点尬", "像背台词", "太端着", "不自然"],
+              modes:["gsq", "kc", "ym"],
+              must:["紧张", "随意", "放松", "直接", "铺垫"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"ask_property", trig:["有没有房", "买房了吗", "有房吗", "几套房", "有车吗", "家里几口人"],
+              modes:["xs", "gsq", "kc"],
+              must:["没买", "攒", "计划", "合不合适", "踏实"],
+              ban:["妈，", "敬酒"]),
+        Scene(key:"leader_extra_task", trig:["代他写", "代写周报", "帮我写周报", "写周报", "整理份材料", "做个汇报"],
+              modes:["sb", "gsq", "bo"],
+              must:["数据", "初稿", "口径", "参考", "确认"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"colleague_private_errand", trig:["干私活", "帮我取", "帮我接孩子", "帮个私忙", "私事", "跑腿"],
+              modes:["bo", "jj2", "gsq"],
+              must:["不方便", "职责", "正事", "搭不上手", "收尾"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"colleague_mock", trig:["当众开我玩笑", "开玩笑让我", "下不来台", "拿我开涮", "当众调侃", "嘲讽我", "损我"],
+              modes:["d1", "bo", "gsq"],
+              must:["不舒服", "打住", "换个话题", "私下", "接不住"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"client_budget_cut", trig:["预算砍", "砍一半", "预算减", "东西不能减", "又要少花钱"],
+              modes:["bo", "gsq", "pwb"],
+              must:["范围", "优先级", "取舍", "两版", "质量"],
+              ban:["妈，", "敬酒"]),
+        Scene(key:"client_scope_change", trig:["临时改需求", "改需求", "明天就要", "临时加", "加需求"],
+              modes:["bo", "gsq", "pwb"],
+              must:["风险", "优先级", "排个时间", "版本", "纰漏"],
+              ban:["妈，", "敬酒"]),
+        Scene(key:"rent_early", trig:["提前收房租", "提前交租", "提前收租", "提前交房租"],
+              modes:["bo", "gsq", "jj2"],
+              must:["合同", "日子", "工资", "准时", "不拖"],
+              ban:["妈，", "工资多少", "敬酒"]),
+        Scene(key:"ask_house", trig:["什么时候买房", "买房了吗", "打算买房", "准备买房"],
+              modes:["gsq", "jj2"],
+              must:["看", "攒", "规划", "首付", "告诉您"],
+              ban:["敬酒"]),
+        Scene(key:"praise_her", trig:["好看吗", "发了张自拍", "自拍问", "我好看吗", "我美吗", "帅不帅", "穿这身怎么样", "评价一下", "我漂亮吗"],
+              modes:["pp", "gsq", "kc"],
+              must:["好看", "顺眼", "自然", "状态", "气质", "拍照"],
               ban:["妈，", "工资", "敬酒"]),
     ]
 
@@ -1959,7 +2170,9 @@ enum SmartReply {
             if allowed.isEmpty { allowed = cats }
             func catHint(_ c: String) -> Int {
                 var sc = 0
-                for h in curatedHint[c] ?? [] where src.contains(h) { sc += 1 }
+                for h in curatedHint[c] ?? [] where src.contains(h) {
+                    sc += h.utf16.count >= 3 ? 2 : 1
+                }
                 return sc
             }
             allowed.sort { x, y in
@@ -1984,35 +2197,41 @@ enum SmartReply {
             }
         }
 
-        // v56 兜底：场景没命中时，精选库仍要顶上 —— 按关系挑最贴近的分类。
-        // 否则 iOS 会掉进噪声池，输出「老师我只会做家常菜！」这种完全跑偏的话。
+        // v56c 兜底：场景没命中时，按「关系准入 + 原话锚词」在所有精选分类里
+        // 挑最贴近的；一个都没命中时给中性安全回复，与 JS 侧 suggest() 完全一致。
         if replies.isEmpty && !a.decodeAsk {
-            let fallback: [String: [String]] = [
-                "leader": ["leader_criticize","leader_leave","leader_blame","leader_overtime","ask_raise","statement_meeting"],
-                "gov": ["gov_shift_swap","leader_criticize","leader_leave","leader_blame","ask_raise"],
-                "boss": ["leader_criticize","leader_leave","leader_blame","leader_overtime","ask_raise"],
-                "elder": ["elder_care_remind","elder_ask_salary","elder_cuihun","elder_cui_sheng","elder_bless_redpacket"],
-                "relative": ["relative_sui_li","relative_redpacket","elder_care_remind"],
-                "friend": ["friend_comfort","friend_borrow","friend_urge_back","friend_first_chat","friend_game","friend_carry"],
-                "lover": ["lover_jealous","lover_cold_talk","lover_angry","lover_cold","crush_miss_you","crush_confess_refuse"],
-                "crush": ["crush_reply","crush_open","crush_busy","crush_read_gap","crush_quarrel","crush_miss_you","crush_too_fast","crush_confess_refuse"],
-                "colleague": ["colleague_help","colleague_blame","colleague_credit"],
-                "client": ["client_progress","client_press_progress","client_price","seller_refund"],
-                "seller": ["seller_refund","client_progress","client_price"],
-                "housing": ["housing_rent_up","seller_refund"],
-                "teacher": ["leader_criticize","apology","colleague_help"],
-                "general": ["crush_reply","chat_start","reply_praise","apology","fight_soften","reply_greeting"],
-            ]
-            let cats = fallback[a.relationKey] ?? fallback["general"] ?? []
-            for cat in cats {
-                for s in (curated[cat] ?? []) {
+            let relKey = a.relation?.key ?? ""
+            let src = parsedUtterance(text)
+            var scored: [(String, Int)] = []
+            for cat in curated.keys {
+                if let ok = curatedRel[cat], (relKey.isEmpty || !ok.contains(relKey)) { continue }
+                var sc = 0
+                for h in curatedHint[cat] ?? [] where src.contains(h) {
+                    sc += h.utf16.count >= 3 ? 2 : 1
+                }
+                if sc > 0 { scored.append((cat, sc)) }
+            }
+            scored.sort { $0.1 > $1.1 }
+            if scored.isEmpty {
+                for s in neutralReplies {
                     let k = s.replacingOccurrences(of: " ", with: "")
                     if seen.insert(k).inserted {
                         replies.append((s, a.relationKey, "精选真人回复"))
                     }
-                    if replies.count >= 12 { break }
+                    if replies.count >= n { break }
                 }
-                if replies.count >= 12 { break }
+            } else {
+                for item in scored.prefix(3) {
+                    let lines = rankCuratedCat(curated[item.0] ?? [], utterance: src, rawText: text, sceneObj: nil)
+                    for s in lines {
+                        let k = s.replacingOccurrences(of: " ", with: "")
+                        if seen.insert(k).inserted {
+                            replies.append((s, a.relationKey, "精选真人回复"))
+                        }
+                        if replies.count >= n { break }
+                    }
+                    if replies.count >= n { break }
+                }
             }
         }
 
