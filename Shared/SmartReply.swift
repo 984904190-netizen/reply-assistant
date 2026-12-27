@@ -735,9 +735,9 @@ enum SmartReply {
             "我知道你生气，我先不解释了，等你消气我们再聊。",
         ],
         "colleague_credit": [
-            "领导，跟您同步一下，这个方案初稿是我上周三发的邮件，附件里有版本记录，后面咱们口径统一一下。",
+            "这个方案的初稿是我上周三发的邮件，附件里有版本记录，咱们把口径对一下就好。",
             "这块我一直在跟，文档都在共享目录里。要不我把过程同步到群里，大家都能看到进度。",
-            "好的，不过这个是我牵头做的，我把文档链接发您，方便对齐。",
+            "这个是我牵头做的，我把文档链接发你，方便对齐。",
         ],
         "client_press_progress": [
             "我理解您着急，昨天就催过对方了，他们今天下午给答复，一有结果我立刻同步给您。",
@@ -871,6 +871,56 @@ enum SmartReply {
         "crush_invite": "crush_invite",
         "lover_anniversary": "lover_anniversary",
         "decline_invite_reply": "decline_invite",
+    ]
+
+    // MARK: v56b 精选分类 × 人物关系准入
+    private static let curatedRel: [String: [String]] = [
+        "leader_blame": ["leader", "boss", "gov", "teacher"],
+        "colleague_blame": ["colleague", "friend", "general", "client", "seller"],
+        "leader_steal": ["leader", "boss", "gov"],
+        "colleague_credit": ["colleague", "friend", "general", "client"],
+        "leader_toast": ["leader", "boss", "gov"],
+        "party_toast": ["friend", "colleague", "general", "relative", "elder"],
+        "leader_criticize": ["leader", "boss", "gov", "teacher"],
+        "leader_paint": ["leader", "boss", "gov"],
+        "leader_resign": ["leader", "boss", "gov"],
+        "crush_open": ["crush"],
+        "friend_first_chat": ["friend", "general", "colleague", "relative", "elder"],
+        "crush_quarrel": ["crush"],
+        "lover_jealous": ["lover"],
+        "lover_cold": ["lover"],
+        "lover_cold_talk": ["lover"],
+        "lover_angry": ["lover"],
+        "friend_borrow": ["friend", "general", "colleague", "relative", "elder"],
+        "friend_urge_me_back": ["friend", "general", "colleague", "relative", "elder"],
+        "ask_help_general": ["general", "crush", "lover", "elder", "relative", "client", "seller", "housing"],
+        "friend_ask_help": ["friend", "colleague"],
+        "relative_redpacket": ["relative", "elder"],
+        "elder_bless_redpacket": ["elder", "relative"],
+    ]
+
+    // MARK: v56b 精选分类原话锚词
+    private static let curatedHint: [String: [String]] = [
+        "leader_blame": ["领导", "老板", "上司", "冤枉", "骂我", "批评我"],
+        "colleague_blame": ["同事", "这锅我不背", "不是我负责", "分工", "不关我事", "甩锅"],
+        "leader_steal": ["领导", "老板", "上司", "抢了功劳", "抢功"],
+        "colleague_credit": ["同事", "抢了功劳", "抢功", "冒领"],
+        "leader_toast": ["敬领导", "给领导", "领导敬"],
+        "party_toast": ["饭局", "聚会", "酒桌", "敬酒"],
+        "lover_cold": ["冷战", "不理我", "不说话", "晾着", "别冷战"],
+        "lover_cold_talk": ["冷战", "不理我", "不说话", "晾着"],
+        "lover_jealous": ["吃醋", "别的女生", "别的男生", "异性", "跟谁"],
+        "lover_angry": ["生气", "发火", "怒了", "不在乎", "不回消息"],
+        "crush_quarrel": ["生气", "不高兴", "闹别扭"],
+        "friend_borrow": ["借我", "借点", "周转", "能不能借"],
+        "friend_urge_me_back": ["催我还", "还我钱", "该还", "宽我两天"],
+        "ask_help_general": ["帮我", "帮个忙", "求我"],
+        "friend_ask_help": ["朋友", "帮我", "帮个忙"],
+        "crush_open": ["刚认识", "第一次", "刚加"],
+        "friend_first_chat": ["朋友", "第一次", "刚认识"],
+        "leader_criticize": ["批评", "做得不行", "改稿", "不行"],
+        "leader_paint": ["画饼", "年底", "明年"],
+        "leader_resign": ["离职", "辞职", "想走"],
     ]
 
     // MARK: v55 场景中文名别名
@@ -1112,7 +1162,7 @@ enum SmartReply {
         "borrow_money": ["借", "手头", "周转"],
         "first_chat": ["你好", "嗨", "认识"],
         "miss_you": ["想你", "见你", "见面"],
-        "quarrel": ["对不起", "别生气", "我错", "在乎", "我改"],
+        "quarrel": ["冷战", "难受", "好好聊", "对不起", "别生气", "我错", "我改", "在乎"],
         "price_press": ["底价", "便宜", "降", "价格"],
         "rent_up": ["涨", "租", "房租"],
         "seller_refund": ["退款", "退货", "退"],
@@ -1898,11 +1948,28 @@ enum SmartReply {
                 "elder_cuihun","elder_cui_sheng","elder_ask_salary","relative_sui_li","relative_redpacket","elder_bless_redpacket",
                 "in_law_marry","statement_meeting"]
             var cats = curatedFor.filter { $0.value == sk }.map { $0.key }
-            cats.sort { a, b in
-                let ia = priority.firstIndex(of: a) ?? 999
-                let ib = priority.firstIndex(of: b) ?? 999
-                return ia < ib
+            // v56b：先按人物关系过滤准入分类，再按对方原话锚词命中数排序，
+            // 最后退回场景专属度顺序。与 JS 侧 suggest() 完全一致。
+            let relKey = a.relation?.key ?? ""
+            let src = parsedUtterance(text)
+            var allowed = cats.filter { c in
+                guard let ok = curatedRel[c] else { return true }
+                return !relKey.isEmpty && ok.contains(relKey)
             }
+            if allowed.isEmpty { allowed = cats }
+            func catHint(_ c: String) -> Int {
+                var sc = 0
+                for h in curatedHint[c] ?? [] where src.contains(h) { sc += 1 }
+                return sc
+            }
+            allowed.sort { x, y in
+                let hx = catHint(x), hy = catHint(y)
+                if hx != hy { return hx > hy }
+                let ix = priority.firstIndex(of: x) ?? 999
+                let iy = priority.firstIndex(of: y) ?? 999
+                return ix < iy
+            }
+            cats = allowed
             for cat in cats {
                 // v56：分类内部按对方原话贴题排序，分类之间保持场景专属度顺序
                 let lines = rankCuratedCat(curated[cat] ?? [], utterance: parsedUtterance(text), rawText: text, sceneObj: scene)
