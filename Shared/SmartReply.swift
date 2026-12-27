@@ -2161,7 +2161,7 @@ enum SmartReply {
             var cats = curatedFor.filter { $0.value == sk }.map { $0.key }
             // v56b：先按人物关系过滤准入分类，再按对方原话锚词命中数排序，
             // 最后退回场景专属度顺序。与 JS 侧 suggest() 完全一致。
-            let relKey = a.relation?.key ?? ""
+            let relKey = a.relationKey
             let src = parsedUtterance(text)
             var allowed = cats.filter { c in
                 guard let ok = curatedRel[c] else { return true }
@@ -2200,7 +2200,7 @@ enum SmartReply {
         // v56c 兜底：场景没命中时，按「关系准入 + 原话锚词」在所有精选分类里
         // 挑最贴近的；一个都没命中时给中性安全回复，与 JS 侧 suggest() 完全一致。
         if replies.isEmpty && !a.decodeAsk {
-            let relKey = a.relation?.key ?? ""
+            let relKey = a.relationKey
             let src = parsedUtterance(text)
             var scored: [(String, Int)] = []
             for cat in curated.keys {
