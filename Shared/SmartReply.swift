@@ -1810,6 +1810,15 @@ enum SmartReply {
                 let end = s.index(idx, offsetBy: len)
                 let g = String(s[idx..<end])
                 if !seen.contains(g) && !tokenStop.contains(g) {
+                    // 与 JS 侧一致：4 字短语首尾两字若落在停用词表里则跳过
+                    if len > 3 {
+                        let head = String(s[idx..<s.index(idx, offsetBy: 2)])
+                        let tail = String(s[s.index(end, offsetBy: -2)..<end])
+                        if tokenStop.contains(head) || tokenStop.contains(tail) {
+                            i += 1
+                            continue
+                        }
+                    }
                     seen.insert(g); out.append(g)
                 }
                 i += 1
@@ -1831,11 +1840,12 @@ enum SmartReply {
         for tk in tokens where !consumed.contains(tk) {
             if reply.contains(tk) {
                 // 用 UTF-16 长度，与 JS 侧 String.length 严格一致
-                let len = tk.utf16.count
+                let u16 = Array(tk.utf16)
+                let len = u16.count
                 s += len >= 4 ? 4 : (len >= 3 ? 3 : 2)
                 var k = 2
-                while k < len {
-                    consumed.insert(String(tk.utf16.dropFirst(k).prefix(2)))
+                while k + 1 < len {
+                    consumed.insert(String(decoding: u16[k..<(k + 2)], as: UTF16.self))
                     k += 1
                 }
             }
