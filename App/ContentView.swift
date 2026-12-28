@@ -394,6 +394,18 @@ struct ContentView: View {
                 ForEach(Array(results.enumerated()), id: \.offset) { _, r in
                     HStack(alignment: .top, spacing: 10) {
                         Text(r).font(.body).frame(maxWidth: .infinity, alignment: .leading)
+                        if !r.hasPrefix("🪄") && !r.hasPrefix("⚠️") && !r.hasPrefix("❌") && !r.hasPrefix("⏳") {
+                            Button {
+                                let res = SmartReply.learnReply(text: r, input: input)
+                                status = res.ok ? "👍 已学会这句，下次优先推荐" : "这句暂不能学习：\(res.reason)"
+                            } label: {
+                                Text("👍").font(.caption)
+                                    .padding(.horizontal, 8).padding(.vertical, 7)
+                                    .background(Color(.systemGray6))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
                         Button {
                             UIPasteboard.general.string = r
                             SharedStore.appendHistory(role: "me", text: r)
