@@ -43,7 +43,7 @@ struct QuoteLibraryView: View {
                 }
 
                 Section(header: Text("🗂 场景语录分布")) {
-                    ForEach(sceneCount, id: \.self) { pair in
+                    ForEach(sceneCount, id: \.0) { pair in
                         HStack {
                             Text(pair.0).font(.callout)
                             Spacer()
