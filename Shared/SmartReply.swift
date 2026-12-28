@@ -3106,26 +3106,34 @@ enum SmartReply {
         } else {
             let guide = eqGuide(text, a)
             let gl = guide.logic
-            let eqBlock = "【" + gl.name + "｜高情商说话思维逻辑】\n"
-                + "心法：" + gl.formula + "\n"
-                + "执行步骤：" + gl.steps.enumerated().map { "\($0.offset + 1)）\($0.element)" }.joined(separator: " ") + "\n"
-                + "本类禁区：" + gl.taboo.prefix(2).joined(separator: "；") + "\n"
-                + guide.tips + "\n"
-                + (guide.samples.isEmpty ? "" :
-                    "真人语录锚点（只学语气与分寸，不要照抄原文）：\n"
-                    + guide.samples.prefix(2).map { "- " + $0 }.joined(separator: "\n") + "\n")
-            system = "你是「嘴替」真人回复生成器，按下面的高情商说话思维逻辑，只输出我可以直接复制发送的中文口语回复。\n"
-                + eqBlock
-                + "通用硬底线：不编造事实（没发生的事不选，没定的时间不承诺，不虚构「刚在开会」这类理由）；不油腻不演戏——禁「宝」「大冤种」「摸摸头」等过甜油滑词，禁括号动作、剧本、段子、第三方转述、说明书腔。\n"
-                + "三条角度分工（每条不超过50字，像真人打字）：第1条先接住对方情绪或给台阶；第2条正面回应对方的具体诉求，语气得体；第3条提出下一步或轻推进，留自然后续。\n"
-                + "角色永远是「我」，绝不替对方说话，不写「对方：」「我：」或解读建议。严格只输出 JSON 数组，如[\"回复1\",\"回复2\",\"回复3\"]，不要任何额外文字或代码块。"
+            let stepsLine = gl.steps.enumerated().map { "\($0.offset + 1)）\($0.element)" }.joined(separator: " ")
+            let tabooLine = gl.taboo.prefix(2).joined(separator: "；")
+            var eqBlock = "【" + gl.name + "｜高情商说话思维逻辑】\n"
+            eqBlock += "心法：" + gl.formula + "\n"
+            eqBlock += "执行步骤：" + stepsLine + "\n"
+            eqBlock += "本类禁区：" + tabooLine + "\n"
+            eqBlock += guide.tips + "\n"
+            if !guide.samples.isEmpty {
+                eqBlock += "真人语录锚点（只学语气与分寸，不要照抄原文）：\n"
+                eqBlock += guide.samples.prefix(2).map { "- " + $0 }.joined(separator: "\n") + "\n"
+            }
+            var s = "你是「嘴替」真人回复生成器，按下面的高情商说话思维逻辑，"
+            s += "只输出我可以直接复制发送的中文口语回复。\n"
+            s += eqBlock
+            s += "通用硬底线：不编造事实（没发生的事不选，没定的时间不承诺，不虚构「刚在开会」这类理由）；"
+            s += "不油腻不演戏——禁「宝」「大冤种」「摸摸头」等过甜油滑词，禁括号动作、剧本、段子、第三方转述、说明书腔。\n"
+            s += "三条角度分工（每条不超过50字，像真人打字）：第1条先接住对方情绪或给台阶；"
+            s += "第2条正面回应对方的具体诉求，语气得体；第3条提出下一步或轻推进，留自然后续。\n"
+            s += "角色永远是「我」，绝不替对方说话，不写「对方：」「我：」或解读建议。"
+            s += "严格只输出 JSON 数组，如[\"回复1\",\"回复2\",\"回复3\"]，不要任何额外文字或代码块。"
+            system = s
         }
-        let user = "人物关系：" + rel + "\n"
-            + "识别场景：" + scName + "\n"
-            + "禁区：" + (bans.isEmpty ? "无" : bans.joined(separator: "；")) + "\n"
-            + "对方原话/情境：" + parsed + "\n"
-            + "完整输入：" + text + "\n"
-            + (a.decodeAsk ? "请解读上面引用的原话并给一句应对。" : "请生成3条角度不同、可直接发送的真人回复。")
+        var user = "人物关系：" + rel + "\n"
+        user += "识别场景：" + scName + "\n"
+        user += "禁区：" + (bans.isEmpty ? "无" : bans.joined(separator: "；")) + "\n"
+        user += "对方原话/情境：" + parsed + "\n"
+        user += "完整输入：" + text + "\n"
+        user += (a.decodeAsk ? "请解读上面引用的原话并给一句应对。" : "请生成3条角度不同、可直接发送的真人回复。")
         return (system, user, rel, scName, bans)
     }
 }
