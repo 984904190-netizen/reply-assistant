@@ -275,9 +275,7 @@ enum SmartReply {
         "阿姨您放心，我现在可是“高质量单身选手”——事业刚起步/学习正关键/想多陪父母几年，等哪天我带个对象回来，保证",
         "但别光说'先验收'——退款和导入这两项复测过了才算验收，报表单独排期也得有个日子。"
     ]
-    private static let replyHardRegex = try? NSRegularExpression(
-        pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收|\\d+ \\| [A-Z] \\| [^|]{2,20} \\||主推话术|沈星|怎样回复比较好|百度知道|惜字如金|层层下压|不堪重负|退休后，老同事|续任者|对话三句后|怎么回(复|答)?[？?]?$|如何回(复|答)?[？?]?$|该怎么说[？?]?$|怎么说、|肯定.{0,12}怎么回|如敬酒文化中的|避免与父母产生冲突|只有沟通才能做到|父母和我们生活的时代不一样|不立即.{0,8}回应|稍后以.{0,10}态度回复|然后继续轻聊|不提感情|敬酒的手势|杯口朝向对方|模糊语句一定要|想要真正解决被催婚|教学示例[:：]|示例[:：]|高情商话术[:：]|参考话术[:：]|参考回复[:：]|之后其他人才开始依次敬酒|顺序一般是先长辈|全员齐心协力才顺利完成，辛苦也值得。要点：|泡妞一般流程是先认识|他们虽然嘴上催婚|其实心里多少知道|她全程只做三件事|二十分钟后朋友自己说|^亲，您的订单是签收的|^亲爱的，关于您的仅退款申请|^您好！我们已经收到您的退款申请|^对[^）)]{1,6}[）)]|\\[具体内容\\]|\\[一句话自我介绍\\]|我的要求是XXXX|^没问题，不过你要等个两三月|它会区分|不把每一句话都解释成|直接判定对方|它会根据|本引擎|系统会自动|比干巴巴一句|更容易凑齐人|配一句段位|大老板过的东西|半天、不用精细|\",\\s*\"|请先选择合适的场景|\\\\\\[\\d+\\\\\\]|\\[(发送|粘贴|随机主体内容|进行数轮后触发双关|将弱点夸大一倍|用反转逻辑|具体|共同兴趣|地点|手机号|名字|阿姨|日期|备选|时间段|职位名|地址|分享故事|另一个你)|（明确自身贡献）|（[^）]{0,30}(微笑|停顿|扬[左右]?眉|张开双臂|拿起她的手|压低声音|靠近耳边|拨打电话|共情|流氓状|小冷场|引导她的手|表情严肃|等待约|直接脱下|轻吻|视回应情况|平静继续|开始掰|眨眼|夸张语气|停一秒|手指卧室|轻触|后退一步|环顾四周|轻松语气|掰手指|故意指向|先介绍地点|先确定活动|不追问|接具体故事|分享具体故事|转移焦点|配合离开|停顿3|不急迫|语气)[^）]{0,30}）|你猜她?说|上次聚会，一个女生|我不知道她是你女朋友|教我两招|假如现在有两个男人|你们会选哪个|x{2,}|比如我上次\\.\\.\\.|有次我朋友\\.\\.\\."
-    )
+    private static let replyHardRegex = try? NSRegularExpression(pattern: "['\"“”‘’」』]——|把.{0,14}包装成|潜台词[是：:]|言下之意|翻译[一过]来|本质[上就]?是|他想让你|听着像|套路[是就]|典型话术|话术模板|普遍的看法|【[^】]{0,8}版】|——试探你|——把这条边界|——下次遇到|——你给出|——把主动权|正文\\s*\\d+\\s*章|你可以提供自己|算命大师|教孩子说「请」|长辈催婚一是|不要求拒绝者继续安抚|解释隐私或提供替代帮助|未读消息[,，]?请查收|\\d+ \\| [A-Z] \\| [^|]{2,20} \\||主推话术|沈星|怎样回复比较好|百度知道|惜字如金|层层下压|不堪重负|退休后，老同事|续任者|对话三句后|怎么回(复|答)?[？?]?$|如何回(复|答)?[？?]?$|该怎么说[？?]?$|怎么说、|肯定.{0,12}怎么回|如敬酒文化中的|避免与父母产生冲突|只有沟通才能做到|父母和我们生活的时代不一样|不立即.{0,8}回应|稍后以.{0,10}态度回复|然后继续轻聊|不提感情|敬酒的手势|杯口朝向对方|模糊语句一定要|想要真正解决被催婚|教学示例[:：]|示例[:：]|高情商话术[:：]|参考话术[:：]|参考回复[:：]|之后其他人才开始依次敬酒|顺序一般是先长辈|全员齐心协力才顺利完成，辛苦也值得。要点：|泡妞一般流程是先认识|他们虽然嘴上催婚|其实心里多少知道|她全程只做三件事|二十分钟后朋友自己说|^亲，您的订单是签收的|^亲爱的，关于您的仅退款申请|^您好！我们已经收到您的退款申请|^对[^）)]{1,6}[）)]|\\[具体内容\\]|\\[一句话自我介绍\\]|我的要求是XXXX|^没问题，不过你要等个两三月|它会区分|不把每一句话都解释成|直接判定对方|它会根据|本引擎|系统会自动|比干巴巴一句|更容易凑齐人|配一句段位|大老板过的东西|半天、不用精细|\",\\s*\"|请先选择合适的场景|\\\\\\[\\d+\\\\\\]|\\[(发送|粘贴|随机主体内容|进行数轮后触发双关|将弱点夸大一倍|用反转逻辑|具体|共同兴趣|地点|手机号|名字|阿姨|日期|备选|时间段|职位名|地址|分享故事|另一个你)|（明确自身贡献）|（[^）]{0,30}(微笑|停顿|扬[左右]?眉|张开双臂|拿起她的手|压低声音|靠近耳边|拨打电话|共情|流氓状|小冷场|引导她的手|表情严肃|等待约|直接脱下|轻吻|视回应情况|平静继续|开始掰|眨眼|夸张语气|停一秒|手指卧室|轻触|后退一步|环顾四周|轻松语气|掰手指|故意指向|先介绍地点|先确定活动|不追问|接具体故事|分享具体故事|转移焦点|配合离开|停顿3|不急迫|语气)[^）]{0,30}）|你猜她?说|上次聚会，一个女生|我不知道她是你女朋友|教我两招|假如现在有两个男人|你们会选哪个|x{2,}|比如我上次\\.\\.\\.|有次我朋友\\.\\.\\.|^[\"'“”‘’「」『』][^\"'“”‘’「」『』]{8,}[\"'“”‘’「」『』]$")
 
     // MARK: v55 精选真人回复库（人工校验，可原样复制发送）
     private static let curated: [String: [String]] = [
@@ -1459,6 +1457,38 @@ enum SmartReply {
     private static let workConfirmPattern = "我先消化一下|回头再跟你对齐|回头再跟你对一下|先确认下情况|别急着定|回头给你准信|我听明白了，稍等|跟您对齐|同步一下|给个明确的时间点|我这边先跟一下|马上落实|先别急着定性"
     private static let statusAskPattern = "^(?:在吗|在不在|在干嘛|在干啥|干嘛呢|干啥呢|在忙吗|忙不忙|吃了吗|吃了没|睡了吗|最近怎么样|最近忙吗|有空吗|在做什么|在干吗)[？?！!~。.\\s]*$"
 
+    // MARK: v58 在线生成离线安全校验（与 JS 单一真源一致）
+    private static let guardMaxLen = 85
+    private static let guardTabooPattern = "【[^】]{0,12}】|^(?:对方|我|用户|助手|A|B)[：:]|角色[:：]|建议(?:这样|这么)?回|这条回复|参考话术|高情商|解析[:：]|原话\\s*[→>]|含义[:：]|潜台词|模式[:：]|^\\s*[\"'“”‘’「」『』].{6,}[\"'“”‘’「」『』]\\s*$"
+    private static let guardPatterns: [String: String] = [
+        "intimate": "宝贝|宝儿|么么哒|亲爱的|抱抱|想你啦|乖乖|小可爱|宝宝|晚安呀|么么|撩一下",
+        "overintimate": "老公|老婆|宝贝|宝儿|么么哒|乖乖|宝宝|亲一下|嫁给我",
+        "formal": "领导|您安排|马上落实|向您汇报|请示|批复|按您说的办|收到[，,]|跟您对齐|同步一下",
+        "kinship": "^(?:妈|妈妈|爸|爸爸)[，,！!\\s]?我|(?:^|[，,。！!\\s])(?:妈|妈妈|爸|爸爸|阿姨|叔叔|奶奶|爷爷|姥姥|外公|外婆|老师)[，,！!\\s]|老师好|阿姨好|叔叔好",
+    ]
+    private static let guardRelTaboo: [String: [String]] = [
+        "leader": ["intimate", "kinship"],
+        "gov": ["intimate", "kinship"],
+        "boss": ["intimate", "kinship"],
+        "colleague": ["intimate", "kinship"],
+        "client": ["intimate", "kinship"],
+        "seller": ["intimate", "kinship"],
+        "housing": ["intimate", "kinship"],
+        "teacher": ["intimate", "kinship"],
+        "elder": ["intimate", "formal"],
+        "relative": ["intimate", "formal"],
+        "friend": ["intimate", "formal"],
+        "crush": ["overintimate", "formal", "kinship"],
+        "lover": ["formal", "kinship"],
+        "general": ["overintimate", "formal", "kinship"],
+    ]
+    private static let guardTabooDesc: [String: String] = [
+        "intimate": "不要亲昵称呼（宝贝/亲爱的/抱抱等）",
+        "overintimate": "不要越界亲密称呼（老公/老婆/宝贝等）",
+        "formal": "不要职场汇报/命令腔（领导/您安排/马上落实等）",
+        "kinship": "不要错用亲属或师长称谓（妈/爸/阿姨/老师好等）",
+    ]
+
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
 
     // MARK: 场景语义门控（与 Web context_engine.js 逐条对应）
@@ -2400,5 +2430,108 @@ enum SmartReply {
         return SmartSuggestion(relationKey: a.relationKey, relationName: a.relationName,
                                relationEm: a.relationEm, ranked: a.ranked, replies: replies,
                                scene: a.scene, decodeAsk: a.decodeAsk)
+    }
+
+    // MARK: - v58 在线生成离线安全校验（与 Web context_engine.js 单一真源）
+
+    private static let guardTabooRegex: NSRegularExpression? = try? NSRegularExpression(pattern: guardTabooPattern)
+    private static let guardPatternCache: [String: NSRegularExpression] = {
+        var m: [String: NSRegularExpression] = [:]
+        for (k, p) in guardPatterns {
+            if let re = try? NSRegularExpression(pattern: p) { m[k] = re }
+        }
+        return m
+    }()
+
+    struct GuardResult {
+        let ok: Bool
+        let reason: String
+    }
+
+    /// 判定一条候选是否「真人可发」：拦解读体/元说明/职场语域错配/关系称谓错配
+    static func guardReply(_ text: String, relationKey: String, decodeAsk: Bool = false) -> GuardResult {
+        let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if s.count < 2 { return GuardResult(ok: false, reason: "空或过短") }
+        if s.count > guardMaxLen { return GuardResult(ok: false, reason: "过长") }
+        if !decodeAsk {
+            if let re = replyHardRegex, matchesRegex(re, s) {
+                return GuardResult(ok: false, reason: "解读体/教程体/元标注")
+            }
+            if let re = guardTabooRegex, matchesRegex(re, s) {
+                return GuardResult(ok: false, reason: "元说明/对话体/引号台词")
+            }
+            if !workRel.contains(relationKey) && workConfirm(s) {
+                return GuardResult(ok: false, reason: "职场语域错配")
+            }
+            let taboo = guardRelTaboo[relationKey] ?? guardRelTaboo["general"] ?? []
+            for t in taboo {
+                if let re = guardPatternCache[t], matchesRegex(re, s) {
+                    return GuardResult(ok: false, reason: "关系称谓错配:" + t)
+                }
+            }
+        }
+        return GuardResult(ok: true, reason: "")
+    }
+
+    /// 在线结果逐条校验、去重，不足时用离线精选补齐
+    static func mergeGuarded(_ raw: [String], offline: [String], relationKey: String,
+                             decodeAsk: Bool = false, want: Int = 6) -> (replies: [String], blocked: [String]) {
+        var out: [String] = []
+        var blocked: [String] = []
+        var seen = Set<String>()
+        func push(_ s: String) {
+            let k = s.replacingOccurrences(of: " ", with: "")
+                .replacingOccurrences(of: "\n", with: "")
+                .replacingOccurrences(of: "\r", with: "")
+                .replacingOccurrences(of: "\t", with: "")
+            if k.isEmpty || seen.contains(k) { return }
+            for x in out {
+                let a = x.replacingOccurrences(of: " ", with: "")
+                if min(a.count, k.count) >= 8 && abs(a.count - k.count) <= 10 &&
+                   (a.contains(k) || k.contains(a)) { return }
+            }
+            seen.insert(k)
+            out.append(s.trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+        for s in raw {
+            let g = guardReply(s, relationKey: relationKey, decodeAsk: decodeAsk)
+            if g.ok { push(s) } else { blocked.append(s) }
+        }
+        for s in offline {
+            if out.count >= want { break }
+            if guardReply(s, relationKey: relationKey, decodeAsk: decodeAsk).ok { push(s) }
+        }
+        return (Array(out.prefix(want)), blocked)
+    }
+
+    /// 在线生成提示词：离线识别结果 + 关系禁区 + 真人话术 few-shot
+    static func onlinePrompt(text: String) -> (system: String, user: String, relation: String, scene: String, bans: [String]) {
+        let a = analyze(text)
+        let rel = a.relationName
+        let relKey = a.relationKey
+        let parsed = parseInput(text).utterance
+        let scName = a.scene.flatMap { sceneAlias[$0] } ?? (a.scene ?? "日常对话")
+        let taboo = guardRelTaboo[relKey] ?? guardRelTaboo["general"] ?? []
+        var bans = taboo.compactMap { guardTabooDesc[$0] }
+        if !workRel.contains(relKey) { bans.append("不要职场确认句（我先消化一下/回头给你准信/跟您对齐）") }
+        let offline = suggest(text: text, n: 6).replies.map { $0.text }
+            .filter { $0.count <= 55 }.prefix(3)
+        let anchors = offline.isEmpty ? "" :
+            "\n离线真人话术参考（只学语气与分寸，不要照抄）：\n" + offline.map { "- " + $0 }.joined(separator: "\n")
+        let system: String
+        if a.decodeAsk {
+            system = "你是中文职场黑话/潜台词解读助手。只针对用户引用的原话逐条解释真实含义，给出一句可直接发送的应对话术。口语化、不写教程、不写小标题、不写序号说明。严格只输出 JSON 数组，如[\"这条话的意思是……\",\"可以回：……\"]。"
+        } else {
+            system = "你是「嘴替」真人回复生成器。只输出对方发来这一句之后，我可以直接复制发出去的中文口语回复。\n"
+                + "硬性要求：① 每条不超过50字，像真人打字，不用书面语；② 角色是「我」，绝不替对方说话，绝不写「对方：」「我：」或剧本动作；③ 不写解读、分析、教程、建议、标题、序号；④ 不套引号台词；⑤ 关系与方向必须准确，不答反方向；⑥ 严格只输出 JSON 数组，如[\"回复1\",\"回复2\",\"回复3\"]，不要任何额外文字。"
+                + anchors
+        }
+        let user = "人物关系：" + rel + "\n"
+            + "识别场景：" + scName + "\n"
+            + "禁区：" + (bans.isEmpty ? "无" : bans.joined(separator: "；")) + "\n"
+            + "对方原话/情境：" + parsed + "\n"
+            + "完整输入：" + text + "\n"
+            + (a.decodeAsk ? "请解读上面引用的原话并给一句应对。" : "请生成3条角度不同、可直接发送的真人回复。")
+        return (system, user, rel, scName, bans)
     }
 }

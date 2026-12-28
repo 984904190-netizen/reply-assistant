@@ -392,6 +392,10 @@ class KeyboardViewController: UIInputViewController {
         box.addArrangedSubview(field(SharedStore.apiKey, "API Key（sk-...）", true, 101))
         box.addArrangedSubview(field(SharedStore.apiModel, "模型名（gpt-4o-mini / qwen-vl）", false, 102))
         box.addArrangedSubview(field(SharedStore.apiBase, "OpenAI 兼容接口地址", false, 103))
+        let onlineBtn = button(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
+                               action: #selector(toggleSmartOnline))
+        onlineBtn.tag = 301
+        box.addArrangedSubview(onlineBtn)
 
         let title2 = UILabel()
         title2.text = "🎭 定制人设（加入「🎭 我的」分组）"
@@ -548,6 +552,13 @@ class KeyboardViewController: UIInputViewController {
         render()
     }
 
+    @objc private func toggleSmartOnline() {
+        SharedStore.smartOnline.toggle()
+        let b = container.viewWithTag(301) as? UIButton
+        b?.setTitle(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
+                    for: .normal)
+    }
+
     @objc private func saveKeyboardSettings() {
         func f(_ tag: Int) -> String { (container.viewWithTag(tag) as? UITextField)?.text?.trimmingCharacters(in: .whitespaces) ?? "" }
         SharedStore.apiKey = f(101)
@@ -616,13 +627,10 @@ class KeyboardViewController: UIInputViewController {
             return
         }
         runTask(label: "🪄 智能识别中…") {
-            let s = SmartReply.suggest(text: input, n: 6)
-            let badge = "🪄 \(s.relationEm)\(s.relationName) ｜ 模式："
-                + s.ranked.prefix(3).map { SmartReply.name($0.id) }.joined(separator: "、")
-            let replies = s.replies.map { $0.text }
-            return replies.isEmpty
-                ? [badge, "没匹配到合适的回复——把人物关系说清楚（如：领导 / 追的女生 / 房东）并带上对方原话，再点 🔄 换一批"]
-                : [badge] + replies
+            let out = await APIClient.smartGenerate(text: input)
+            return out.replies.isEmpty
+                ? [out.badge, "没匹配到合适的回复——把人物关系说清楚（如：领导 / 追的女生 / 房东）并带上对方原话，再点 🔄 换一批"]
+                : [out.badge] + out.replies
         }
     }
 

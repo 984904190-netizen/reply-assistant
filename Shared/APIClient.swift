@@ -78,6 +78,41 @@ enum APIClient {
         return try await post(body: body)
     }
 
+    /// 🪄 智能模式：在线模型生成 → 离线库安全校验 → 不足补齐 → 异常自动降级离线
+    /// 离线库永远握有最终放行权：关系称谓、语域、解读体、方向全部先过 guardReply。
+    static func smartGenerate(text: String) async -> (badge: String, replies: [String], online: Bool) {
+        let s = SmartReply.suggest(text: text, n: 6)
+        let offline = s.replies.map { $0.text }
+        let badge = "🪄 \(s.relationEm)\(s.relationName) ｜ 模式："
+            + s.ranked.prefix(3).map { SmartReply.name($0.id) }.joined(separator: "、")
+        guard SharedStore.smartOnline && !SharedStore.apiKey.isEmpty else {
+            return (badge + " ｜ 离线", offline, false)
+        }
+        do {
+            let p = SmartReply.onlinePrompt(text: text)
+            let raw = try await postMessages(system: p.system, user: p.user, temperature: 0.85)
+            let merged = SmartReply.mergeGuarded(raw, offline: offline,
+                                                 relationKey: s.relationKey,
+                                                 decodeAsk: s.decodeAsk, want: 6)
+            let tag = raw.isEmpty ? "离线" : "在线·已校验"
+            return (badge + " ｜ " + tag, merged.replies, true)
+        } catch {
+            return (badge + " ｜ 离线（在线未连通）", offline, false)
+        }
+    }
+
+    private static func postMessages(system: String, user: String, temperature: Double = 0.9) async throws -> [String] {
+        let body: [String: Any] = [
+            "model": SharedStore.apiModel,
+            "temperature": temperature,
+            "messages": [
+                ["role": "system", "content": system],
+                ["role": "user", "content": user]
+            ]
+        ]
+        return try await post(body: body)
+    }
+
     /// 统一的 POST + 解析
     private static func post(body: [String: Any]) async throws -> [String] {
         let key = SharedStore.apiKey

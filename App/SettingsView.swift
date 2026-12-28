@@ -4,6 +4,7 @@ struct SettingsView: View {
     @State private var apiKey = SharedStore.apiKey
     @State private var apiBase = SharedStore.apiBase
     @State private var apiModel = SharedStore.apiModel
+    @State private var smartOnline = SharedStore.smartOnline
     @State private var pName = ""
     @State private var pEm = "🎭"
     @State private var pDesc = ""
@@ -19,6 +20,9 @@ struct SettingsView: View {
                         .autocapitalization(.none).disableAutocorrection(true)
                     TextField("模型名", text: $apiModel)
                         .autocapitalization(.none).disableAutocorrection(true)
+                    Toggle("🪄 智能模式在线生成（离线库安全校验）", isOn: $smartOnline)
+                    Text("开启且已填 Key 时：在线模型起草回复，离线库逐条校验关系称谓、语域、解读体与方向；不合格自动剔除并用精选真人话术补齐。无 Key 或断网自动降级纯离线。建议模型：gpt-4o-mini / deepseek-chat / qwen-plus。")
+                        .font(.caption2).foregroundColor(.secondary)
                     Text("OpenAI 兼容接口：OpenAI / DeepSeek / 通义 / Kimi / 本地 Ollama（http://localhost:11434/v1/chat/completions）。截图分析需换成支持视觉的模型（如 gpt-4o-mini / qwen-vl）。不填 Key 运行在演示模式。Key 只存本机。")
                         .font(.caption2).foregroundColor(.secondary)
                 }
@@ -78,6 +82,7 @@ struct SettingsView: View {
                         SharedStore.apiKey = apiKey.trimmingCharacters(in: .whitespaces)
                         SharedStore.apiBase = apiBase.trimmingCharacters(in: .whitespaces)
                         SharedStore.apiModel = apiModel.trimmingCharacters(in: .whitespaces)
+                        SharedStore.smartOnline = smartOnline
                         presentation.wrappedValue.dismiss()
                     }
                     .fontWeight(.bold)

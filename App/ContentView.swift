@@ -480,12 +480,11 @@ struct ContentView: View {
             results = ["⏳ 智能识别中…"]
             status = ""
             Task {
-                let s = SmartReply.suggest(text: input, n: 6)
-                let badge = "🪄 \(s.relationEm)\(s.relationName) ｜ 模式："
-                    + s.ranked.prefix(3).map { SmartReply.name($0.id) }.joined(separator: "、")
-                let replies = s.replies.map { $0.text }
+                let out = await APIClient.smartGenerate(text: input)
                 await MainActor.run {
-                    results = replies.isEmpty ? [badge, "没匹配到合适的回复——把人物关系和对方原话说清楚再试"] : [badge] + replies
+                    results = out.replies.isEmpty
+                        ? [out.badge, "没匹配到合适的回复——把人物关系和对方原话说清楚再试"]
+                        : [out.badge] + out.replies
                     generating = false
                 }
             }

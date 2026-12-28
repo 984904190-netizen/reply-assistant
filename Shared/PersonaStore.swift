@@ -144,6 +144,12 @@ enum SharedStore {
         set { d.set(newValue, forKey: "smart_on") }
     }
 
+    /// 🪄 智能模式在线生成开关（默认开）：有 API Key 时在线写、离线库校验；无 Key 或断网自动离线
+    static var smartOnline: Bool {
+        get { d.object(forKey: "smart_online") as? Bool ?? true }
+        set { d.set(newValue, forKey: "smart_online") }
+    }
+
     /// 聊天上下文（最近 N 条，跨 App/键盘共享）——对标心动嘴替的上下文记忆
     static func historyMessages() -> [(role: String, text: String)] {
         guard let arr = d.array(forKey: "history") as? [[String: String]] else { return [] }
