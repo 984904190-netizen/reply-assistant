@@ -888,6 +888,20 @@ enum SmartReply {
             "记住了，我会按时吃饭、别老熬夜，您也别太操心我。",
             "知道了妈，我这边真挺好的，您照顾好自己，有事我随时给您打电话。",
         ],
+        "care_remind_general": [
+            "好，我记下了，会注意的。",
+            "知道了，我会照顾好自己，谢了。",
+            "行，我会注意，您也别太操劳。",
+            "嗯，我会的，最近确实有点不规律，回头调一下。",
+            "收到关心了，我会注意休息。",
+        ],
+        "care_remind_relative": [
+            "知道啦，您放心，我会注意身体的。",
+            "好，我会按时吃饭的，您自己也别太累。",
+            "记住了，我会早点睡，您别操心我。",
+            "知道啦，天冷了我会多穿点，您照顾好自己。",
+            "嗯，我这边挺好的，您有空常联系。",
+        ],
         "crush_too_fast": [
             "好，那咱们慢一点，先当朋友处着，我也不是着急的人。",
             "理解，我也觉得刚认识没多久，慢慢来比较舒服。",
@@ -931,6 +945,8 @@ enum SmartReply {
         "elder_bless_redpacket": "red_packet",
         "gov_shift_swap": "gov_shift",
         "elder_care_remind": "elder_care",
+        "care_remind_relative": "elder_care",
+        "care_remind_general": "elder_care",
         "crush_too_fast": "crush_slow",
         "housing_rent_up": "rent_up",
         "client_price": "price_press",
@@ -992,7 +1008,7 @@ enum SmartReply {
     // MARK: v56b 精选分类 × 人物关系准入
     private static let curatedRel: [String: [String]] = [
         "mood_comfort": ["crush", "lover", "friend", "colleague", "leader", "gov", "boss", "relative", "elder", "client", "general"],
-        "crush_be_refused": ["crush", "lover"],
+        "crush_be_refused": ["crush", "lover", "friend", "general"],
         "crush_wait_reply": ["crush", "lover"],
         "teacher_feedback": ["teacher", "general"],
         "crush_smalltalk": ["crush", "lover", "friend"],
@@ -1034,6 +1050,58 @@ enum SmartReply {
         "friend_ask_help": ["friend", "colleague"],
         "relative_redpacket": ["relative", "elder"],
         "elder_bless_redpacket": ["elder", "relative"],
+        "elder_care_remind": ["elder"],
+        "care_remind_relative": ["relative"],
+        "care_remind_general": ["leader", "boss", "gov", "colleague", "client", "friend", "crush", "lover", "general"],
+        "elder_cuihun": ["elder", "relative"],
+        "elder_cui_sheng": ["elder", "relative"],
+        "elder_teach": ["elder", "relative"],
+        "relative_sui_li": ["relative", "elder"],
+        "in_law_marry": ["elder", "relative", "lover"],
+        "leader_overtime": ["leader", "boss", "gov"],
+        "leader_promise": ["leader", "boss", "gov"],
+        "leader_leave": ["leader", "boss", "gov"],
+        "leader_resign_talk": ["leader", "boss", "gov"],
+        "leader_draw_picture": ["leader", "boss", "gov"],
+        "gov_revise": ["gov"],
+        "gov_shift_swap": ["gov", "colleague"],
+        "cross_dept": ["colleague", "leader", "gov", "boss"],
+        "ask_guide": ["colleague", "leader", "gov", "boss", "client"],
+        "colleague_help": ["colleague", "leader", "gov", "boss"],
+        "client_price": ["client", "seller"],
+        "client_progress": ["client"],
+        "client_press_progress": ["client"],
+        "seller_refund": ["seller", "client"],
+        "housing_rent_up": ["housing"],
+        "ask_raise": ["leader", "boss", "gov"],
+        "statement_meeting": ["gov", "colleague", "leader", "boss"],
+        "crush_reply": ["crush", "lover", "general", "friend"],
+        "crush_busy": ["crush", "lover"],
+        "crush_read_gap": ["crush", "lover", "friend"],
+        "crush_confess_refuse": ["crush", "lover", "friend", "general"],
+        "crush_miss_you": ["crush", "lover"],
+        "crush_invite": ["crush"],
+        "crush_too_fast": ["crush"],
+        "lover_reassure": ["lover", "crush"],
+        "lover_anniversary": ["lover"],
+        "friend_comfort": ["friend", "lover", "crush"],
+        "friend_game": ["friend", "colleague"],
+        "friend_carry": ["friend", "colleague"],
+        "friend_urge_back": ["friend", "colleague", "general", "relative", "elder"],
+        "decline_invite_reply": ["general", "friend", "colleague", "crush", "lover"],
+        "apology": ["general", "friend", "crush", "lover", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing"],
+        "apology_accepted": ["general", "friend", "crush", "lover", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing"],
+        "chat_start": ["general", "crush", "friend", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing", "lover"],
+        "self_intro": ["general", "crush", "friend", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing", "lover"],
+        "fight_argue": ["lover", "crush", "friend", "colleague"],
+        "fight_soften": ["lover", "crush", "friend", "colleague"],
+        "host_party": ["friend", "colleague", "relative", "elder", "general"],
+        "guest_visit": ["friend", "colleague", "relative", "elder", "general"],
+        "reply_gift": ["friend", "crush", "lover", "relative", "elder", "colleague", "general"],
+        "property_damaged": ["housing", "colleague", "friend", "general"],
+        "reply_blame": ["general", "friend", "colleague", "crush", "lover", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing"],
+        "deflect_private": ["general", "crush", "friend", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing"],
+        "malicious_reply": ["general", "crush", "friend", "colleague", "leader", "gov", "boss", "elder", "relative", "client", "seller", "housing"],
     ]
 
     // MARK: v56b 精选分类原话锚词
@@ -1086,7 +1154,7 @@ enum SmartReply {
         "crush_busy": ["在忙", "最近忙", "很累", "加班很累", "没空", "先不聊"],
         "crush_read_gap": ["为什么不回", "怎么不回", "解释一下", "没回消息"],
         "crush_reply": ["在吗", "在干嘛", "干嘛呢", "吃了没"],
-        "crush_confess_refuse": ["只做朋友", "做朋友吧", "好人", "没感觉", "拒绝"],
+        "crush_confess_refuse": ["我拒绝表白", "拒绝了他", "拒绝了她", "没感觉", "我不接受", "我们不合适", "别误会", "只能当朋友"],
         "crush_slow": ["太快", "慢慢来", "进展太快"],
         "crush_miss_you": ["想你", "想见", "什么时候见"],
         "crush_invite": ["约见面", "出来玩", "周末有空"],
@@ -1098,7 +1166,9 @@ enum SmartReply {
         "housing_rent_up": ["涨租", "涨房租", "房租涨"],
         "cuihun": ["催婚", "什么时候结婚", "相亲"],
         "cui_sheng": ["催生", "二胎", "什么时候生", "孩子"],
-        "elder_care_remind": ["多穿", "熬夜", "身体", "吃饭", "早点睡"],
+        "elder_care_remind": ["多穿点", "别老熬夜", "注意身体", "按时吃饭", "早点睡", "天冷了", "别太累", "多喝热水"],
+        "care_remind_relative": ["多穿点", "别老熬夜", "注意身体", "按时吃饭", "早点睡", "天冷了", "别太累", "多喝热水"],
+        "care_remind_general": ["多穿点", "别老熬夜", "注意身体", "按时吃饭", "早点睡", "天冷了", "别太累", "多喝热水"],
         "relative_sui_li": ["随礼", "份子"],
         "relative_redpacket": ["红包", "压岁钱"],
         "friend_comfort": ["失恋", "分手", "难过", "哭了", "倾诉"],
@@ -1420,6 +1490,14 @@ enum SmartReply {
         "in_law": ["allow": ["elder", "lover", "relative"]],
         "colleague_help": ["allow": ["colleague", "leader", "gov", "boss", "client"]],
         "ask_help": ["deny": ["colleague", "leader", "gov", "boss", "client"]],
+        "ask_house": ["allow": ["elder", "relative"]],
+        "crush_formal": ["allow": ["crush"]],
+        "love_reassure": ["allow": ["lover", "crush"]],
+        "family_late": ["allow": ["lover"]],
+        "gov_revise": ["allow": ["gov"]],
+        "seller_refund": ["allow": ["seller", "client"]],
+        "rent_up": ["allow": ["housing"]],
+        "rent_early": ["allow": ["housing"]],
     ]
 
     // MARK: v57 关系化中性兜底（永不跨关系串职场话术）
@@ -1811,7 +1889,7 @@ enum SmartReply {
     private static let kinRules: [KinRule] = [
         KinRule(words:["妈，","妈,","妈妈，","爸，","爸,","爸妈","咱妈","我妈","咱爸","我爸"], allow:["妈","爸","父母","长辈","老人","家里","娘家","婆家","亲家"]),
         KinRule(words:["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","爷爷","奶奶","外婆","外公"], allow:["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","爷爷","奶奶","外婆","外公","亲戚","长辈","过年","走亲戚","老人"]),
-        KinRule(words:["领导","老板","张总","王总","李总","主任","处长","科长","局长"], allow:["领导","老板","上司","总","经理","主管","主任","处长","科长","局长","公司","单位","体制","职场","开会","汇报","加班","请假","离职","涨薪","谈薪","敬酒","年会","项目","工作","处里","科里","公务员"]),
+        KinRule(words:["领导","老板","张总","王总","李总","主任","处长","科长","局长"], allow:["领导","老板","上司","经理","主管","总工","总监","处长","科长","局长","体制","公务员","甲方","单位"]),
         KinRule(words:["老婆","老公","宝贝","亲爱的","宝宝","媳妇"], allow:["女朋友","女友","老婆","媳妇","男朋友","男友","老公","恋人","对象","热恋","甜蜜","想你","晚安","纪念日","吵架","和好"]),
         KinRule(words:["兄弟","哥们","老铁","闺蜜","姐妹","哥，"], allow:["朋友","兄弟","哥们","老铁","闺蜜","姐妹","发小","室友","同学","搭子"]),
     ]
@@ -2307,18 +2385,64 @@ enum SmartReply {
         return src
     }
 
+    /// v58c：净化「对方原话」—— 剥离开头的关系标识与「X说/问/让」等连接词。
+    /// 此前 src 在 utterance 为空时回退到完整原文，导致「朋友说周末一起出来玩」
+    /// 里的「朋友」被当成对方原话内容，误命中 friend_ask_help（请求帮忙）分类，
+    /// 回出「帮我带一下这本练习册」这种答非所问的话。与 JS cleanUtterance 同源。
+    private static let relPrefixWords: [String] = [
+        "男朋友","女朋友","暧昧对象","相亲对象","喜欢的人","追的女生","追的男生",
+        "刚认识的人","新认识的人","刚认识女生","刚加上的人","新认识","刚认识",
+        "妈妈","爸爸","领导","老板","上司","经理","主管","总监","同事","朋友","老师",
+        "长辈","亲戚","客户","甲方","房东","中介","商家","卖家","客服","销售","保险",
+        "女生","男生","对象","老婆","老公","爸妈","父母","奶奶","爷爷","体制内","公务员",
+        "室友","同学","兄弟","哥们","闺蜜","姐妹","岳父","岳母","婆婆","公公",
+        "陌生人","表哥","表姐","舅舅","姑姑","阿姨","叔叔","伯父","伯母","外甥","侄子",
+    ]
+    private static let relPrefixSuffixes: [String] = [
+        "说","问","发来","主动发来","给我发","发","喊","让","要","跟","和","对",
+    ]
+    private static func cleanUtterance(_ text: String, _ parsed: ParsedInput?) -> String {
+        var s = ((parsed?.utterance).map { $0.isEmpty ? text : $0 } ?? text)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if s.isEmpty { return "" }
+        // 剥掉开头的关系标识 + 连接词（可重复，如「我妈说她说你」）
+        for _ in 0..<3 {
+            var matched = false
+            for p in relPrefixWords where s.hasPrefix(p) {
+                var rest = String(s.dropFirst(p.count))
+                for suf in relPrefixSuffixes where rest.hasPrefix(suf) {
+                    rest = String(rest.dropFirst(suf.count))
+                    break
+                }
+                let trimmed = rest.trimmingCharacters(in: .whitespacesAndNewlines)
+                if trimmed.isEmpty { return s }
+                s = trimmed
+                matched = true
+                break
+            }
+            if !matched { break }
+        }
+        return s
+    }
+
     static func suggest(text: String, n: Int = 6) -> SmartSuggestion {
         let a = analyze(text)
         let scene = a.scene.flatMap { key in scenes.first { $0.key == key } }
         var seen = Set<String>()
         var replies: [(text: String, mode: String, modeName: String)] = []
         let relKey = a.relationKey
+        // v58c：净化对方原话 —— 剥离开头的关系标识，避免把「朋友」当原话内容误命中锚词
+        let parsed = parseInput(text)
+        let cleanSrc = cleanUtterance(text, parsed)
 
         // v57 统一意图层①：高频状态问句按关系直出真人应答
         let src0 = parsedUtterance(text)
         if !a.decodeAsk && matchesRegex(statusAskRegex, statusUtterance(src0)) {
             let pool = statusByRel[relKey] ?? statusByRel["general"] ?? []
-            let picked = pool.prefix(min(n, 3)).map {
+            // v58c：直出分支同样过关系称谓校验，防止某个关系的应答池串到别的关系
+            let safe = pool.filter { relTabooFail($0, relKey, false).isEmpty }
+            let usePool = safe.isEmpty ? pool : safe
+            let picked = usePool.prefix(min(n, 3)).map {
                 (text: $0, mode: "reply_greeting", modeName: "精选真人回复")
             }
             return SmartSuggestion(relationKey: relKey, relationName: a.relationName,
@@ -2339,12 +2463,19 @@ enum SmartReply {
             var cats = curatedFor.filter { $0.value == sk }.map { $0.key }
             // v56b：先按人物关系过滤准入分类，再按对方原话锚词命中数排序，
             // 最后退回场景专属度顺序。与 JS 侧 suggest() 完全一致。
-            let src = parsedUtterance(text)
-            var allowed = cats.filter { c in
-                guard let ok = curatedRel[c] else { return true }
-                return !relKey.isEmpty && ok.contains(relKey)
+            // v58c：准入改为「排序降权」而非「硬剔除」——
+            //   ① 准入匹配的分类优先；
+            //   ② 无准入限制的通用分类次之；
+            //   ③ 准入不匹配的分类排到最后（仅在实在没得选时使用）。
+            // 这样既保证「长辈话术不会优先于通用话术」，
+            // 又避免「场景命中却被准入全部拦掉 → 退化成开场白」这种答非所问。
+            let src = cleanSrc
+            func relRank(_ c: String) -> Int {
+                guard let g = curatedRel[c] else { return 0 }          // 通用分类：优先级 0
+                if !relKey.isEmpty && g.contains(relKey) { return 0 } // 准入匹配：优先级 0
+                return 2                                                // 准入不匹配：优先级 2
             }
-            if allowed.isEmpty { allowed = cats }
+            var allowed = cats
             func catHint(_ c: String) -> Int {
                 var sc = 0
                 for h in curatedHint[c] ?? [] where src.contains(h) {
@@ -2353,6 +2484,8 @@ enum SmartReply {
                 return sc
             }
             allowed.sort { x, y in
+                let rx = relRank(x), ry = relRank(y)
+                if rx != ry { return rx < ry }
                 let hx = catHint(x), hy = catHint(y)
                 if hx != hy { return hx > hy }
                 let ix = priority.firstIndex(of: x) ?? 999
@@ -2362,12 +2495,14 @@ enum SmartReply {
             cats = allowed
             for cat in cats {
                 // v56：分类内部按对方原话贴题排序，分类之间保持场景专属度顺序
-                let lines = rankCuratedCat(curated[cat] ?? [], utterance: parsedUtterance(text), rawText: text, sceneObj: scene)
+                let lines = rankCuratedCat(curated[cat] ?? [], utterance: cleanSrc, rawText: text, sceneObj: scene)
                 for s in lines {
                     let k = s.replacingOccurrences(of: " ", with: "")
                     if seen.insert(k).inserted {
                         // v57 语域门禁：职场确认/汇报句只对职场关系开放
                         if !a.decodeAsk && !workRel.contains(relKey) && workConfirm(s) { continue }
+                        // v58c：关系称谓禁区 —— 离线路径同样必须拦「妈，…」「领导，…」
+                        if !relTabooFail(s, relKey.isEmpty ? "general" : relKey, a.decodeAsk).isEmpty { continue }
                         replies.append((s, sk, "精选真人回复"))
                     }
                     if replies.count >= n { break }
@@ -2379,9 +2514,12 @@ enum SmartReply {
         // v56c/v57 兜底：场景没命中时按「关系准入 + 原话锚词」挑最贴近的；
         // 都没命中则按人物关系给安全中性回复，绝不跨关系串职场话术。
         if replies.isEmpty && !a.decodeAsk {
-            let src = parsedUtterance(text)
+            let src = cleanSrc
             var scored: [(String, Int)] = []
             for cat in curated.keys {
+                // v58c：全库扫描时准入不匹配的分类硬剔除 ——
+                // 此时没有「当前场景」做兜底，硬剔除可避免「领导 我们只做朋友吧」
+                // 匹配到拒绝表白话术。主路径（场景内）才用降权保留。
                 if let ok = curatedRel[cat], (relKey.isEmpty || !ok.contains(relKey)) { continue }
                 var sc = 0
                 for h in curatedHint[cat] ?? [] where src.contains(h) {
@@ -2394,6 +2532,7 @@ enum SmartReply {
                 for s in (neutralByRel[relKey] ?? neutralByRel["general"] ?? neutralReplies) {
                     let k = s.replacingOccurrences(of: " ", with: "")
                     if seen.insert(k).inserted {
+                        if !relTabooFail(s, relKey.isEmpty ? "general" : relKey, a.decodeAsk).isEmpty { continue }
                         replies.append((s, relKey, "精选真人回复"))
                     }
                     if replies.count >= n { break }
@@ -2405,6 +2544,7 @@ enum SmartReply {
                         let k = s.replacingOccurrences(of: " ", with: "")
                         if seen.insert(k).inserted {
                             if !workRel.contains(relKey) && workConfirm(s) { continue }
+                            if !relTabooFail(s, relKey.isEmpty ? "general" : relKey, a.decodeAsk).isEmpty { continue }
                             replies.append((s, relKey, "精选真人回复"))
                         }
                         if replies.count >= n { break }
@@ -2422,6 +2562,7 @@ enum SmartReply {
                 let k = s.replacingOccurrences(of: " ", with: "")
                 if seen.insert(k).inserted {
                     if !a.decodeAsk && !workRel.contains(relKey) && workConfirm(s) { continue }
+                    if !relTabooFail(s, relKey.isEmpty ? "general" : relKey, a.decodeAsk).isEmpty { continue }
                     replies.append((s, r.id, name(r.id)))
                 }
                 if replies.count >= n { break }
@@ -2448,6 +2589,19 @@ enum SmartReply {
         let reason: String
     }
 
+    /// v58c：关系称谓禁区检查抽成独立函数 —— 在线路径（guardReply）与
+    /// 离线路径（suggest 的精选/检索循环）共用同一套规则，
+    /// 杜绝「在线拦得住、离线漏出去」的双端漂移。
+    /// 返回命中的禁区名，未命中返回空串。
+    private static func relTabooFail(_ s: String, _ relationKey: String, _ decodeAsk: Bool) -> String {
+        if decodeAsk { return "" }
+        let taboo = guardRelTaboo[relationKey] ?? guardRelTaboo["general"] ?? []
+        for t in taboo {
+            if let re = guardPatternCache[t], matchesRegex(re, s) { return t }
+        }
+        return ""
+    }
+
     /// 判定一条候选是否「真人可发」：拦解读体/元说明/职场语域错配/关系称谓错配
     static func guardReply(_ text: String, relationKey: String, decodeAsk: Bool = false) -> GuardResult {
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -2463,11 +2617,9 @@ enum SmartReply {
             if !workRel.contains(relationKey) && workConfirm(s) {
                 return GuardResult(ok: false, reason: "职场语域错配")
             }
-            let taboo = guardRelTaboo[relationKey] ?? guardRelTaboo["general"] ?? []
-            for t in taboo {
-                if let re = guardPatternCache[t], matchesRegex(re, s) {
-                    return GuardResult(ok: false, reason: "关系称谓错配:" + t)
-                }
+            let bad = relTabooFail(s, relationKey, decodeAsk)
+            if !bad.isEmpty {
+                return GuardResult(ok: false, reason: "关系称谓错配:" + bad)
             }
         }
         return GuardResult(ok: true, reason: "")
