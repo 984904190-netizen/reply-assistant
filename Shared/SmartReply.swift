@@ -281,6 +281,31 @@ enum SmartReply {
 
     // MARK: v55 精选真人回复库（人工校验，可原样复制发送）
     private static let curated: [String: [String]] = [
+        "mood_comfort": [
+            "心情不好就慢慢说，我这边不赶时间，陪你待会儿。",
+            "听着挺让人心疼的，先别硬撑，想说什么我都在。",
+            "要不先歇一歇，缓过来再聊，有什么事我帮得上就直说。",
+        ],
+        "crush_be_refused": [
+            "明白，不勉强你，谢谢你愿意直说，以后还是朋友，别有负担。",
+            "有点遗憾，但我尊重你的想法，咱们照常相处就好，不用刻意躲着。",
+            "收到了，我调整一下分寸，不让你为难，祝你一切都顺。",
+        ],
+        "crush_wait_reply": [
+            "不急，你先忙，有空再回我就行。",
+            "没事，我这边也不赶，等你方便再说，别有压力。",
+            "看你最近挺忙的，我先不打扰啦，空了聊。",
+        ],
+        "teacher_feedback": [
+            "老师，我回头按您说的把这几处再改一版，改完发您看，辛苦您了。",
+            "明白，问题我记下了，我先把资料再核一遍，明天给您回一版修改稿。",
+            "谢谢老师指出，我确实没吃透，回去补一下再交，麻烦您再帮我把关。",
+        ],
+        "crush_smalltalk": [
+            "哈哈，那我先不客气啦～今天有没有什么好玩的事，分享一个？",
+            "收到～不急，慢慢来，我陪你聊会儿就好。",
+            "好呀，那我接着说，你随时接话就行。",
+        ],
         "crush_ask_salary": [
             "够生活啦，不多，但踏实。怎么突然问这个，是在考察我呀？",
             "收入还过得去，养自己没问题，日子慢慢来呗。",
@@ -874,6 +899,11 @@ enum SmartReply {
 
     // MARK: v55 精选分类 → 场景 映射
     private static let curatedFor: [String: String] = [
+        "mood_comfort": "comfort_mood",
+        "crush_be_refused": "refused_by_crush",
+        "crush_wait_reply": "read_gap",
+        "teacher_feedback": "teacher_feedback",
+        "crush_smalltalk": "crush_smalltalk",
         "crush_ask_salary": "ask_salary",
         "colleague_ask_salary": "ask_salary",
         "lover_reassure": "love_reassure",
@@ -892,11 +922,9 @@ enum SmartReply {
         "leader_overtime": "refuse_overtime",
         "leader_leave": "ask_leave",
         "leader_criticize": "leader_criticize",
-        "leader_paint": "leader_criticize",
         "leader_blame": "blame_shift",
         "leader_steal": "credit_steal",
         "leader_toast": "toast_leader",
-        "leader_resign": "leader_criticize",
         "elder_cuihun": "cuihun",
         "elder_cui_sheng": "cui_sheng",
         "elder_ask_salary": "ask_salary",
@@ -920,7 +948,7 @@ enum SmartReply {
         "crush_open": "first_chat",
         "crush_reply": "reply_greeting",
         "crush_busy": "shes_busy",
-        "crush_read_gap": "read_gap",
+        "crush_read_gap": "explain_gap",
         "crush_confess_refuse": "refuse_confession",
         "crush_quarrel": "quarrel",
         "crush_miss_you": "miss_you",
@@ -929,12 +957,11 @@ enum SmartReply {
         "friend_first_chat": "first_chat",
         "in_law_marry": "in_law",
         "statement_meeting": "statement",
-        "friend_urge_me_back": "borrow_money",
+        "friend_urge_me_back": "cuihuan_money",
         "lover_cold_talk": "quarrel",
         "lover_angry": "quarrel",
         "colleague_credit": "credit_steal",
         "client_press_progress": "client_progress",
-        "leader_draw_picture": "ask_raise",
         "ask_raise": "ask_raise",
         "leader_resign_talk": "resign",
         "party_toast": "toast_leader",
@@ -966,6 +993,11 @@ enum SmartReply {
 
     // MARK: v56b 精选分类 × 人物关系准入
     private static let curatedRel: [String: [String]] = [
+        "mood_comfort": ["crush", "lover", "friend", "colleague", "leader", "gov", "boss", "relative", "elder", "client", "general"],
+        "crush_be_refused": ["crush", "lover"],
+        "crush_wait_reply": ["crush", "lover"],
+        "teacher_feedback": ["teacher", "general"],
+        "crush_smalltalk": ["crush", "lover", "friend"],
         "elder_ask_salary": ["elder", "relative"],
         "colleague_ask_salary": ["colleague", "friend", "general", "client", "seller"],
         "crush_ask_salary": ["crush", "lover"],
@@ -1008,6 +1040,11 @@ enum SmartReply {
 
     // MARK: v56b 精选分类原话锚词
     private static let curatedHint: [String: [String]] = [
+        "mood_comfort": ["有点难过", "心情不好", "不开心", "情绪低落", "挺烦", "状态不好"],
+        "crush_be_refused": ["只做朋友", "你是个好人", "好人卡", "不想耽误", "不适合"],
+        "crush_wait_reply": ["不回消息", "没回我", "已读不回", "不理我", "冷淡了", "不搭理"],
+        "teacher_feedback": ["论文", "写得不行", "不合格", "改一版", "作业"],
+        "crush_smalltalk": ["发来一句嗯", "嗯嗯", "哦哦", "随便", "你猜", "呵呵"],
         "crush_ask_salary": ["工资", "挣多少", "收入", "一个月挣"],
         "colleague_ask_salary": ["工资", "挣多少", "月薪", "收入"],
         "elder_ask_salary": ["工资", "够花", "挣多少"],
@@ -1049,7 +1086,7 @@ enum SmartReply {
         "leader_leave": ["请假", "请个假", "请三天"],
         "leader_overtime": ["加班", "周末", "周六", "调休"],
         "crush_busy": ["在忙", "最近忙", "很累", "加班很累", "没空", "先不聊"],
-        "crush_read_gap": ["不回消息", "没回我", "已读不回", "不理我"],
+        "crush_read_gap": ["为什么不回", "怎么不回", "解释一下", "没回消息"],
         "crush_reply": ["在吗", "在干嘛", "干嘛呢", "吃了没"],
         "crush_confess_refuse": ["只做朋友", "做朋友吧", "好人", "没感觉", "拒绝"],
         "crush_slow": ["太快", "慢慢来", "进展太快"],
@@ -1355,7 +1392,8 @@ enum SmartReply {
         ("ask_salary", ["问工资", "工资多少", "挣多少", "月薪", "一个月挣", "收入多少", "赚多少"]),
         ("sui_li", ["随礼", "份子", "随多少", "随份子", "结婚随"]),
         ("in_law", ["彩礼", "见家长", "丈母娘", "岳父", "岳母"]),
-        ("refuse_confession", ["表白", "喜欢我", "喜欢上了", "不想伤害", "只想做朋友", "我们只做朋友", "你是个好人", "好人卡", "说喜欢我", "跟我表白", "告白了"]),
+        ("refuse_confession", ["表白", "喜欢我", "喜欢上了", "不想伤害", "不接受他", "说喜欢我", "跟我表白", "告白了"]),
+        ("refused_by_crush", ["只做朋友", "我们只做朋友", "你是个好人", "好人卡", "当朋友", "没有那个意思"]),
         ("miss_you", ["想我了", "想你了", "说想我", "异地恋", "什么时候见", "想见你", "说想你", "见一面", "约一下"]),
         ("read_gap", ["已读不回", "没回我", "不回消息", "不理我", "一直没回", "三天没回", "没回我消息", "没回我信息", "已读没回", "半天不回", "一天没回", "没动静"]),
         ("shes_busy", ["在忙", "最近忙", "没空", "先不聊", "忙完再说", "要下线", "最近在忙", "这会儿忙", "手上有事", "改天聊", "加班很累", "加班累"]),
@@ -1372,6 +1410,54 @@ enum SmartReply {
         ("comfort_breakup", ["失恋", "分手了", "她很难过", "找我倾诉", "哭了", "想不通", "很难过", "哭了怎么办"]),
         ("leader_promise", ["晋升名额有限", "名额有限", "先好好沉淀", "沉淀一下", "晋升机会", "下次考核", "再沉淀"]),
     ]
+
+    // MARK: v57 职场关系集合（语域门禁）
+    private static let workRel: Set<String> = ["colleague", "leader", "gov", "boss", "client"]
+
+    // MARK: v57 场景 × 关系准入表（取代手写 if）
+    private static let sceneRelGate: [String: [String: [String]]] = [
+        "ask_salary": ["allow": ["elder", "relative", "leader", "gov", "colleague", "crush", "lover", "friend"]],
+        "ask_raise": ["allow": ["leader", "gov"]],
+        "leader_promise": ["allow": ["leader", "boss", "gov"]],
+        "in_law": ["allow": ["elder", "lover", "relative"]],
+        "colleague_help": ["allow": ["colleague", "leader", "gov", "boss", "client"]],
+        "ask_help": ["deny": ["colleague", "leader", "gov", "boss", "client"]],
+    ]
+
+    // MARK: v57 关系化中性兜底（永不跨关系串职场话术）
+    private static let neutralByRel: [String: [String]] = [
+        "crush": ["在呀，刚看到你消息～今天过得怎么样？", "刚忙完，这会儿正好有空，找我聊点啥呀？", "哈哈在呢，正刷手机呢，你那边还好吗？"],
+        "lover": ["在呢，刚忙完～怎么啦，想跟我说点什么？", "刚歇下来，你说吧，我好好听着呢。", "在呀，今天累不累？慢慢说，我不急。"],
+        "elder": ["在的，我这边都挺好的，您别惦记～", "刚忙完，正准备给您回消息呢，您说吧。", "在呢，您慢慢说，我听着呢。"],
+        "relative": ["在呢，最近都还行，您也好好歇着～", "刚忙完，有事您尽管说，我听着呢。", "在呀，好久没联系了，您最近怎么样？"],
+        "leader": ["在，手头的事刚收个尾，您说～", "收到，我这边先跟一下，稍后给您回个准话。", "在的，您安排，我马上落实。"],
+        "gov": ["在，您吩咐，我马上按要求落实。", "收到，我先把情况核一下，稍后向您汇报。", "在的，您说，我这边随时配合。"],
+        "boss": ["在，您说，我这边马上跟进。", "收到，我先确认一下细节，稍后给您回话。", "在的，按您说的办，我这就安排。"],
+        "colleague": ["在呢，刚忙完手头这块，你说～", "我这边刚告一段落，怎么啦？", "在，我先听你说，看看怎么配合。"],
+        "client": ["在的，您说，我这边马上跟进。", "收到，我先核实一下，稍后给您明确回复。", "您好，我这边安排一下，回头同步给您。"],
+        "seller": ["你好，我这边看一下，稍后回你。", "收到，我先确认下情况，回头跟你说。", "好的，我记下了，稍后给你答复。"],
+        "housing": ["你好，我这边先看一下，稍后给你回话。", "收到，具体情况我再确认一下，回头联系你。", "好的，我记下了，回头跟你细聊。"],
+        "friend": ["在呢，刚闲下来，咋啦？", "刚忙完，找我啥事呀～", "在呀，正刷手机呢，你说吧。"],
+        "teacher": ["老师好，我在，您说～", "收到老师，我这边记下了，回头再跟您确认。", "在的呢，您慢慢说，我听着。"],
+        "general": ["在呢，你说说～", "刚忙完，怎么啦？", "在呀，你说，我听着呢。"],
+    ]
+
+    // MARK: v57 状态问句按关系真人应答
+    private static let statusByRel: [String: [String]] = [
+        "crush": ["在呀，刚忙完～你找我是有啥事，还是单纯来找我聊天呀？", "刚洗完澡窝沙发上刷手机呢，你呢，今天过得怎么样？", "在呢，刚吃了饭歇一会儿～怎么突然想起问我啦？"],
+        "lover": ["在呢，刚忙完，正想着等会儿找你聊会儿～你吃了吗？", "刚到家，正歇着呢，今天累不累呀？", "在呀，刚洗完手，怎么啦，想我啦？"],
+        "friend": ["在呢，刚打完游戏～咋啦，找我啥事？", "刚吃完饭躺床上刷手机呢，你呢？", "在呀，没忙啥，正摸鱼呢，说吧～"],
+        "elder": ["在呢，我刚忙完，正准备歇会儿，您找我有什么事吗？", "在的，刚吃完饭，您今天身体还好吧？", "在呀，没忙什么，您慢慢说，我听着呢。"],
+        "relative": ["在呢，刚忙完，您找我有什么事呀？", "在的，今天没啥事，正歇着呢，您说吧。", "在呀，最近都挺好的，您那边怎么样？"],
+        "leader": ["在，手头的事刚收个尾，您有什么安排尽管说。", "在的，刚处理完一封邮件，您说～", "在，我这边刚忙完，随时可以对齐。"],
+        "colleague": ["在呢，刚忙完手头这块，怎么啦？", "在的，正歇会儿，有事你说～", "在，刚回完消息，找我啥事呀？"],
+        "client": ["在的，您说，我这边随时跟进。", "您好，刚忙完手头的事，您有什么需要我马上处理吗？", "在，您尽管说，我这边马上安排。"],
+        "general": ["在呢，刚忙完，怎么啦？", "在呀，这会儿正好有空，你说吧～", "刚歇下来，找我有什么事吗？"],
+    ]
+
+    // MARK: v57 语域正则（职场确认句 / 状态问句）
+    private static let workConfirmPattern = "我先消化一下|回头再跟你对齐|回头再跟你对一下|先确认下情况|别急着定|回头给你准信|我听明白了，稍等|跟您对齐|同步一下|给个明确的时间点|我这边先跟一下|马上落实|先别急着定性"
+    private static let statusAskPattern = "^(?:在吗|在不在|在干嘛|在干啥|干嘛呢|干啥呢|在忙吗|忙不忙|吃了吗|吃了没|睡了吗|最近怎么样|最近忙吗|有空吗|在做什么|在干吗)[？?！!~。.\\s]*$"
 
     private static let kinshipWords = ["舅舅","姑姑","大姨","阿姨","叔叔","伯父","伯母","姥爷","姥姥","岳父","岳母","公公","婆婆","我爸","我妈","爸妈"]
 
@@ -1420,7 +1506,7 @@ enum SmartReply {
               modes:["kc", "ht", "gsq", "yy", "pwb"],
               must:["在呢", "在的", "刚下班", "刚忙完", "刚开完会", "刚吃完", "刚睡醒", "刚洗完", "刚到家", "在忙", "呢，你呢", "你呢", "下班", "吃饭了", "吃了吗", "忙不忙", "还好吗", "今天怎么样", "怎么称呼", "有事吗", "歇会儿", "在忙吗", "在干嘛", "刚开始", "刚到"],
               ban:["对不起，我不知道她是你女朋友", "上次聚会", "你猜她说了什么", "方向盘", "工资", "妈，", "以防万一", "你不会连", "能不能认识一下", "想认识一下", "认识一下呗", "方便一起聊", "冒昧打扰", "刚加了好友，先自我介绍一下", "你好，第一次聊天，请问怎么称呼你", "你就是那个", "你就是"]),
-        Scene(key:"first_chat", trig:["刚加的相亲对象", "第一句该怎么开场", "怎么开场", "初次聊天", "第一次聊天怎么", "第一次见面", "加了微信", "刚通过好友", "主动来搭话", "怎么破冰", "开场白", "刚加的女生发来", "刚加的男生发来", "女生发来", "对方发来", "发来一句", "发来消息", "发来消息说", "发消息过来", "刚加上就发来", "刚认识就发来", "新认识就发来", "刚通过好友验证", "刚通过好友就发来"],
+        Scene(key:"first_chat", trig:["刚加的相亲对象", "第一句该怎么开场", "怎么开场", "初次聊天", "第一次聊天怎么", "第一次见面", "加了微信", "刚通过好友", "主动来搭话", "怎么破冰", "开场白", "刚加的女生发来", "刚加的男生发来", "发来消息说", "发消息过来", "刚加上就发来", "刚认识就发来", "新认识就发来", "刚通过好友验证", "刚通过好友就发来"],
               modes:["kc", "pwb", "xs", "ht"],
               must:["你好", "嗨", "认识", "打招呼", "聊", "称呼", "紧张", "方便", "缘", "在吗", "什么事", "阳光", "问候", "最近", "在忙", "干嘛", "吃了吗", "下班", "周末", "怎么称呼", "怎么称呼你"],
               ban:["方向盘", "手就乱转", "具体内容的方括号", "一句话自我介绍", "[具体内容]", "工资", "妈，", "对不起，我不知道她是你女朋友", "上次聚会", "你猜她说了什么"]),
@@ -1484,7 +1570,7 @@ enum SmartReply {
               modes:["tuifei", "kf", "mh"],
               must:["我想申请", "我要退款", "能退费吗", "退费流程", "为什么要扣", "取消自动续费", "诱导消费", "我要投诉", "不按约定退款", "不退", "麻烦", "处理", "退回来", "按原路"],
               ban:["借你的", "还我", "敬您", "妈，", "工资", "商家存在虚假宣传", "无故扣款、不按约定退款等行为", "亲，您的订单", "平台售后期", "无法受理", "联系厂家", "亲，", "我们已经收到", "正在等待财务审核", "我们将立即处理退款", "感谢您的理解与支持", "我于某时", "订单号已提供", "现要求立即退款"]),
-        Scene(key:"refuse_confession", trig:["被表白", "拒绝表白", "不喜欢他", "不喜欢她", "只想做朋友", "好人卡", "不想伤害他"],
+        Scene(key:"refuse_confession", trig:["我拒绝表白", "拒绝了他", "不想伤害他", "不喜欢他", "不喜欢她", "不接受他", "婉拒表白"],
               modes:["jubiao", "gsq"],
               must:["抱歉", "不喜欢", "做朋友", "不合适", "不耽误", "不想骗", "感谢", "谢谢", "认真想", "对不起", "配不上", "没有那种感觉", "别误会", "只能当", "心意领了"],
               ban:["别等了", "等一个不喜欢你的人", "残忍", "答应", "我愿意", "在一起吧"]),
@@ -1668,6 +1754,26 @@ enum SmartReply {
               modes:["pp", "gsq", "kc"],
               must:["好看", "顺眼", "自然", "状态", "气质", "拍照"],
               ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"refused_by_crush", trig:["我们只做朋友", "只做朋友吧", "你是个好人", "发好人卡", "好人卡", "不想耽误我", "我只把你当朋友", "没有那个意思"],
+              modes:["gsq", "qg", "hs"],
+              must:["尊重", "不勉强", "分寸", "朋友", "遗憾", "不让你为难"],
+              ban:["妈，", "工资", "敬酒", "领导"]),
+        Scene(key:"explain_gap", trig:["你为什么不回", "怎么不回我", "解释一下没回", "半天不回消息", "问我怎么不回"],
+              modes:["gsq", "aj", "qg"],
+              must:["抱歉", "忙", "补上", "不是冷落", "没回"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"teacher_feedback", trig:["说我论文", "论文写得不行", "论文不行", "作业写得不行", "说我写得不行", "老师批评", "导师说"],
+              modes:["cr", "jr", "gsq"],
+              must:["改", "核", "补", "把关", "老师", "修改稿"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"crush_smalltalk", trig:["发来一句嗯", "发来一句哦", "发来一句哈哈", "回了个嗯", "回了个哦", "回了个嗯嗯", "发来嗯", "发来哦", "只回了个哦", "只回了个嗯", "说随便", "说我随便", "我没生气", "你猜", "哦哦", "呵呵", "嗯嗯"],
+              modes:["gsq", "ym", "qg"],
+              must:["不急", "慢慢来", "陪你", "接着说", "不客气", "好玩"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"comfort_mood", trig:["有点难过", "心情不好", "不开心", "情绪低落", "挺烦的", "最近状态不好", "心里不舒服", "挺难受"],
+              modes:["qg", "sa", "gsq"],
+              must:["陪", "慢慢", "别硬撑", "歇", "心疼", "帮得上"],
+              ban:["妈，", "工资", "敬酒"]),
     ]
 
     // MARK: 称谓关系门控
@@ -1692,11 +1798,12 @@ enum SmartReply {
         return true
     }
     /// v55 场景准入校验：关系与场景冲突时拒绝（职场谈薪 ≠ 长辈问收入）
+    /// v57：场景 × 关系准入查表（与 Web 侧 SCENE_REL_GATE 同源，杜绝漂移）
     private static func sceneAllowed(_ sceneKey: String, _ relKey: String?) -> Bool {
         guard let relKey = relKey, !relKey.isEmpty else { return true }
-        if sceneKey == "ask_salary" && relKey != "elder" && relKey != "relative" { return false }
-        if sceneKey == "ask_raise" && relKey != "leader" && relKey != "gov" { return false }
-        if sceneKey == "in_law" && relKey != "elder" && relKey != "lover" && relKey != "relative" { return false }
+        guard let g = sceneRelGate[sceneKey] else { return true }
+        if let allow = g["allow"] { return allow.contains(relKey) }
+        if let deny = g["deny"] { return !deny.contains(relKey) }
         return true
     }
 
@@ -2142,11 +2249,52 @@ enum SmartReply {
         return parseInput(text).utterance
     }
 
+    // MARK: v57 统一意图协议正则（由 JS 单一真源生成 pattern）
+    private static let workConfirmRegex: NSRegularExpression? = try? NSRegularExpression(pattern: workConfirmPattern)
+    private static let statusAskRegex: NSRegularExpression? = try? NSRegularExpression(pattern: statusAskPattern)
+    private static func matchesRegex(_ re: NSRegularExpression?, _ text: String) -> Bool {
+        guard let re = re else { return false }
+        return re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+    }
+    private static func workConfirm(_ s: String) -> Bool {
+        return matchesRegex(workConfirmRegex, s)
+    }
+    /// 状态问句去掉关系前缀，得到纯原话
+    private static func statusUtterance(_ src: String) -> String {
+        let prefixes = ["对方","她","他","我","人家","女生","男生","女朋友","男朋友","对象","老婆","老公",
+            "妈妈","爸爸","领导","同事","朋友","老师","长辈","亲戚","客户","甲方","房东","老板",
+            "暧昧对象","相亲对象","喜欢的人","追的女生","追的男生","刚加的女生","刚认识的人",
+            "新认识的人","刚认识女生","刚加上的人"]
+        let suffixes = ["说","问","发来","主动发来","给我发","发","喊","让","要","跟","和","对"]
+        for p in prefixes where src.hasPrefix(p) {
+            var rest = String(src.dropFirst(p.count))
+            for s in suffixes where rest.hasPrefix(s) {
+                rest = String(rest.dropFirst(s.count))
+                break
+            }
+            return rest.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return src
+    }
+
     static func suggest(text: String, n: Int = 6) -> SmartSuggestion {
         let a = analyze(text)
         let scene = a.scene.flatMap { key in scenes.first { $0.key == key } }
         var seen = Set<String>()
         var replies: [(text: String, mode: String, modeName: String)] = []
+        let relKey = a.relationKey
+
+        // v57 统一意图层①：高频状态问句按关系直出真人应答
+        let src0 = parsedUtterance(text)
+        if !a.decodeAsk && matchesRegex(statusAskRegex, statusUtterance(src0)) {
+            let pool = statusByRel[relKey] ?? statusByRel["general"] ?? []
+            let picked = pool.prefix(min(n, 3)).map {
+                (text: $0, mode: "reply_greeting", modeName: "精选真人回复")
+            }
+            return SmartSuggestion(relationKey: relKey, relationName: a.relationName,
+                                   relationEm: a.relationEm, ranked: a.ranked,
+                                   replies: picked, scene: "reply_greeting", decodeAsk: false)
+        }
 
         // v55 核心：命中精选真人库时，直接给人工校验过的可发送原话
         if let sk = a.scene {
@@ -2161,7 +2309,6 @@ enum SmartReply {
             var cats = curatedFor.filter { $0.value == sk }.map { $0.key }
             // v56b：先按人物关系过滤准入分类，再按对方原话锚词命中数排序，
             // 最后退回场景专属度顺序。与 JS 侧 suggest() 完全一致。
-            let relKey = a.relationKey
             let src = parsedUtterance(text)
             var allowed = cats.filter { c in
                 guard let ok = curatedRel[c] else { return true }
@@ -2189,6 +2336,8 @@ enum SmartReply {
                 for s in lines {
                     let k = s.replacingOccurrences(of: " ", with: "")
                     if seen.insert(k).inserted {
+                        // v57 语域门禁：职场确认/汇报句只对职场关系开放
+                        if !a.decodeAsk && !workRel.contains(relKey) && workConfirm(s) { continue }
                         replies.append((s, sk, "精选真人回复"))
                     }
                     if replies.count >= n { break }
@@ -2197,10 +2346,9 @@ enum SmartReply {
             }
         }
 
-        // v56c 兜底：场景没命中时，按「关系准入 + 原话锚词」在所有精选分类里
-        // 挑最贴近的；一个都没命中时给中性安全回复，与 JS 侧 suggest() 完全一致。
+        // v56c/v57 兜底：场景没命中时按「关系准入 + 原话锚词」挑最贴近的；
+        // 都没命中则按人物关系给安全中性回复，绝不跨关系串职场话术。
         if replies.isEmpty && !a.decodeAsk {
-            let relKey = a.relationKey
             let src = parsedUtterance(text)
             var scored: [(String, Int)] = []
             for cat in curated.keys {
@@ -2213,10 +2361,10 @@ enum SmartReply {
             }
             scored.sort { $0.1 > $1.1 }
             if scored.isEmpty {
-                for s in neutralReplies {
+                for s in (neutralByRel[relKey] ?? neutralByRel["general"] ?? neutralReplies) {
                     let k = s.replacingOccurrences(of: " ", with: "")
                     if seen.insert(k).inserted {
-                        replies.append((s, a.relationKey, "精选真人回复"))
+                        replies.append((s, relKey, "精选真人回复"))
                     }
                     if replies.count >= n { break }
                 }
@@ -2226,7 +2374,8 @@ enum SmartReply {
                     for s in lines {
                         let k = s.replacingOccurrences(of: " ", with: "")
                         if seen.insert(k).inserted {
-                            replies.append((s, a.relationKey, "精选真人回复"))
+                            if !workRel.contains(relKey) && workConfirm(s) { continue }
+                            replies.append((s, relKey, "精选真人回复"))
                         }
                         if replies.count >= n { break }
                     }
@@ -2242,6 +2391,7 @@ enum SmartReply {
             for s in retrieve(r.id, text, quota[min(i, quota.count - 1)], scene: scene) {
                 let k = s.replacingOccurrences(of: " ", with: "")
                 if seen.insert(k).inserted {
+                    if !a.decodeAsk && !workRel.contains(relKey) && workConfirm(s) { continue }
                     replies.append((s, r.id, name(r.id)))
                 }
                 if replies.count >= n { break }
