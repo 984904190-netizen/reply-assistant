@@ -106,20 +106,71 @@ enum PersonaStore {
 // 主 App 与键盘扩展是两个独立进程，各自用 UserDefaults.standard 存自己的配置。
 // 键盘内提供 ⚙️ 设置面板直接配置 API Key，不再依赖主 App 写入共享区。
 
+// MARK: - 免费 API 一键预设（智谱 BigModel / 本地 Ollama）
+enum ApiPreset: String, CaseIterable {
+    case zhipu = "zhipu"
+    case ollama = "ollama"
+
+    var title: String {
+        switch self {
+        case .zhipu: return "🆓 智谱 BigModel（永久免费）"
+        case .ollama: return "💻 本地 Ollama（离线免费）"
+        }
+    }
+    var base: String {
+        switch self {
+        case .zhipu: return "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+        case .ollama: return "http://localhost:11434/v1/chat/completions"
+        }
+    }
+    var model: String {
+        switch self {
+        case .zhipu: return "glm-4.7-flash"
+        case .ollama: return "qwen2.5:1.5b"
+        }
+    }
+    /// 智谱保留用户自己的 Key；Ollama 不校验 Key，填占位值即可让开关生效
+    var fixedKey: String? {
+        switch self {
+        case .zhipu: return nil
+        case .ollama: return "ollama"
+        }
+    }
+    var note: String {
+        switch self {
+        case .zhipu: return "已填入智谱免费地址与 glm-4.7-flash；请把在 open.bigmodel.cn 申请的 Key 粘贴到上方 Key 栏（官方标价 0 元，长期免费）。"
+        case .ollama: return "已填入本机 Ollama 地址；真机连电脑请把 localhost 改为电脑局域网 IP（如 http://192.168.1.5:11434/v1/chat/completions），模型名按 ollama list 实际名称修改。"
+        }
+    }
+}
+
 enum SharedStore {
     private static var d: UserDefaults { .standard }
 
+    static var apiPreset: String {
+        get { d.string(forKey: "api_preset") ?? "zhipu" }
+        set { d.set(newValue, forKey: "api_preset") }
+    }
     static var apiKey: String {
         get { d.string(forKey: "api_key") ?? "" }
         set { d.set(newValue, forKey: "api_key") }
     }
     static var apiBase: String {
-        get { d.string(forKey: "api_base") ?? "https://api.openai.com/v1/chat/completions" }
+        get { d.string(forKey: "api_base") ?? ApiPreset.zhipu.base }
         set { d.set(newValue, forKey: "api_base") }
     }
     static var apiModel: String {
-        get { d.string(forKey: "api_model") ?? "gpt-4o-mini" }
+        get { d.string(forKey: "api_model") ?? ApiPreset.zhipu.model }
         set { d.set(newValue, forKey: "api_model") }
+    }
+
+    /// 一键应用免费预设；主 App 与键盘各自写入本机 UserDefaults
+    static func applyPreset(_ p: ApiPreset) {
+        apiPreset = p.rawValue
+        apiBase = p.base
+        apiModel = p.model
+        if let k = p.fixedKey { apiKey = k }
+        smartOnline = true
     }
 
     /// ElevenLabs API Key（AI 变声用，与文本大模型 Key 分开存，只存本机）

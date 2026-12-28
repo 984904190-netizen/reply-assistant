@@ -38,6 +38,8 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
         NSMicrophoneUsageDescription: "用于录制你的声音进行变声（本机免费模式或高质量 AI 模式），录音仅在你主动发起时采集，变声后音频可自行导出"
     # 自签兼容：不声明 App Group entitlement（避免证书不匹配导致键盘扩展被系统杀掉）
 
@@ -70,6 +72,8 @@ targets:
             # TIGetDefaultDictationLanguagesForKeyboardLanguage 抛 "key cannot be nil"，
             # 表现为备忘录/短信等 App 一选本键盘就闪退。
             PrimaryLanguage: zh-Hans
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
     # 自签兼容：同上，无 App Group
 
 schemes:

@@ -389,12 +389,18 @@ class KeyboardViewController: UIInputViewController {
             tf.heightAnchor.constraint(equalToConstant: 30).isActive = true
             return tf
         }
-        box.addArrangedSubview(field(SharedStore.apiKey, "API Key（sk-...）", true, 101))
-        box.addArrangedSubview(field(SharedStore.apiModel, "模型名（gpt-4o-mini / qwen-vl）", false, 102))
+        let presetRow = UIStackView()
+        presetRow.axis = .horizontal
+        presetRow.spacing = 6
+        presetRow.addArrangedSubview(button("🆓 智谱免费", action: #selector(applyPresetTap), tag: 401))
+        presetRow.addArrangedSubview(button("💻 本地 Ollama", action: #selector(applyPresetTap), tag: 402))
+        box.addArrangedSubview(presetRow)
+
+        box.addArrangedSubview(field(SharedStore.apiKey, "API Key（智谱 sk-... / Ollama ollama）", true, 101))
+        box.addArrangedSubview(field(SharedStore.apiModel, "模型名（glm-4.7-flash / qwen2.5:1.5b）", false, 102))
         box.addArrangedSubview(field(SharedStore.apiBase, "OpenAI 兼容接口地址", false, 103))
         let onlineBtn = button(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
-                               action: #selector(toggleSmartOnline))
-        onlineBtn.tag = 301
+                               action: #selector(toggleSmartOnline), tag: 301)
         box.addArrangedSubview(onlineBtn)
 
         let title2 = UILabel()
@@ -417,11 +423,24 @@ class KeyboardViewController: UIInputViewController {
         box.addArrangedSubview(row)
 
         let hint = UILabel()
-        hint.text = "不填 Key 也能用（内置演示）；📷 截图需支持视觉的模型。"
+        hint.text = "点上方预设自动填好地址与模型；智谱需粘贴自己的免费 Key，本地 Ollama 无需 Key。不填 Key 也能纯离线用。"
         hint.font = .systemFont(ofSize: 10)
+        hint.numberOfLines = 0
         hint.textColor = .gray
+        hint.tag = 104
         box.addArrangedSubview(hint)
         return box
+    }
+
+    @objc private func applyPresetTap(_ sender: UIButton) {
+        let p: ApiPreset = sender.tag == 402 ? .ollama : .zhipu
+        SharedStore.applyPreset(p)
+        (container.viewWithTag(101) as? UITextField)?.text = SharedStore.apiKey
+        (container.viewWithTag(102) as? UITextField)?.text = SharedStore.apiModel
+        (container.viewWithTag(103) as? UITextField)?.text = SharedStore.apiBase
+        (container.viewWithTag(301) as? UIButton)?.setTitle(
+            "🪄 智能在线生成：开（需 Key，离线校验）", for: .normal)
+        (container.viewWithTag(104) as? UILabel)?.text = p.note
     }
 
     // MARK: - 动作
@@ -562,8 +581,8 @@ class KeyboardViewController: UIInputViewController {
     @objc private func saveKeyboardSettings() {
         func f(_ tag: Int) -> String { (container.viewWithTag(tag) as? UITextField)?.text?.trimmingCharacters(in: .whitespaces) ?? "" }
         SharedStore.apiKey = f(101)
-        SharedStore.apiModel = f(102).isEmpty ? "gpt-4o-mini" : f(102)
-        SharedStore.apiBase = f(103).isEmpty ? "https://api.openai.com/v1/chat/completions" : f(103)
+        SharedStore.apiModel = f(102).isEmpty ? ApiPreset.zhipu.model : f(102)
+        SharedStore.apiBase = f(103).isEmpty ? ApiPreset.zhipu.base : f(103)
 
         let name = f(201), em = f(202), desc = f(203)
         if !name.isEmpty || !desc.isEmpty {

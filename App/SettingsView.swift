@@ -14,16 +14,41 @@ struct SettingsView: View {
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("⚙️ 接入大模型 API")) {
-                    SecureField("API Key（sk-...）", text: $apiKey)
+                Section(header: Text("⚙️ 免费 API 一键配置")) {
+                    ForEach(ApiPreset.allCases, id: \.self) { p in
+                        Button(action: {
+                            SharedStore.applyPreset(p)
+                            apiKey = SharedStore.apiKey
+                            apiBase = SharedStore.apiBase
+                            apiModel = SharedStore.apiModel
+                            smartOnline = SharedStore.smartOnline
+                            tip = "✅ " + p.note
+                        }) {
+                            HStack {
+                                Text(p.title)
+                                Spacer()
+                                if SharedStore.apiPreset == p.rawValue {
+                                    Text("当前").font(.caption2).foregroundColor(.green)
+                                }
+                            }
+                        }
+                    }
+                    Link("去智谱控制台免费申请 Key（bigmodel.cn）", destination: URL(string: "https://open.bigmodel.cn/usercenter/apikeys")!)
+                        .font(.caption)
+                    Text("两个预设均为 OpenAI 兼容协议，可直接切换。选智谱后需粘贴自己的免费 Key；选本地 Ollama 已自动填好占位 Key，无需联网。Key 只存本机。")
+                        .font(.caption2).foregroundColor(.secondary)
+                }
+
+                Section(header: Text("⚙️ 接入大模型 API（可手动微调）")) {
+                    SecureField("API Key（智谱填 sk-...；Ollama 填 ollama）", text: $apiKey)
                     TextField("接口地址", text: $apiBase)
                         .autocapitalization(.none).disableAutocorrection(true)
                     TextField("模型名", text: $apiModel)
                         .autocapitalization(.none).disableAutocorrection(true)
                     Toggle("🪄 智能模式在线生成（离线库安全校验）", isOn: $smartOnline)
-                    Text("开启且已填 Key 时：在线模型起草回复，离线库逐条校验关系称谓、语域、解读体与方向；不合格自动剔除并用精选真人话术补齐。无 Key 或断网自动降级纯离线。建议模型：gpt-4o-mini / deepseek-chat / qwen-plus。")
+                    Text("开启且已填 Key 时：在线模型起草回复，离线库逐条校验关系称谓、语域、解读体与方向；不合格自动剔除并用精选真人话术补齐。无 Key 或断网自动降级纯离线。")
                         .font(.caption2).foregroundColor(.secondary)
-                    Text("OpenAI 兼容接口：OpenAI / DeepSeek / 通义 / Kimi / 本地 Ollama（http://localhost:11434/v1/chat/completions）。截图分析需换成支持视觉的模型（如 gpt-4o-mini / qwen-vl）。不填 Key 运行在演示模式。Key 只存本机。")
+                    Text("智谱免费模型：glm-4.7-flash（官方 0 元、长期免费）；本地 Ollama：http://localhost:11434/v1/chat/completions（真机需改电脑局域网 IP）。📷 截图分析需换支持视觉的模型（如 glm-4.6v-flash / qwen-vl）。")
                         .font(.caption2).foregroundColor(.secondary)
                 }
 
