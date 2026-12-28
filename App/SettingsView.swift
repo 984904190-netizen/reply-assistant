@@ -40,7 +40,7 @@ struct SettingsView: View {
                 }
 
                 Section(header: Text("⚙️ 接入大模型 API（可手动微调）")) {
-                    SecureField("API Key（智谱填 sk-...；Ollama 填 ollama）", text: $apiKey)
+                    SecureField("API Key（智谱粘贴控制台密钥；Ollama 填 ollama）", text: $apiKey)
                     TextField("接口地址", text: $apiBase)
                         .autocapitalization(.none).disableAutocorrection(true)
                     TextField("模型名", text: $apiModel)

@@ -396,7 +396,7 @@ class KeyboardViewController: UIInputViewController {
         presetRow.addArrangedSubview(button("💻 本地 Ollama", action: #selector(applyPresetTap), tag: 402))
         box.addArrangedSubview(presetRow)
 
-        box.addArrangedSubview(field(SharedStore.apiKey, "API Key（智谱 sk-... / Ollama ollama）", true, 101))
+        box.addArrangedSubview(field(SharedStore.apiKey, "API Key（智谱粘贴控制台密钥 / Ollama ollama）", true, 101))
         box.addArrangedSubview(field(SharedStore.apiModel, "模型名（glm-4.7-flash / qwen2.5:1.5b）", false, 102))
         box.addArrangedSubview(field(SharedStore.apiBase, "OpenAI 兼容接口地址", false, 103))
         let onlineBtn = button(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
@@ -439,7 +439,10 @@ class KeyboardViewController: UIInputViewController {
         (container.viewWithTag(102) as? UITextField)?.text = SharedStore.apiModel
         (container.viewWithTag(103) as? UITextField)?.text = SharedStore.apiBase
         (container.viewWithTag(301) as? UIButton)?.setTitle(
-            "🪄 智能在线生成：开（需 Key，离线校验）", for: .normal)
+            SharedStore.smartOnline
+                ? "🪄 智能在线生成：开（需 Key，离线校验）"
+                : "🪄 智能在线生成：关（纯离线精选真人话）",
+            for: .normal)
         (container.viewWithTag(104) as? UILabel)?.text = p.note
     }
 

@@ -94,8 +94,15 @@ enum APIClient {
             let merged = SmartReply.mergeGuarded(raw, offline: offline,
                                                  relationKey: s.relationKey,
                                                  decodeAsk: s.decodeAsk, want: 6)
-            let tag = raw.isEmpty ? "离线" : "在线·已校验"
-            return (badge + " ｜ " + tag, merged.replies, true)
+            // 本地 1.5B 小模型实测易角色错乱、凭空编造：只要任意一条被离线校验拦下，
+            // 整批草稿弃用，全部换成人工校验过的精选真人话，绝不把错话混进结果。
+            let base = SharedStore.apiBase.lowercased()
+            let isLocal = base.contains("localhost") || base.contains("127.0.0.1")
+                || base.contains(":11434") || SharedStore.apiPreset == "ollama"
+            let useMerged = !(isLocal && !merged.blocked.isEmpty)
+            let finalReplies = useMerged ? merged.replies : offline
+            let tag = raw.isEmpty ? "离线" : (useMerged ? "在线·已校验" : "本地模型未达标·纯精选")
+            return (badge + " ｜ " + tag, finalReplies, true)
         } catch {
             return (badge + " ｜ 离线（在线未连通）", offline, false)
         }
@@ -121,21 +128,36 @@ enum APIClient {
 
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
-        req.timeoutInterval = 60
+        // 本地 Ollama 1.5B 走 CPU 推理，首次加载可能超过 60s
+        req.timeoutInterval = 90
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
 
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else {
-            throw LLMError.http(String(data: data, encoding: .utf8) ?? "网络错误")
+        // 免费档限流很紧（智谱约 1 并发），命中 429 / 1302 / 1305 自动退避重试
+        var lastErr = ""
+        for attempt in 0..<3 {
+            if attempt > 0 {
+                try await Task.sleep(nanoseconds: UInt64(attempt * 2_000_000_000))
+            }
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            let http = resp as? HTTPURLResponse
+            let code = http?.statusCode ?? 0
+            let msg = String(data: data, encoding: .utf8) ?? "网络错误"
+            if code == 200 {
+                guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                      let choices = obj["choices"] as? [[String: Any]],
+                      let message = choices.first?["message"] as? [String: Any],
+                      let text = message["content"] as? String
+                else { throw LLMError.http("返回格式异常") }
+                return parseStringArray(text)
+            }
+            lastErr = "HTTP \(code)：\(msg)"
+            let retryable = code == 429 || (500..<600).contains(code)
+                || msg.contains("\"1302\"") || msg.contains("\"1305\"")
+            if !retryable || attempt == 2 { break }
         }
-        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let choices = obj["choices"] as? [[String: Any]],
-              let message = choices.first?["message"] as? [String: Any],
-              let text = message["content"] as? String
-        else { throw LLMError.http("返回格式异常") }
-        return parseStringArray(text)
+        throw LLMError.http(lastErr)
     }
 
     /// 模式提示词（与网页版逻辑一致：普通模式 3 条回复；解析模式输出 原话→含义｜应对）

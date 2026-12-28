@@ -138,8 +138,15 @@ enum ApiPreset: String, CaseIterable {
     }
     var note: String {
         switch self {
-        case .zhipu: return "已填入智谱免费地址与 glm-4.7-flash；请把在 open.bigmodel.cn 申请的 Key 粘贴到上方 Key 栏（官方标价 0 元，长期免费）。"
-        case .ollama: return "已填入本机 Ollama 地址；真机连电脑请把 localhost 改为电脑局域网 IP（如 http://192.168.1.5:11434/v1/chat/completions），模型名按 ollama list 实际名称修改。"
+        case .zhipu: return "已填入智谱免费地址与 glm-4.7-flash，并开启在线起草（离线库逐条校验）。请把在 bigmodel.cn 申请的 API Key 粘贴到上方 Key 栏（官方标价 0 元，长期免费）。"
+        case .ollama: return "已填入本机 Ollama，默认关闭在线、走纯离线精选真人库（秒回且质量最稳）。想试本地模型可手动打开下方在线开关；真机连电脑请把 localhost 改为电脑局域网 IP。"
+        }
+    }
+    /// 智谱在线质量好，默认开；本地 1.5B CPU 推理慢且易答非所问，默认关（纯离线）
+    var defaultOnline: Bool {
+        switch self {
+        case .zhipu: return true
+        case .ollama: return false
         }
     }
 }
@@ -170,7 +177,7 @@ enum SharedStore {
         apiBase = p.base
         apiModel = p.model
         if let k = p.fixedKey { apiKey = k }
-        smartOnline = true
+        smartOnline = p.defaultOnline
     }
 
     /// ElevenLabs API Key（AI 变声用，与文本大模型 Key 分开存，只存本机）
