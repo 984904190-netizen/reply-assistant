@@ -402,6 +402,10 @@ class KeyboardViewController: UIInputViewController {
         let onlineBtn = button(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
                                action: #selector(toggleSmartOnline), tag: 301)
         box.addArrangedSubview(onlineBtn)
+        // v63 离线优先开关：离线精选库+真人语录库优先出稿，在线只补缺口
+        let offlineBtn = button(SharedStore.offlineFirst ? "📦 离线优先：开（离线库够用就不联网）" : "📦 离线优先：关（在线先写）",
+                                action: #selector(toggleOfflineFirst), tag: 302)
+        box.addArrangedSubview(offlineBtn)
 
         let title2 = UILabel()
         title2.text = "🎭 定制人设（加入「🎭 我的」分组）"
@@ -578,6 +582,14 @@ class KeyboardViewController: UIInputViewController {
         SharedStore.smartOnline.toggle()
         let b = container.viewWithTag(301) as? UIButton
         b?.setTitle(SharedStore.smartOnline ? "🪄 智能在线生成：开（需 Key，离线校验）" : "🪄 智能在线生成：关（纯离线）",
+                    for: .normal)
+    }
+
+    /// 📦 v63 离线优先开关
+    @objc private func toggleOfflineFirst() {
+        SharedStore.offlineFirst.toggle()
+        let b = container.viewWithTag(302) as? UIButton
+        b?.setTitle(SharedStore.offlineFirst ? "📦 离线优先：开（离线库够用就不联网）" : "📦 离线优先：关（在线先写）",
                     for: .normal)
     }
 

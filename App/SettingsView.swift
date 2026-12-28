@@ -5,6 +5,7 @@ struct SettingsView: View {
     @State private var apiBase = SharedStore.apiBase
     @State private var apiModel = SharedStore.apiModel
     @State private var smartOnline = SharedStore.smartOnline
+    @State private var offlineFirst = SharedStore.offlineFirst
     @State private var pName = ""
     @State private var pEm = "🎭"
     @State private var pDesc = ""
@@ -47,6 +48,9 @@ struct SettingsView: View {
                         .autocapitalization(.none).disableAutocorrection(true)
                     Toggle("🪄 智能模式在线生成（离线库安全校验）", isOn: $smartOnline)
                     Text("开启且已填 Key 时：在线模型起草回复，离线库逐条校验关系称谓、语域、解读体与方向；不合格自动剔除并用精选真人话术补齐。无 Key 或断网自动降级纯离线。")
+                        .font(.caption2).foregroundColor(.secondary)
+                    Toggle("📦 离线优先（推荐）", isOn: $offlineFirst)
+                    Text("打开后优先使用已人工校验的离线精选库与真人语录库出稿，在线模型只做补足 —— 不瞎编、可直接发送。关闭则在线先写、离线兜底。")
                         .font(.caption2).foregroundColor(.secondary)
                     Text("智谱免费模型：glm-4.7-flash（官方 0 元、长期免费）；本地 Ollama：http://localhost:11434/v1/chat/completions（真机需改电脑局域网 IP）。📷 截图分析需换支持视觉的模型（如 glm-4.6v-flash / qwen-vl）。")
                         .font(.caption2).foregroundColor(.secondary)
@@ -108,6 +112,7 @@ struct SettingsView: View {
                         SharedStore.apiBase = apiBase.trimmingCharacters(in: .whitespaces)
                         SharedStore.apiModel = apiModel.trimmingCharacters(in: .whitespaces)
                         SharedStore.smartOnline = smartOnline
+                        SharedStore.offlineFirst = offlineFirst
                         presentation.wrappedValue.dismiss()
                     }
                     .fontWeight(.bold)

@@ -88,6 +88,11 @@ enum APIClient {
         guard SharedStore.smartOnline && !SharedStore.apiKey.isEmpty else {
             return (badge + " ｜ 离线", offline, false)
         }
+        // 📦 v63 离线优先：离线精选库 + 真人语录库已经够数时，根本不联网。
+        // 这样既省流量、避开免费档 429，也彻底杜绝模型瞎编。
+        if SharedStore.offlineFirst && offline.count >= 6 {
+            return (badge + " ｜ 离线精选（已够用）", offline, false)
+        }
         do {
             let p = SmartReply.onlinePrompt(text: text)
             let raw = try await postMessages(system: p.system, user: p.user, temperature: 0.85)
@@ -100,8 +105,23 @@ enum APIClient {
             let isLocal = base.contains("localhost") || base.contains("127.0.0.1")
                 || base.contains(":11434") || SharedStore.apiPreset == "ollama"
             let useMerged = !(isLocal && !merged.blocked.isEmpty)
-            let finalReplies = useMerged ? merged.replies : offline
-            let tag = raw.isEmpty ? "离线" : (useMerged ? "在线·已校验" : "本地模型未达标·纯精选")
+            var finalReplies = useMerged ? merged.replies : offline
+            var tag = raw.isEmpty ? "离线" : (useMerged ? "在线·已校验" : "本地模型未达标·纯精选")
+            // 📦 v63 离线优先：在线结果只补缺口，离线条目整体排前。
+            if SharedStore.offlineFirst {
+                let onSet = Set(finalReplies.map { $0.replacingOccurrences(of: " ", with: "") })
+                var mixed: [String] = []
+                for o in offline where !mixed.contains(where: { $0.replacingOccurrences(of: " ", with: "") == o.replacingOccurrences(of: " ", with: "") }) {
+                    mixed.append(o)
+                }
+                for o in finalReplies where !onSet.contains(o.replacingOccurrences(of: " ", with: "")) {
+                    if !mixed.contains(where: { $0.replacingOccurrences(of: " ", with: "") == o.replacingOccurrences(of: " ", with: "") }) {
+                        mixed.append(o)
+                    }
+                }
+                finalReplies = Array(mixed.prefix(6))
+                if offline.count >= 3 { tag = "离线精选 + 在线补足·已校验" }
+            }
             return (badge + " ｜ " + tag, finalReplies, true)
         } catch {
             return (badge + " ｜ 离线（在线未连通）", offline, false)

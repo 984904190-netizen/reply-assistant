@@ -208,6 +208,13 @@ enum SharedStore {
         set { d.set(newValue, forKey: "smart_online") }
     }
 
+    /// 📦 离线优先开关（默认开）：离线精选库 + 真人语录库优先出稿，
+    /// 在线模型只在离线条数不足时补足；关闭则恢复「在线先写、离线兜底」。
+    static var offlineFirst: Bool {
+        get { d.object(forKey: "offline_first") as? Bool ?? true }
+        set { d.set(newValue, forKey: "offline_first") }
+    }
+
     /// 聊天上下文（最近 N 条，跨 App/键盘共享）——对标心动嘴替的上下文记忆
     static func historyMessages() -> [(role: String, text: String)] {
         guard let arr = d.array(forKey: "history") as? [[String: String]] else { return [] }
