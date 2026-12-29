@@ -14,7 +14,8 @@ struct VoiceChangerView: View {
     @State private var apiKey = SharedStore.elevenKey
     @State private var mode: VoiceChangerMode = VoiceChangerView.initialMode
     @State private var pcHost = SharedStore.voicePCHost
-    @State private var selectedVoice: VoiceOption = VoiceChangerView.voiceFor(VoiceChangerView.initialMode)
+    @State private var selectedVoice: VoiceOption =
+        VoiceChanger.firstVoice(for: VoiceChangerView.initialMode)
     @State private var resultData: Data?
     @State private var processing = false
     @State private var status = ""
@@ -27,14 +28,6 @@ struct VoiceChangerView: View {
     private let ds = DesignSystem.shared
     private let accent = DesignSystem.shared.accent
     private let pink = DesignSystem.shared.pink
-
-    static func voiceFor(_ m: VoiceChangerMode) -> VoiceOption {
-        switch m {
-        case .pc:    return VoiceChanger.pcVoices[0]
-        case .local: return VoiceChanger.localVoices[0]
-        case .ai:    return VoiceChanger.voices[0]
-        }
-    }
 
     private var availableVoices: [VoiceOption] {
         switch mode {
@@ -59,7 +52,7 @@ struct VoiceChangerView: View {
                         .pickerStyle(.segmented)
                         .onChange(of: mode) { newMode in
                             SharedStore.voiceMode = newMode.rawValue
-                            selectedVoice = Self.voiceFor(newMode)
+                            selectedVoice = VoiceChanger.firstVoice(for: newMode)
                             resultData = nil
                             status = ""
                             session.stopPlayback()

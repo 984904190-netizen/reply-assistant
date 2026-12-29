@@ -95,6 +95,15 @@ enum VoiceChanger {
         VoiceOption(id: "pc_clear",  name: "男声·清亮", emoji: "👨", direction: "女 → 男")
     ]
 
+    /// 每个模式默认选中的第一个音色（放在这个 enum 里，避免主线程隔离的类型在属性初始化时引用静态方法）
+    static func firstVoice(for mode: VoiceChangerMode) -> VoiceOption {
+        switch mode {
+        case .pc:    return pcVoices[0]
+        case .local: return localVoices[0]
+        case .ai:    return voices[0]
+        }
+    }
+
     // MARK: 连电脑变声（局域网）
     /// 电脑那边 `变声服务.py` 提供 POST /convert?preset=xxx，返回 48k 单声道 wav。
     static func convertPC(base: String, preset: String, wav: Data) async throws -> Data {
