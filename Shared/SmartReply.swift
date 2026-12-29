@@ -478,6 +478,8 @@ enum SmartReply {
             "听到你这么说，我真开心。",
             "谢谢你注意到这一点。",
             "被你认可真的很开心，你的工作能力很强，我在上个项目里一直向你学习。",
+            "可能是因为我们俩特别合得来，跟你相处我也很开心。",
+            "谢谢！其实你也特别会照顾别人的感受，跟你聊天很舒服。",
         ],
         "apology": [
             "对不起，刚才那个邮件我发错人了，没耽误你事吧？",
@@ -2834,7 +2836,7 @@ enum SmartReply {
               modes:["gz", "sb", "tg", "kf"],
               must:["进度", "合同", "节点", "同步", "确认", "反馈", "今天", "明早", "流程", "催", "马上", "核实", "安排", "回您", "跟进"],
               ban:["休年假", "周报已经提前交", "小张会对接", "工资", "妈，"]),
-        Scene(key:"reply_praise", trig:["夸我", "说我厉害", "被表扬", "夸了一句", "领导夸我", "说我做得好", "夸我方案", "好看", "真厉害", "太厉害", "气色", "穿得", "漂亮", "帅", "优秀", "行啊你", "你人真好"],
+        Scene(key:"reply_praise", trig:["夸我", "说我厉害", "被表扬", "夸了一句", "领导夸我", "说我做得好", "夸我方案", "好看", "真厉害", "太厉害", "气色", "穿得", "漂亮", "帅", "优秀", "行啊你", "你人真好", "衣服", "品味", "打扮", "颜值", "性格", "相处", "状态不错", "气色好", "瘦了", "靠谱", "能力强", "做得不错", "做得好"],
               modes:["jr", "jz", "gsq", "kc"],
               must:["谢谢", "哪有", "别夸", "团队", "继续", "认可", "哈哈", "不好意思"],
               ban:["您真厉害", "过奖了谢谢老板", "为老板卖命", "都是老板教得好", "鞠躬"]),
@@ -3417,6 +3419,48 @@ enum SmartReply {
     }
 
     // 锚词命中等级：0 = 命中最高优先级锚词；数值越大越不贴题；nil = 一个都没命中
+    // MARK: v66 被夸四路 + 真人技巧面（放在数据块之外，避免被数据重建覆盖）
+    private static let praiseRouteWords: [(String, [String])] = [
+        ("appearance", ["好看", "漂亮", "帅", "发型", "穿得", "衣服", "外套", "打扮", "颜值"]),
+        ("ability", ["厉害", "优秀", "做得好", "专业", "能干", "方案", "工作能力", "思路", "效率", "进步", "靠谱", "能力强"]),
+        ("character", ["性格", "人好", "温柔", "真诚", "会说话", "照顾人", "脾气", "合得来", "相处", "情商", "善良", "热心"]),
+        ("condition", ["气色", "状态", "精神", "最近", "脸色", "累", "瘦", "显年轻", "年轻", "看着不错"]),
+    ]
+    private static let praiseRouteAnchor: [String: [String]] = [
+        "appearance": ["发型", "衣服", "外套", "审美", "好看", "穿"],
+        "ability": ["思路", "工作能力", "学", "第一次", "成就感", "了解过", "认可"],
+        "character": ["相处", "合得来", "照顾", "性格", "舒服"],
+        "condition": ["注意到", "这么说", "开心"],
+    ]
+    private static func praiseRoute(_ text: String) -> String? {
+        var best: String? = nil
+        var bestN = 0
+        for (k, ws) in praiseRouteWords {
+            var n = 0
+            for w in ws where text.contains(w) { n += 1 }
+            if n > bestN { bestN = n; best = k }
+        }
+        return best
+    }
+    private static func praisePriority(_ list: [String], _ src: String) -> [String] {
+        var hit: [String] = []
+        var rest: [String] = []
+        for w in list { if src.contains(w) { hit.append(w) } else { rest.append(w) } }
+        return hit + rest
+    }
+    private static func techniqueScore(_ text: String) -> Int {
+        var sc = 0
+        func hit(_ p: String) -> Bool { return text.range(of: p, options: .regularExpression) != nil }
+        if hit("(要不|或者|要不要|改天|等你|问下|找别人|您看)") { sc += 1 }
+        if hit("(理解|谢谢|挺想|知道你|辛苦|开心)") { sc += 1 }
+        if hit("(分工|时间线|记录|版本|交付|节点|核对|排满|优先级|砍掉)") { sc += 1 }
+        if hit("(三个工作日|半小时内|已经发起|马上到账|立刻处理完)") { sc -= 3 }
+        var sorry = 0
+        for w in ["对不起", "抱歉", "不好意思"] where text.contains(w) { sorry += 1 }
+        if sorry >= 2 { sc -= 1 }
+        return sc
+    }
+
     private static func anchorLevel(_ reply: String, _ anchors: [String]) -> Int? {
         for (i, w) in anchors.enumerated() where !w.isEmpty && reply.contains(w) { return i }
         return nil
@@ -3450,18 +3494,23 @@ enum SmartReply {
         if src.isEmpty { return lines }
         let tokens = topicTokens(src)
         let must = sceneObj?.must ?? []
-        let anchors = sceneObj.flatMap { sceneAnchor[$0.key] } ?? []
+        var anchors = sceneObj.flatMap { sceneAnchor[$0.key] } ?? []
+        if let sk = sceneObj?.key, sk == "reply_praise", let rk = praiseRoute(src), let pa = praiseRouteAnchor[rk] {
+            anchors = praisePriority(pa, src)
+        }
         if tokens.isEmpty && must.isEmpty && anchors.isEmpty { return lines }
-        let scored = lines.enumerated().map { i, text -> (Int, Double, Int, String) in
+        let scored = lines.enumerated().map { i, text -> (Int, Double, Int, Int, String) in
             let lv = anchorLevel(text, anchors)
             let sc = topicScore(text, tokens, must)
-            return (lv ?? Int.max, sc, i, text)
+            let st = techniqueScore(text)   /* v66：技巧面（同分时更会说话的优先） */
+            return (lv ?? Int.max, sc, st, i, text)
         }
         return scored.sorted { a, b in
             if a.0 != b.0 { return a.0 < b.0 }
             if a.1 != b.1 { return a.1 > b.1 }
-            return a.2 < b.2
-        }.map { $0.3 }
+            if a.2 != b.2 { return a.2 > b.2 }
+            return a.3 < b.3
+        }.map { $0.4 }
     }
 
     // 取出对方原话（供贴题排序使用）
