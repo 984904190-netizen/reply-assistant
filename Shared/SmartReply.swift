@@ -1537,6 +1537,30 @@ enum SmartReply {
             "也特别感谢您平时对我们工作的支持和配合，我们一起努力，孩子一定会越来越棒的。",
             "我批评孩子有个原则，对事不对人，不当众羞辱，不翻旧账。",
         ],
+        "crush_flaked": [
+            "没事，只是心里有点小失落，本来餐厅都定好了，我取消掉就好了。",
+            "我相信你有事情要处理。只是如果你也想见，后面可以一起安排。",
+            "是确定周三，还是还要看工作？",
+            "可以。你确定以后告诉我，我再订地方。",
+            "那你再给一个你能确定的时间。",
+            "一次有变化很正常，连续几次都只说改天，我就会重新判断。",
+            "着急也不能替你腾出时间。关系要往前走，得两个人都愿意安排。",
+            "那你打算怎么补偿我？",
+        ],
+        "gov_lost_award": [
+            "虽然没能如愿，但主任对我的指导帮带、对我的提携支持，我内心非常感恩。",
+            "没评上先进，从另一方面也说明我的工作还有改进之处，还有很多需要向先进学习的地方。",
+            "我将努力改进，做出先进标准、拿出先进实绩。",
+            "下次如果还有其他机会，还希望主任多关照多支持。",
+            "谢谢主任！主任帮我操心这个事，我已经很感激了。",
+            "虽然没能评上，略有遗憾，但我心里清楚，这一年跟着主任干，收获的能力和经验才是最主要的、最值得的。",
+            "明年我还会努力加油，也希望主任继续指导帮带我，支持鼓励我。",
+            "领导，这次我没上，我想请您帮我分析分析，我到底哪里做得还不够，哪个环节还需要再提升。",
+            "如果要抓住下一次机会，前期应该重点做些什么？",
+            "领导，说实话，这个结果确实一时有点难以接受，也确实有点影响自己的工作状态。",
+            "好的，我知道了，下次我一定参照这个标准去参加我们的评选。",
+            "这次落选确实有点影响状态，但自己也在努力调整，也看到了自己身上的短板，会想办法尽力克服。",
+        ],
         "sales_refuse": [
             "能不能告诉我不考虑的原因呢？",
             "您需要的时候我随时都在，不需要我绝不多言。",
@@ -1664,6 +1688,8 @@ enum SmartReply {
         "teacher_parent": "teacher_parent",
         "teacher_say": "teacher_parent",
         "sales_refuse": "sales_refuse",
+        "crush_flaked": "crush_flaked",
+        "gov_lost_award": "gov_lost_award",
         "gov_assign": "gov_assign",
         "gov_progress": "gov_progress",
         "gov_criticize": "gov_criticize",
@@ -1795,6 +1821,8 @@ enum SmartReply {
         "teacher_parent": ["elder", "general"],
         "teacher_say": ["elder", "general"],
         "sales_refuse": ["client", "general"],
+        "crush_flaked": ["general", "crush", "friend"],
+        "gov_lost_award": ["general", "leader", "gov"],
         "crush_too_fast": ["crush"],
         "lover_reassure": ["lover", "crush"],
         "gov_assign": ["gov", "leader", "boss"],
@@ -1913,6 +1941,8 @@ enum SmartReply {
         "teacher_parent": ["老师反馈", "老师找我", "老师告", "班主任说", "老师发"],
         "teacher_say": ["家长说", "家长投诉", "家长问", "家长找我", "家长会"],
         "sales_refuse": ["客户", "拒绝", "太贵", "不需要"],
+        "crush_flaked": ["放鸽子", "爽约", "临时有事", "改天", "约不出来", "取消见面"],
+        "gov_lost_award": ["评优", "评先", "先进", "优秀", "名额", "落选", "没评上"],
         "lover_anniversary": ["纪念日", "结婚纪念"],
         "deflect_private": ["工资多少", "挣多少", "收入", "月薪", "有没有房", "买房", "私事"],
         "client_complain": ["菜太咸", "太咸", "上菜慢", "异物", "头发", "投诉", "误会", "没听明白", "解释清楚", "东西坏了"],
@@ -2217,6 +2247,12 @@ enum SmartReply {
         "先放着",
         "见家长",
         "锅甩",
+        "放鸽子",
+        "爽约",
+        "评优",
+        "评先进",
+        "先进个人",
+        "名额被顶",
         "抓紧弄一下",
         "材料抓紧弄一下",
         "帮他签个字",
@@ -2273,7 +2309,7 @@ enum SmartReply {
     ]
 
     // MARK: v70 精选分类优先级（与 context_engine.js 单一真源）
-    private static let curatedPriority: [String] = ["ask_raise", "resign", "refuse_overtime", "leader_overtime", "leader_leave", "leader_criticize", "leader_thanks", "leader_paint", "leader_blame", "leader_steal", "leader_toast", "leader_resign", "leader_draw_picture", "party_toast", "colleague_credit", "colleague_help", "colleague_blame", "blame_shift", "credit_steal", "client_press_progress", "client_price", "client_progress", "housing_rent_up", "seller_refund", "friend_urge_me_back", "friend_urge_back", "friend_borrow", "friend_comfort", "friend_game", "friend_carry", "first_chat", "reply_greeting", "friend_first_chat", "crush_reply", "crush_open", "crush_busy", "crush_read_gap", "crush_confess_refuse", "crush_quarrel", "crush_miss_you", "lover_jealous", "lover_cold_talk", "lover_angry", "lover_cold", "elder_cuihun", "elder_cui_sheng", "elder_ask_salary", "elder_care_remind", "gov_shift_swap", "crush_too_fast", "relative_sui_li", "relative_redpacket", "elder_bless_redpacket", "gov_assign", "gov_progress", "gov_criticize", "gov_praise", "gov_decline", "gov_pledge", "gov_window", "good_night", "client_complain", "crush_icebreak", "crush_tired", "crush_cold", "crush_date", "crush_reject_soft", "gov_meet_question", "gov_pledge_task", "gov_cross_coord", "gov_fix_mistake", "gov_wechat_report", "gov_leave_report", "gov_reception", "industry_cs", "industry_ecom", "industry_medical", "industry_hotel", "industry_teacher", "strategy_talk", "crush_bored", "industry_logistics", "in_law_marry", "statement_meeting", "gov_ambiguous", "gov_official", "gov_peer_push", "meet_parents", "gov_subtext", "gov_resource", "industry_transfer", "gov_peer_talk", "teacher_parent", "teacher_say", "sales_refuse"]
+    private static let curatedPriority: [String] = ["ask_raise", "resign", "refuse_overtime", "leader_overtime", "leader_leave", "leader_criticize", "leader_thanks", "leader_paint", "leader_blame", "leader_steal", "leader_toast", "leader_resign", "leader_draw_picture", "party_toast", "colleague_credit", "colleague_help", "colleague_blame", "blame_shift", "credit_steal", "client_press_progress", "client_price", "client_progress", "housing_rent_up", "seller_refund", "friend_urge_me_back", "friend_urge_back", "friend_borrow", "friend_comfort", "friend_game", "friend_carry", "first_chat", "reply_greeting", "friend_first_chat", "crush_reply", "crush_open", "crush_busy", "crush_read_gap", "crush_confess_refuse", "crush_quarrel", "crush_miss_you", "lover_jealous", "lover_cold_talk", "lover_angry", "lover_cold", "elder_cuihun", "elder_cui_sheng", "elder_ask_salary", "elder_care_remind", "gov_shift_swap", "crush_too_fast", "relative_sui_li", "relative_redpacket", "elder_bless_redpacket", "gov_assign", "gov_progress", "gov_criticize", "gov_praise", "gov_decline", "gov_pledge", "gov_window", "good_night", "client_complain", "crush_icebreak", "crush_tired", "crush_cold", "crush_date", "crush_reject_soft", "gov_meet_question", "gov_pledge_task", "gov_cross_coord", "gov_fix_mistake", "gov_wechat_report", "gov_leave_report", "gov_reception", "industry_cs", "industry_ecom", "industry_medical", "industry_hotel", "industry_teacher", "strategy_talk", "crush_bored", "industry_logistics", "in_law_marry", "statement_meeting", "gov_ambiguous", "gov_official", "gov_peer_push", "meet_parents", "gov_subtext", "gov_resource", "industry_transfer", "gov_peer_talk", "teacher_parent", "teacher_say", "sales_refuse", "crush_flaked", "gov_lost_award"]
 
     // MARK: v56 场景首选锚词 —— 命中即为最直接回应（数组顺序即优先级）
     private static let sceneAnchor: [String: [String]] = [
@@ -2937,6 +2973,8 @@ enum SmartReply {
         EqTechnique(name:"给台阶再定时间", formula:"催还钱先给对方台阶，再定一个具体时间", use:"cuihuan", src:"wx:老曲日记", g:"social", t:"最近是不是也紧？不急，你看下个月哪天方便，我先记着。"),
         EqTechnique(name:"温柔澄清不卑不亢", formula:"先理解对方为何这么想，再客观说明情况", use:"mh", src:"yeyu:冲突", g:"social", t:"我明白你为什么会这么想，也理解你的顾虑。但事情并不是你想的那样，我简单和你说明一下情况。"),
         EqTechnique(name:"门留着不砸门", formula:"对方不想聊就尊重，留一个愿意再谈的出口", use:"ld,wh", src:"tt:救场100", g:"love", t:"你暂时不想说，我尊重，等你想聊了，我还在。"),
+        EqTechnique(name:"识别二桃杀三士", formula:"先问评选标准 → 再谈自己贡献 → 不跟同事互踩", use:"jj3,hb", src:"douyin:二桃杀三士", g:"work_leader", t:"我尊重你们这一次的评选结果，但是对于有的流程和标准我还不是特别清楚，我想通过单位上公告以及正规的渠道去了解一下。"),
+        EqTechnique(name:"识别推恩令", formula:"事权被分走时，先留交接记录、把边界写清楚", use:"sg,gz", src:"douyin:推恩令", g:"work_leader", t:"这事涉及几个口子，想跟您对一下边界，免得后面重复劳动。"),
     ]
 
     // MARK: v62 130 个模式 → 真人示范语录（逐条通过 guardReply）
@@ -4130,6 +4168,14 @@ enum SmartReply {
         Scene(key:"sales_refuse", trig:["客户拒绝", "客户说太贵", "嫌贵", "客户不考虑", "客户说不需要", "陌拜被拒", "客户砍价", "客户不买", "当场拒绝", "退场", "拒绝我", "被拒"],
               modes:["gsq", "ym"],
               must:["您", "客户"],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"crush_flaked", trig:["放我鸽子", "放我鸽", "放鸽子", "爽约", "改天吧", "约不出来", "取消见面", "说下次再约", "临时要加班"],
+              modes:["gsq", "jj2"],
+              must:[],
+              ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"gov_lost_award", trig:["评优", "评先", "评先进", "先进个人", "优秀没我", "没评上", "落选", "名额被顶", "被换人", "这次没上", "提拔没我"],
+              modes:["gsq", "ym"],
+              must:[],
               ban:["妈，", "工资", "敬酒"]),
         Scene(key:"comfort_mood", trig:["有点难过", "心情不好", "不开心", "情绪低落", "挺烦的", "最近状态不好", "心里不舒服", "挺难受"],
               modes:["qg", "sa", "gsq"],
