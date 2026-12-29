@@ -324,7 +324,9 @@ enum VoiceChanger {
     // MARK: ElevenLabs AI 变声
     /// 把录音上传到 ElevenLabs Voice Changer，返回变声后的 MP3 数据。
     /// 保留原话、节奏、情绪、停顿，只换音色——不是 TTS 念稿。
-    static func convert(apiKey: String, voice: VoiceOption, wav: Data) async throws -> Data {
+    static func convert(apiKey: String, voice: VoiceOption, wav: Data,
+                        fileName: String = "voice.wav",
+                        mime: String = "audio/wav") async throws -> Data {
         guard !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw VoiceChangerError.noKey
         }
@@ -346,8 +348,8 @@ enum VoiceChanger {
         var body = Data()
         func appendLine(_ s: String) { body.append(Data(s.utf8)) }
         appendLine("--\(boundary)\r\n")
-        appendLine("Content-Disposition: form-data; name=\"audio\"; filename=\"voice.wav\"\r\n")
-        appendLine("Content-Type: audio/wav\r\n\r\n")
+        appendLine("Content-Disposition: form-data; name=\"audio\"; filename=\"\(fileName)\"\r\n")
+        appendLine("Content-Type: \(mime)\r\n\r\n")
         body.append(wav)
         appendLine("\r\n")
         appendLine("--\(boundary)\r\n")
@@ -364,6 +366,104 @@ enum VoiceChanger {
         }
         guard !data.isEmpty else { throw VoiceChangerError.emptyAudio }
         return data
+    }
+}
+
+// MARK: - 上传前处理（省 AI 额度）
+
+/// 云端的免费额度按“上传音频时长”扣，所以这三件事是实打实省额度：
+/// 掐掉首尾静音、超过 60 秒截断、转 44.1k 单声道 AAC（体积小、上传快）。
+enum VoiceAudioPrep {
+    static let maxSeconds: Double = 60
+
+    static func prepareForUpload(wav: Data) throws -> Data {
+        let fm = FileManager.default
+        let inURL = fm.temporaryDirectory.appendingPathComponent("prep_in_\(UUID().uuidString).wav")
+        let outURL = fm.temporaryDirectory.appendingPathComponent("prep_out_\(UUID().uuidString).m4a")
+        defer {
+            try? fm.removeItem(at: inURL)
+            try? fm.removeItem(at: outURL)
+        }
+        try wav.write(to: inURL)
+
+        let file = try AVAudioFile(forReading: inURL)
+        let fmt = file.processingFormat
+        guard let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(file.length)) else {
+            throw VoiceChangerError.localProcess("读取录音失败")
+        }
+        try file.read(into: buf)
+        let n = Int(buf.frameLength)
+        guard n > 0 else { throw VoiceChangerError.noRecording }
+
+        var x = [Float](repeating: 0, count: n)
+        let ch = max(1, Int(fmt.channelCount))
+        for c in 0..<ch {
+            let p = buf.floatChannelData![c]
+            for i in 0..<n { x[i] += p[i] }
+        }
+        if ch > 1 {
+            let k = 1 / Float(ch)
+            for i in 0..<n { x[i] *= k }
+        }
+
+        let sr = fmt.sampleRate
+        // 掐首尾静音
+        let thr: Float = 0.006
+        var s = 0, e = n - 1
+        while s < n && abs(x[s]) < thr { s += 1 }
+        while e > s && abs(x[e]) < thr { e -= 1 }
+        if e > s {
+            let pad = Int(0.12 * sr)
+            s = max(0, s - pad)
+            e = min(n - 1, e + pad)
+            x = Array(x[s...e])
+        }
+        // 限 60 秒
+        let cap = Int(maxSeconds * sr)
+        if x.count > cap { x = Array(x[0..<cap]) }
+        guard !x.isEmpty else { throw VoiceChangerError.noRecording }
+
+        let srcFmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sr,
+                                   channels: 1, interleaved: false)!
+        guard let srcBuf = AVAudioPCMBuffer(pcmFormat: srcFmt, frameCapacity: AVAudioFrameCount(x.count)) else {
+            throw VoiceChangerError.localProcess("缓冲区创建失败")
+        }
+        srcBuf.frameLength = AVAudioFrameCount(x.count)
+        for i in 0..<x.count { srcBuf.floatChannelData![0][i] = x[i] }
+
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: 44100,
+            AVNumberOfChannelsKey: 1,
+            AVEncoderBitRateKey: 64000
+        ]
+        let outFile = try AVAudioFile(forWriting: outURL, settings: settings,
+                                      commonFormat: .pcmFormatFloat32, interleaved: false)
+
+        if abs(sr - 44100) < 1 {
+            try outFile.write(from: srcBuf)
+        } else {
+            let dstFmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 44100,
+                                       channels: 1, interleaved: false)!
+            guard let conv = AVAudioConverter(from: srcFmt, to: dstFmt) else {
+                throw VoiceChangerError.localProcess("无法转换采样率")
+            }
+            let capOut = AVAudioFrameCount(Double(x.count) * 44100 / sr + 8192)
+            guard let dstBuf = AVAudioPCMBuffer(pcmFormat: dstFmt, frameCapacity: capOut) else {
+                throw VoiceChangerError.localProcess("缓冲区创建失败")
+            }
+            var fed = false
+            var err: NSError?
+            conv.convert(to: dstBuf, error: &err) { _, status in
+                if fed { status.pointee = .endOfStream; return nil }
+                fed = true
+                status.pointee = .haveData
+                return srcBuf
+            }
+            if let err = err { throw VoiceChangerError.localProcess(err.localizedDescription) }
+            try outFile.write(from: dstBuf)
+        }
+        return try Data(contentsOf: outURL)
     }
 }
 

@@ -8,7 +8,7 @@ import AVFoundation
 @MainActor
 struct VoiceChangerView: View {
     private static let initialMode: VoiceChangerMode =
-        VoiceChangerMode(rawValue: SharedStore.voiceMode) ?? .pc
+        VoiceChangerMode(rawValue: SharedStore.voiceMode) ?? .ai
 
     @StateObject private var session = VoiceSession()
     @State private var apiKey = SharedStore.elevenKey
@@ -59,6 +59,42 @@ struct VoiceChangerView: View {
                             status = ""
                             session.stopPlayback()
                         }
+                    }
+
+                    // AI 档缺 Key 时的落地引导（注册 → 建 Key → 粘贴，三步）
+                    if mode == .ai && SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        VStack(alignment: .leading, spacing: 9) {
+                            Text("AI 变声要一个免费 Key，30 秒能搞定")
+                                .font(.subheadline).fontWeight(.semibold)
+                            Text("1. 打开 elevenlabs.io，用邮箱免费注册\n2. 右上头像 → Profile → API Keys → Create New Key\n3. 复制那串 Key，回来点下面的「粘贴 Key」")
+                                .font(.caption).foregroundColor(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            HStack(spacing: 10) {
+                                Link(destination: URL(string: "https://elevenlabs.io")!) {
+                                    Text("去注册")
+                                        .frame(maxWidth: .infinity, minHeight: 38)
+                                        .background(Color(.secondarySystemBackground))
+                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                                }
+                                Button {
+                                    pasteKey()
+                                } label: {
+                                    Text("粘贴 Key")
+                                        .fontWeight(.semibold)
+                                        .frame(maxWidth: .infinity, minHeight: 38)
+                                        .background(accent)
+                                        .foregroundColor(Color(red: 0.1, green: 0.1, blue: 0.1))
+                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                            Text("免费档每月约 10 分钟、单次 60 秒；Key 只存这台手机，不上传。")
+                                .font(.caption2).foregroundColor(.secondary)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
                     // 电脑连接状态（只在「连电脑」模式显示）
@@ -367,7 +403,7 @@ struct VoiceChangerView: View {
         case .local:
             return "不注册、不要 Key、不联网、完全免费。录一段话换个声音说，本地处理，音频不上传。"
         case .ai:
-            return "保留你原本的语气、情绪和节奏，只换音色。不是机器人念稿，需联网和 Key。"
+            return "最像真人的一档：保留你原本的语气、停顿和情绪，只换音色。免费档每月约 10 分钟，单次 60 秒。"
         }
     }
 
@@ -377,6 +413,21 @@ struct VoiceChangerView: View {
         case .local: return "✨ 本地免费变声"
         case .ai:    return "✨ AI 变声"
         }
+    }
+
+    private func pasteKey() {
+        let s = (UIPasteboard.general.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !s.isEmpty else {
+            status = "❌ 剪贴板里没有文字，先把 Key 复制下来"
+            return
+        }
+        guard s.count > 20 else {
+            status = "❌ 这段看着不像 Key（太短），确认复制的是完整那一串"
+            return
+        }
+        apiKey = s
+        SharedStore.elevenKey = s
+        status = "✅ 已保存 Key，直接录音 → 点变声就行"
     }
 
     private func runSelfTest() {
@@ -418,7 +469,7 @@ struct VoiceChangerView: View {
         }
         if mode == .ai &&
             SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            status = "❌ AI 模式需点右上角 ⚙️ 填写 ElevenLabs Key；或切到「本地免费」模式"
+            status = "❌ 先在上面那张卡里注册并「粘贴 Key」，30 秒的事；也可以先切「本机」或「连电脑」"
             return
         }
 
@@ -446,10 +497,14 @@ struct VoiceChangerView: View {
                 case .local:
                     output = try await VoiceChanger.convertLocal(voice: currentVoice, wav: wav)
                 case .ai:
+                    // 先掐静音、限 60 秒、转 44.1k AAC，再上传，省额度也省流量
+                    let prepared = try VoiceAudioPrep.prepareForUpload(wav: wav)
                     output = try await VoiceChanger.convert(
                         apiKey: SharedStore.elevenKey,
                         voice: currentVoice,
-                        wav: wav
+                        wav: prepared,
+                        fileName: "voice.m4a",
+                        mime: "audio/mp4"
                     )
                 }
                 await MainActor.run {

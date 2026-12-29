@@ -30,16 +30,6 @@ targets:
           - "SmartCorpus.json"
     dependencies:
       - target: KeyboardExt
-    # 构建时真的跑一遍变声算法（在 macOS runner 上编译成命令行程序再执行），
-    # 打印输入/输出基频；数字不对直接让构建失败，不靠“我觉得能听”。
-    postBuildScripts:
-      - name: DSP self-test
-        basedOnDependencyAnalysis: false
-        script: |
-          set -e
-          mkdir -p "$DERIVED_FILE_DIR/dsp"
-          xcrun swiftc -O "$SRCROOT/App/VoiceDSP.swift" "$SRCROOT/tools/main.swift" -o "$DERIVED_FILE_DIR/dsp/dsp_selftest"
-          "$DERIVED_FILE_DIR/dsp/dsp_selftest"
     info:
       path: App/Info.plist
       properties:

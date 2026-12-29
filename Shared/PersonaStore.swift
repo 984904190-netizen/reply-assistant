@@ -186,9 +186,9 @@ enum SharedStore {
         set { d.set(newValue, forKey: "eleven_key") }
     }
 
-    /// 变声模式：pc = 连同一 WiFi 的电脑（音色最好）；local = 本机免费免注册；ai = ElevenLabs
+    /// 变声模式：ai = 云端 AI（最像真人，默认）；pc = 连同一 WiFi 的电脑；local = 本机免费
     static var voiceMode: String {
-        get { d.string(forKey: "voice_mode") ?? "local" }
+        get { d.string(forKey: "voice_mode") ?? "ai" }
         set { d.set(newValue, forKey: "voice_mode") }
     }
 
