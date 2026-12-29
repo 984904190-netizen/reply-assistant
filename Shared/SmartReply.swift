@@ -686,6 +686,8 @@ enum SmartReply {
             "医生建议我明天去复查，能不能请一天假？当天的事我今晚先理出来。",
         ],
         "leader_criticize": [
+            "领导，我再发一遍。",
+            "要点我都明确了，细节需要再跟您确认一下。",
             "您慢慢说，我都记下来了，有不清楚的地方我再跟您确认。",
             "您指出的这个问题确实影响了整体效果，谢谢您及时提醒。",
             "您说的对，我确实有些时候会粗心大意，以后我会改正的。",
@@ -1271,6 +1273,8 @@ enum SmartReply {
             "放心，我全程跟进，有情况及时向您报告。",
         ],
         "leader_thanks": [
+            "您太见外了。",
+            "最近加班确实多，但我成长也很快。",
             "应该的，您有问题随时吩咐。",
             "您太客气了，后续有需要我随时跟进。",
             "谢谢领导，如果没有您的指导不可能有这样的成绩。",
@@ -1307,6 +1311,7 @@ enum SmartReply {
             "不着急，你考虑一下。",
         ],
         "gov_assign": [
+            "如果未来需要优化的话，我这边是可以配合调整的。",
             "好的领导，我马上梳理思路，有不清楚的地方及时向您请示，按时保质完成。",
             "请领导放心，我全力以赴推进，遇到难点及时汇报。",
             "收到，我尽快拿出方案，主动对接、抓好落实。",
@@ -1604,6 +1609,7 @@ enum SmartReply {
             "我担心自己去了以后反而会影响整个团队的效率。",
         ],
         "gov_peer_talk": [
+            "目前来看大家按照原来的节奏是在推进的，我后面执行是完全可以配合的。",
             "工作当中出现分歧是常态，我们的出发点都是为了做好工作，不存在个人的矛盾。",
             "首先我会放平心态，认真倾听同事的思路，理解他的考量和侧重点。",
             "我觉得你的这个方案非常有想法。",
@@ -1648,6 +1654,36 @@ enum SmartReply {
             "领导，说实话，这个结果确实一时有点难以接受，也确实有点影响自己的工作状态。",
             "好的，我知道了，下次我一定参照这个标准去参加我们的评选。",
             "这次落选确实有点影响状态，但自己也在努力调整，也看到了自己身上的短板，会想办法尽力克服。",
+        ],
+        "crush_deep_talk": [
+            "你小时候最不开心的事情是什么？",
+            "你累的时候喜欢一个人静静，还是需要人陪？",
+            "你觉得男生做什么最让你有安全感？",
+            "你喜欢那种天天粘在一起的，还是各自有空间的相处方式？",
+        ],
+        "crush_tease": [
+            "我不是你的菜吗？",
+            "你知道的，我从小就不太会认字，你能不能发语音说？",
+            "你想要一个答案，还是身份？",
+        ],
+        "gov_probe_back": [
+            "先听您的意见，再考虑未来计划。",
+            "先深耕当下，未来听安排。",
+            "配合还行，私下不太了解。",
+            "正常交流，私下交流很少。",
+            "跟公司走，做好自己。",
+            "把现在做好，有想法再向您汇报。",
+            "您是在担心进度，还是在想怎么跟上面有个交代？",
+            "前期是够用的，我觉得问题不大。",
+        ],
+        "colleague_snide": [
+            "你说话一直都是这样的吗？",
+            "这个问题对你来说真的很重要吗？",
+            "然后呢？所以呢？说完了吗？说完你可以走了。",
+            "这是我自己搭配的，我自己觉得挺好看的，听起来也很有品味哦。",
+            "下次期待你示范一个给我看看呀。",
+            "您果然厉害啊，一看就是老江湖，发现了我这个策划能力不足的短板，那还希望您给指正指正。",
+            "我听说你对我有意见。那今天人这么多，不如你把你对我的意见公开说一说。",
         ],
         "crush_tired": [
             "确实辛苦，钱多事少离家近的活，太难找。",
@@ -1883,6 +1919,10 @@ enum SmartReply {
         "crush_flaked": "crush_flaked",
         "gov_lost_award": "gov_lost_award",
         "crush_tired": "crush_tired",
+        "crush_deep_talk": "crush_deep_talk",
+        "crush_tease": "crush_tease",
+        "gov_probe_back": "gov_probe_back",
+        "colleague_snide": "colleague_snide",
         "gov_assign": "gov_assign",
         "gov_progress": "gov_progress",
         "gov_criticize": "gov_criticize",
@@ -2022,6 +2062,10 @@ enum SmartReply {
         "crush_flaked": ["general", "crush", "friend"],
         "gov_lost_award": ["general", "leader", "gov"],
         "crush_tired": ["crush", "lover", "friend"],
+        "crush_deep_talk": ["crush", "friend", "general"],
+        "crush_tease": ["crush", "lover", "general"],
+        "gov_probe_back": ["leader", "gov", "general"],
+        "colleague_snide": ["colleague", "general", "leader"],
         "crush_too_fast": ["crush"],
         "lover_reassure": ["lover", "crush"],
         "gov_assign": ["gov", "leader", "boss"],
@@ -2147,6 +2191,10 @@ enum SmartReply {
         "sales_refuse": ["客户", "拒绝", "太贵", "不需要"],
         "crush_flaked": ["放鸽子", "爽约", "改天", "约不出来", "取消见面"],
         "crush_tired": ["好累", "累死", "心累", "加班累"],
+        "crush_deep_talk": ["走心", "深聊", "话题", "了解", "安全感"],
+        "crush_tease": ["撩", "调戏", "想你了", "什么关系", "语音"],
+        "gov_probe_back": ["打探", "套话", "换岗", "怎么样", "想法", "跟谁"],
+        "colleague_snide": ["阴阳", "难听", "穿", "难看", "指指点点", "意见"],
         "gov_lost_award": ["评优", "评先", "先进", "优秀", "名额", "落选", "没评上"],
         "lover_anniversary": ["纪念日", "结婚纪念"],
         "deflect_private": ["工资多少", "挣多少", "收入", "月薪", "有没有房", "买房", "私事"],
@@ -2558,7 +2606,7 @@ enum SmartReply {
     ]
 
     // MARK: v70 精选分类优先级（与 context_engine.js 单一真源）
-    private static let curatedPriority: [String] = ["ask_raise", "resign", "refuse_overtime", "leader_overtime", "leader_leave", "leader_criticize", "leader_thanks", "leader_paint", "leader_blame", "leader_steal", "leader_toast", "leader_resign", "leader_draw_picture", "party_toast", "colleague_credit", "colleague_help", "colleague_blame", "blame_shift", "credit_steal", "client_press_progress", "client_price", "client_progress", "housing_rent_up", "seller_refund", "friend_urge_me_back", "friend_urge_back", "friend_borrow", "friend_comfort", "friend_game", "friend_carry", "first_chat", "reply_greeting", "friend_first_chat", "crush_reply", "crush_open", "crush_busy", "crush_read_gap", "crush_confess_refuse", "crush_quarrel", "crush_miss_you", "lover_jealous", "lover_cold_talk", "lover_angry", "lover_cold", "elder_cuihun", "elder_cui_sheng", "elder_ask_salary", "elder_care_remind", "gov_shift_swap", "crush_too_fast", "relative_sui_li", "relative_redpacket", "elder_bless_redpacket", "gov_assign", "gov_progress", "gov_criticize", "gov_praise", "gov_decline", "gov_pledge", "gov_window", "good_night", "client_complain", "gov_look_see", "crush_dont_love", "strategy_trap", "industry_decor", "industry_realty", "industry_finance", "crush_icebreak", "crush_tired", "crush_cold", "crush_date", "crush_reject_soft", "gov_meet_question", "gov_pledge_task", "gov_cross_coord", "gov_fix_mistake", "gov_wechat_report", "gov_leave_report", "gov_reception", "industry_cs", "industry_ecom", "industry_medical", "industry_hotel", "industry_teacher", "strategy_talk", "crush_bored", "industry_logistics", "in_law_marry", "statement_meeting", "gov_ambiguous", "gov_official", "gov_peer_push", "meet_parents", "gov_subtext", "gov_resource", "industry_transfer", "gov_peer_talk", "teacher_parent", "teacher_say", "sales_refuse", "crush_flaked", "gov_lost_award", "crush_tired"]
+    private static let curatedPriority: [String] = ["ask_raise", "resign", "refuse_overtime", "leader_overtime", "leader_leave", "leader_criticize", "leader_thanks", "leader_paint", "leader_blame", "leader_steal", "leader_toast", "leader_resign", "leader_draw_picture", "party_toast", "colleague_credit", "colleague_help", "colleague_blame", "blame_shift", "credit_steal", "client_press_progress", "client_price", "client_progress", "housing_rent_up", "seller_refund", "friend_urge_me_back", "friend_urge_back", "friend_borrow", "friend_comfort", "friend_game", "friend_carry", "first_chat", "reply_greeting", "friend_first_chat", "crush_reply", "crush_open", "crush_busy", "crush_read_gap", "crush_confess_refuse", "crush_quarrel", "crush_miss_you", "lover_jealous", "lover_cold_talk", "lover_angry", "lover_cold", "elder_cuihun", "elder_cui_sheng", "elder_ask_salary", "elder_care_remind", "gov_shift_swap", "crush_too_fast", "relative_sui_li", "relative_redpacket", "elder_bless_redpacket", "gov_assign", "gov_progress", "gov_criticize", "gov_praise", "gov_decline", "gov_pledge", "gov_window", "good_night", "client_complain", "gov_look_see", "crush_dont_love", "strategy_trap", "industry_decor", "industry_realty", "industry_finance", "crush_icebreak", "crush_tired", "crush_cold", "crush_date", "crush_reject_soft", "gov_meet_question", "gov_pledge_task", "gov_cross_coord", "gov_fix_mistake", "gov_wechat_report", "gov_leave_report", "gov_reception", "industry_cs", "industry_ecom", "industry_medical", "industry_hotel", "industry_teacher", "strategy_talk", "crush_bored", "industry_logistics", "in_law_marry", "statement_meeting", "gov_ambiguous", "gov_official", "gov_peer_push", "meet_parents", "gov_subtext", "gov_resource", "industry_transfer", "gov_peer_talk", "teacher_parent", "teacher_say", "sales_refuse", "crush_flaked", "gov_lost_award", "crush_tired", "crush_deep_talk", "crush_tease", "gov_probe_back", "colleague_snide"]
 
     // MARK: v56 场景首选锚词 —— 命中即为最直接回应（数组顺序即优先级）
     private static let sceneAnchor: [String: [String]] = [
@@ -3996,6 +4044,9 @@ enum SmartReply {
         (words:["徙木立信"], meaning:"先兑现一次承诺，建立「跟着做有好处」的确定性预期", src:"有料《最厉害的十个阳谋手段》"),
         (words:["隔岸观火"], meaning:"不介入派系冲突，不传话、不评价", src:"今日头条《三十六计：面对同事拉帮结派你要这么做》"),
         (words:["声东击西"], meaning:"两边拉拢时模糊立场，统一口径说专心做好手头工作", src:"今日头条《三十六计：面对同事拉帮结派你要这么做》"),
+        (words:["远交近攻"], meaning:"先分化团队里立场不坚定的人，再逐个拉拢或施压；破法是私下拉群一律不接，事放明面按流程讲", src:"抖音《要成为比坏人手段还多的好人》2026-07-27"),
+        (words:["杀人诛心"], meaning:"先打掉你在意的东西，再给一点小恩小惠让你感恩；破法是先看清谁在削弱你的资源，再按规则留痕", src:"抖音《要成为比坏人手段还多的好人》2026-07-27"),
+        (words:["分而治之"], meaning:"把人拆到不同岗位或小组，让彼此无法互通消息；破法是保留书面交接，跨组信息走公开渠道", src:"抖音《职场心计·推恩令/二桃杀三士/分而治之》2021-10-19"),
         (words:["走为上计"], meaning:"环境无可救药时，靠积累的业绩转岗或离开，及时止损", src:"今日头条《三十六计：面对同事拉帮结派你要这么做》"),
         (words:["结硬寨，打呆仗"], meaning:"把目标、规则、功夫摆在明面，靠稳定执行形成壁垒", src:"顶端新闻《26个处世阳谋》"),
     ]
@@ -4479,6 +4530,22 @@ enum SmartReply {
               modes:["gsq", "ym"],
               must:["您", "客户"],
               ban:["妈，", "工资", "敬酒"]),
+        Scene(key:"crush_deep_talk", trig:["走心", "深聊", "深一点的话题", "聊什么话题", "没话题", "不知道聊什么", "她不愿意多说", "聊不下去"],
+              modes:["gsq", "ym"],
+              must:[],
+              ban:["妈，", "敬酒", "工资"]),
+        Scene(key:"crush_tease", trig:["撩回去", "调戏", "她说想你了", "她说我们是什么关系", "怎么撩", "暧昧一点", "叫我发语音", "问我们是什么关系", "我们算什么关系", "是什么关系"],
+              modes:["gsq", "ym"],
+              must:[],
+              ban:["妈，", "敬酒", "结婚"]),
+        Scene(key:"gov_probe_back", trig:["套我话", "套你话", "打探我", "问我小王", "问我跟谁走得近", "问我要不要换岗", "问我有什么想法", "问我昨天跟谁吃饭", "对小王怎么看", "对同事怎么看", "这人怎么样", "怎么评价", "评价一下", "为什么还没做完", "怎么还没做完", "为什么没做完", "进度怎么这么慢"],
+              modes:["gsq", "jz"],
+              must:[],
+              ban:["妈，", "辞职信"]),
+        Scene(key:"colleague_snide", trig:["阴阳怪气", "说话难听", "冷嘲热讽", "挤兑我", "说我穿得难看", "指指点点", "当众说我", "背后说我", "对我有意见", "对我不满", "说我不行"],
+              modes:["gsq", "jz", "kc"],
+              must:[],
+              ban:["妈，", "敬酒"]),
         Scene(key:"crush_flaked", trig:["放我鸽子", "放我鸽", "放鸽子", "爽约", "改天吧", "约不出来", "取消见面", "说下次再约", "临时要加班"],
               modes:["gsq", "jj2"],
               must:[],
