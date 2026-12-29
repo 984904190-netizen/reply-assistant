@@ -8,26 +8,40 @@ import AVFoundation
 @MainActor
 struct VoiceChangerView: View {
     private static let initialMode: VoiceChangerMode =
-        VoiceChangerMode(rawValue: SharedStore.voiceMode) ?? .local
+        VoiceChangerMode(rawValue: SharedStore.voiceMode) ?? .pc
 
     @StateObject private var session = VoiceSession()
     @State private var apiKey = SharedStore.elevenKey
     @State private var mode: VoiceChangerMode = VoiceChangerView.initialMode
-    @State private var selectedVoice: VoiceOption =
-        VoiceChangerView.initialMode == .local ? VoiceChanger.localVoices[0] : VoiceChanger.voices[0]
+    @State private var pcHost = SharedStore.voicePCHost
+    @State private var selectedVoice: VoiceOption = VoiceChangerView.voiceFor(VoiceChangerView.initialMode)
     @State private var resultData: Data?
     @State private var processing = false
     @State private var status = ""
     @State private var showSettings = false
     @State private var showTools = false
+    @State private var pcState = ""
+    @State private var testing = false
     @Environment(\.presentationMode) private var presentation
 
     private let ds = DesignSystem.shared
     private let accent = DesignSystem.shared.accent
     private let pink = DesignSystem.shared.pink
 
+    static func voiceFor(_ m: VoiceChangerMode) -> VoiceOption {
+        switch m {
+        case .pc:    return VoiceChanger.pcVoices[0]
+        case .local: return VoiceChanger.localVoices[0]
+        case .ai:    return VoiceChanger.voices[0]
+        }
+    }
+
     private var availableVoices: [VoiceOption] {
-        mode == .local ? VoiceChanger.localVoices : VoiceChanger.voices
+        switch mode {
+        case .pc:    return VoiceChanger.pcVoices
+        case .local: return VoiceChanger.localVoices
+        case .ai:    return VoiceChanger.voices
+        }
     }
 
     var body: some View {
@@ -45,13 +59,32 @@ struct VoiceChangerView: View {
                         .pickerStyle(.segmented)
                         .onChange(of: mode) { newMode in
                             SharedStore.voiceMode = newMode.rawValue
-                            selectedVoice = newMode == .local
-                                ? VoiceChanger.localVoices[0]
-                                : VoiceChanger.voices[0]
+                            selectedVoice = Self.voiceFor(newMode)
                             resultData = nil
                             status = ""
                             session.stopPlayback()
                         }
+                    }
+
+                    // 电脑连接状态（只在「连电脑」模式显示）
+                    if mode == .pc {
+                        HStack(spacing: 10) {
+                            Image(systemName: pcState.hasPrefix("✅") ? "wifi" : "wifi.exclamationmark")
+                                .foregroundColor(pcState.hasPrefix("✅") ? .green : .orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("电脑：\(pcHost)")
+                                    .font(.footnote).fontWeight(.semibold)
+                                Text(pcState.isEmpty ? "还没测过" : pcState)
+                                    .font(.caption2).foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Button(testing ? "测试中…" : "测试连接") { testPC() }
+                                .font(.footnote)
+                                .disabled(testing)
+                        }
+                        .padding(12)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
 
                     // 免注册工具箱入口
@@ -79,11 +112,9 @@ struct VoiceChangerView: View {
 
                     // 说明卡
                     VStack(spacing: 6) {
-                        Text(mode == .local ? "🎙️ 本地免费变声" : "🎙️ 真人级 AI 变声")
+                        Text(modeTitle)
                             .font(.title3).fontWeight(.bold)
-                        Text(mode == .local
-                             ? "不注册、不要 Key、不联网、完全免费。录一段话换个声音说，本地处理，音频不上传。"
-                             : "保留你原本的语气、情绪和节奏，只换音色。不是机器人念稿，需联网和 Key。")
+                        Text(modeDesc)
                             .font(.caption).foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                     }
@@ -94,7 +125,7 @@ struct VoiceChangerView: View {
                         HStack {
                             Text("选择目标音色").font(.headline)
                             Spacer()
-                            Text(mode == .local ? "导出 WAV" : "导出 MP3")
+                            Text(mode == .ai ? "导出 MP3" : "导出 WAV")
                                 .font(.caption2).foregroundColor(.secondary)
                         }
                         ForEach(["男 → 女", "女 → 男"], id: \.self) { dir in
@@ -194,7 +225,7 @@ struct VoiceChangerView: View {
                             if processing {
                                 ProgressView().progressViewStyle(.circular)
                             }
-                            Text(processing ? "变声中…" : (mode == .local ? "✨ 本地免费变声" : "✨ AI 变声"))
+                            Text(processing ? "变声中…" : modeButtonTitle)
                                 .font(.headline)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
@@ -264,7 +295,11 @@ struct VoiceChangerView: View {
 
                     // 模式说明
                     VStack(spacing: 4) {
-                        if mode == .local {
+                        if mode == .pc {
+                            Text("🖥 走的是电脑上那套调好参数的引擎（WSOLA 变调 + 共振峰滤波）")
+                            Text("手机录音 → 发到电脑变声 → 回传男声。电脑要开着服务、同一 WiFi。")
+                            Text("当前电脑：\(pcHost)，点右上角 ⚙️ 可改地址、测连接")
+                        } else if mode == .local {
                             Text("✅ 完全本机处理，不上传、不注册、不花钱")
                             Text("本地模式是变调 + 音色补偿，效果自然度和 AI 模式有差距")
                         } else {
@@ -287,13 +322,54 @@ struct VoiceChangerView: View {
                 }
             }
             .sheet(isPresented: $showSettings) {
-                VoiceKeySettings(apiKey: $apiKey, mode: $mode)
+                VoiceKeySettings(apiKey: $apiKey, mode: $mode, pcHost: $pcHost)
             }
             .sheet(isPresented: $showTools) {
                 VoiceToolsView()
             }
         }
         .navigationViewStyle(.stack)
+    }
+
+    private var modeTitle: String {
+        switch mode {
+        case .pc:    return "🖥 连电脑变声"
+        case .local: return "🎙️ 本地免费变声"
+        case .ai:    return "🎙️ 真人级 AI 变声"
+        }
+    }
+
+    private var modeDesc: String {
+        switch mode {
+        case .pc:
+            return "用电脑上那台已经调好的变声引擎：录音从手机发过去，男声传回来。音色比本机变调自然一档，不花钱。"
+        case .local:
+            return "不注册、不要 Key、不联网、完全免费。录一段话换个声音说，本地处理，音频不上传。"
+        case .ai:
+            return "保留你原本的语气、情绪和节奏，只换音色。不是机器人念稿，需联网和 Key。"
+        }
+    }
+
+    private var modeButtonTitle: String {
+        switch mode {
+        case .pc:    return "🖥 发去电脑变声"
+        case .local: return "✨ 本地免费变声"
+        case .ai:    return "✨ AI 变声"
+        }
+    }
+
+    private func testPC() {
+        SharedStore.voicePCHost = pcHost
+        testing = true
+        pcState = ""
+        let host = pcHost
+        Task {
+            let (ok, msg) = await VoiceChanger.pingPC(base: host)
+            await MainActor.run {
+                pcState = (ok ? "✅ " : "❌ ") + msg
+                testing = false
+            }
+        }
     }
 
     private var levelRatio: CGFloat {
@@ -324,9 +400,19 @@ struct VoiceChangerView: View {
         Task {
             do {
                 let output: Data
-                if currentMode == .local {
+                switch currentMode {
+                case .pc:
+                    let preset = currentVoice.id.hasPrefix("pc_")
+                        ? String(currentVoice.id.dropFirst(3))
+                        : "nature"
+                    output = try await VoiceChanger.convertPC(
+                        base: SharedStore.voicePCHost,
+                        preset: preset,
+                        wav: wav
+                    )
+                case .local:
                     output = try await VoiceChanger.convertLocal(voice: currentVoice, wav: wav)
-                } else {
+                case .ai:
                     output = try await VoiceChanger.convert(
                         apiKey: SharedStore.elevenKey,
                         voice: currentVoice,
@@ -336,9 +422,15 @@ struct VoiceChangerView: View {
                 await MainActor.run {
                     resultData = output
                     processing = false
-                    status = currentMode == .local
-                        ? "已用本地免费「\(currentVoice.name)」完成变声，未联网"
-                        : "已用 AI「\(currentVoice.name)」完成变声"
+                    switch currentMode {
+                    case .pc:
+                        status = "已在电脑上完成变声（\(currentVoice.name)），音频已回到手机"
+                        pcState = "✅ 已连上电脑"
+                    case .local:
+                        status = "已用本地免费「\(currentVoice.name)」完成变声，未联网"
+                    case .ai:
+                        status = "已用 AI「\(currentVoice.name)」完成变声"
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -351,7 +443,7 @@ struct VoiceChangerView: View {
 
     /// 导出/分享：本地模式为 WAV，AI 模式为 MP3
     private func shareAudio(_ data: Data) {
-        let ext = mode == .local ? "wav" : "mp3"
+        let ext = mode == .ai ? "mp3" : "wav"
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("变声_\(selectedVoice.name)_\(Int(Date().timeIntervalSince1970)).\(ext)")
         do {
@@ -382,15 +474,43 @@ struct VoiceChangerView: View {
     }
 }
 
-/// 变声专用的 Key 设置（仅 AI 模式需要）
+/// 变声专用设置：电脑地址（连电脑模式）+ ElevenLabs Key（AI 模式）
 struct VoiceKeySettings: View {
     @Binding var apiKey: String
     @Binding var mode: VoiceChangerMode
+    @Binding var pcHost: String
     @Environment(\.presentationMode) private var presentation
+    @State private var testMsg = ""
+    @State private var testing = false
 
     var body: some View {
         NavigationView {
             Form {
+                Section(header: Text("电脑变声服务地址（连电脑模式用）")) {
+                    TextField("192.168.1.37:8765", text: $pcHost)
+                        .keyboardType(.URL)
+                        .autocapitalization(.none)
+                        .disableAutocorrection(true)
+                    Button(testing ? "测试中…" : "测试连接") {
+                        testing = true
+                        testMsg = ""
+                        let h = pcHost
+                        Task {
+                            let (ok, msg) = await VoiceChanger.pingPC(base: h)
+                            await MainActor.run {
+                                testMsg = (ok ? "✅ " : "❌ ") + msg
+                                testing = false
+                            }
+                        }
+                    }
+                    .disabled(testing)
+                    if !testMsg.isEmpty {
+                        Text(testMsg).font(.caption)
+                    }
+                    Text("电脑上双击「启动手机变声服务.bat」，窗口里会打印这串地址；手机和电脑连同一个 WiFi 才能用。这个地址只存本机。")
+                        .font(.caption).foregroundColor(.secondary)
+                }
+
                 Section(header: Text("ElevenLabs API Key（高质量 AI 模式用）")) {
                     SecureField("粘贴 Key", text: $apiKey)
                         .autocapitalization(.none).disableAutocorrection(true)
@@ -398,7 +518,13 @@ struct VoiceKeySettings: View {
                         .font(.caption).foregroundColor(.secondary)
                 }
                 Section {
-                    Button("切到本地免费模式（不需要 Key）") {
+                    Button("用电脑变声（音色最好，不花钱）") {
+                        mode = .pc
+                        SharedStore.voiceMode = VoiceChangerMode.pc.rawValue
+                        SharedStore.voicePCHost = pcHost
+                        presentation.wrappedValue.dismiss()
+                    }
+                    Button("切到本地免费模式（电脑没开时用）") {
                         mode = .local
                         SharedStore.voiceMode = VoiceChangerMode.local.rawValue
                         presentation.wrappedValue.dismiss()
@@ -412,6 +538,7 @@ struct VoiceKeySettings: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("保存") {
                         SharedStore.elevenKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+                        SharedStore.voicePCHost = pcHost
                         presentation.wrappedValue.dismiss()
                     }
                     .fontWeight(.bold)

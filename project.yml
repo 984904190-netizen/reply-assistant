@@ -41,6 +41,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSMicrophoneUsageDescription: "用于录制你的声音进行变声（本机免费模式或高质量 AI 模式），录音仅在你主动发起时采集，变声后音频可自行导出"
+        NSLocalNetworkUsageDescription: "用于连接同一 WiFi 下你电脑上的变声服务：录音发到电脑处理，男声传回手机。只访问你自己的电脑，不上传公网。"
     # 自签兼容：不声明 App Group entitlement（避免证书不匹配导致键盘扩展被系统杀掉）
 
   # 键盘扩展：微信内直接生成/插入回复

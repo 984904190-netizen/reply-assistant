@@ -4,11 +4,18 @@ import AVFoundation
 // MARK: - 双模式
 
 enum VoiceChangerMode: String, CaseIterable, Identifiable {
+    case pc = "pc"
     case local = "local"
     case ai = "ai"
 
     var id: String { rawValue }
-    var title: String { self == .local ? "本地免费" : "高质量 AI" }
+    var title: String {
+        switch self {
+        case .pc:    return "连电脑"
+        case .local: return "本机"
+        case .ai:    return "AI"
+        }
+    }
 }
 
 // MARK: - 目标音色
@@ -34,6 +41,7 @@ enum VoiceChangerError: LocalizedError {
     case http(Int, String)
     case emptyAudio
     case localProcess(String)
+    case pcOffline(String)
 
     var errorDescription: String? {
         switch self {
@@ -41,6 +49,8 @@ enum VoiceChangerError: LocalizedError {
             return "未配置 ElevenLabs API Key。请切到「本地免费」模式，或点 ⚙️ 填写 Key"
         case .noRecording:
             return "请先录音"
+        case .pcOffline(let host):
+            return "连不上电脑（\(host)）。三件事检查：①电脑上双击了「启动手机变声服务.bat」；②手机和电脑连的是同一个 WiFi；③电脑防火墙弹窗点了允许。"
         case .http(let code, let msg):
             switch code {
             case 401: return "API Key 无效（401），请检查 ElevenLabs Key"
@@ -75,6 +85,80 @@ enum VoiceChanger {
         VoiceOption(id: "local_male_young",    name: "青年男声", emoji: "👦", direction: "女→男",
                     pitch: -280, low: 3,  mid: 1,  presence: 0,  air: -3, isLocal: true)
     ]
+
+    /// 连电脑模式：把录音发到同 WiFi 电脑上那个已经调好参数的变声引擎，
+    /// 走的是和电脑版一模一样的 WSOLA+共振峰滤波链路，音色比本机「变调」自然一档。
+    /// id 里的后缀就是电脑端预设名（nature/deep/clear）。
+    static let pcVoices: [VoiceOption] = [
+        VoiceOption(id: "pc_nature", name: "男声·自然", emoji: "🎧", direction: "女 → 男"),
+        VoiceOption(id: "pc_deep",   name: "男声·低沉", emoji: "🧔", direction: "女 → 男"),
+        VoiceOption(id: "pc_clear",  name: "男声·清亮", emoji: "👨", direction: "女 → 男")
+    ]
+
+    // MARK: 连电脑变声（局域网）
+    /// 电脑那边 `变声服务.py` 提供 POST /convert?preset=xxx，返回 48k 单声道 wav。
+    static func convertPC(base: String, preset: String, wav: Data) async throws -> Data {
+        guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
+        let host = normalizeHost(base)
+        guard let url = URL(string: "http://\(host)/convert?preset=\(preset)") else {
+            throw VoiceChangerError.http(0, "电脑地址格式不对，例：192.168.1.37:8765")
+        }
+
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 180
+        req.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        req.httpBody = wav
+
+        do {
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            guard code == 200 else {
+                let msg = String(data: data, encoding: .utf8) ?? "未知错误"
+                throw VoiceChangerError.http(code, msg)
+            }
+            guard !data.isEmpty else { throw VoiceChangerError.emptyAudio }
+            return data
+        } catch let e as VoiceChangerError {
+            throw e
+        } catch {
+            throw VoiceChangerError.pcOffline(host)
+        }
+    }
+
+    /// 健康检查：手机点「测试连接」时用，返回是否连通 + 电脑局域网地址
+    static func pingPC(base: String) async -> (Bool, String) {
+        let host = normalizeHost(base)
+        guard let url = URL(string: "http://\(host)/health") else { return (false, "地址格式不对") }
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 6
+        do {
+            let (data, resp) = try await URLSession.shared.data(for: req)
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            guard code == 200 else { return (false, "电脑返回 \(code)") }
+            if let any = try? JSONSerialization.jsonObject(with: data),
+               let obj = any as? [String: Any],
+               let ip = obj["host"] as? String {
+                return (true, "已连上电脑 \(ip)")
+            }
+            return (true, "已连上电脑")
+        } catch {
+            return (false, "连不上 \(host)")
+        }
+    }
+
+    /// 允许用户填 "192.168.1.37"、":8765"、带 http:// 前缀等写法
+    static func normalizeHost(_ raw: String) -> String {
+        var s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        for p in ["http://", "https://"] where s.lowercased().hasPrefix(p) {
+            s = String(s.dropFirst(p.count))
+        }
+        if s.hasSuffix("/") { s = String(s.dropLast()) }
+        if s.isEmpty { s = SharedStore.voicePCHost }
+        if !s.contains(":") { s += ":8765" }
+        return s
+    }
+
 
     /// ElevenLabs 官方预置音色（AI 模式，免费账户可用）
     static let voices: [VoiceOption] = [

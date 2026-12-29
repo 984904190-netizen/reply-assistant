@@ -186,10 +186,16 @@ enum SharedStore {
         set { d.set(newValue, forKey: "eleven_key") }
     }
 
-    /// 变声模式：local = 本机免费免注册；ai = ElevenLabs 真人声优级
+    /// 变声模式：pc = 连同一 WiFi 的电脑（音色最好）；local = 本机免费免注册；ai = ElevenLabs
     static var voiceMode: String {
         get { d.string(forKey: "voice_mode") ?? "local" }
         set { d.set(newValue, forKey: "voice_mode") }
+    }
+
+    /// 电脑变声服务的局域网地址（IP:端口），服务端默认监听 8765
+    static var voicePCHost: String {
+        get { d.string(forKey: "voice_pc_host") ?? "192.168.1.37:8765" }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "voice_pc_host") }
     }
     static var stage: String {
         get { d.string(forKey: "stage") ?? "暧昧期" }
