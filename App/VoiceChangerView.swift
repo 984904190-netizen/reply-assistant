@@ -23,6 +23,8 @@ struct VoiceChangerView: View {
     @State private var showTools = false
     @State private var pcState = ""
     @State private var testing = false
+    @State private var selfTestText = ""
+    @State private var selfTestRunning = false
     @Environment(\.presentationMode) private var presentation
 
     private let ds = DesignSystem.shared
@@ -303,6 +305,32 @@ struct VoiceChangerView: View {
                     .font(.caption2).foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.bottom, 20)
+
+                    // 音质自检：不听声也能确认算法在这台手机上真跑对了
+                    if mode == .local {
+                        VStack(spacing: 8) {
+                            Button {
+                                runSelfTest()
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "waveform.path.ecg")
+                                    Text(selfTestRunning ? "自检中…" : "音质自检（量基频）")
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 42)
+                                .background(Color(.systemBackground))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(selfTestRunning)
+
+                            if !selfTestText.isEmpty {
+                                Text(selfTestText)
+                                    .font(.caption2).foregroundColor(.secondary)
+                                    .multilineTextAlignment(.center)
+                            }
+                        }
+                        .padding(.bottom, 24)
+                    }
                 }
                 .padding(.horizontal, 16)
             }
@@ -348,6 +376,18 @@ struct VoiceChangerView: View {
         case .pc:    return "🖥 发去电脑变声"
         case .local: return "✨ 本地免费变声"
         case .ai:    return "✨ AI 变声"
+        }
+    }
+
+    private func runSelfTest() {
+        selfTestRunning = true
+        selfTestText = ""
+        Task {
+            let r = await Task.detached(priority: .userInitiated) { VoiceDSP.selfTest() }.value
+            await MainActor.run {
+                selfTestText = (r.ok ? "✅ " : "⚠️ ") + r.text
+                selfTestRunning = false
+            }
         }
     }
 

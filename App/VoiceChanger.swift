@@ -79,11 +79,11 @@ enum VoiceChanger {
         VoiceOption(id: "local_female_bright", name: "甜美女声", emoji: "👧", direction: "男→女",
                     pitch: 680,  low: -8, mid: -3, presence: 7, air: 9,  isLocal: true),
         VoiceOption(id: "local_male_deep",     name: "低沉男声", emoji: "🧔", direction: "女→男",
-                    pitch: -520, low: 6,  mid: 2,  presence: -3, air: -6, isLocal: true),
+                    pitch: -750, low: 6,  mid: 2,  presence: -4.5, air: -6, isLocal: true),
         VoiceOption(id: "local_male_warm",     name: "磁性男声", emoji: "👨", direction: "女→男",
-                    pitch: -380, low: 5,  mid: 1,  presence: -2, air: -5, isLocal: true),
+                    pitch: -550, low: 4,  mid: 1,  presence: -3,   air: -5, isLocal: true),
         VoiceOption(id: "local_male_young",    name: "青年男声", emoji: "👦", direction: "女→男",
-                    pitch: -280, low: 3,  mid: 1,  presence: 0,  air: -3, isLocal: true)
+                    pitch: -400, low: 2,  mid: 1,  presence: -1.5, air: -3, isLocal: true)
     ]
 
     /// 连电脑模式：把录音发到同 WiFi 电脑上那个已经调好参数的变声引擎，
@@ -180,9 +180,47 @@ enum VoiceChanger {
     ]
 
     // MARK: 本地免费变声
-    /// 使用 AVAudioEngine：AudioUnitTimePitch 调整音高，AVAudioUnitEQ 做共振峰/明暗补偿。
-    /// 全程在本机完成，不需要 API Key，不上传音频。
+    /// 女→男：走移植过来的 VoiceDSP（WSOLA 变调 + 男性声道滤波，和电脑版同一套参数），
+    ///       这是自然度最高的一条，句尾和气声不会打嗝。
+    /// 男→女：系统 AudioUnitTimePitch + EQ（上采样方向 WSOLA 会有尾巴，交给系统更稳）。
     static func convertLocal(voice: VoiceOption, wav: Data) async throws -> Data {
+        guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
+
+        if voice.pitch < 0 {
+            let task = Task.detached(priority: .userInitiated) { () -> Data in
+                let fm = FileManager.default
+                let inURL = fm.temporaryDirectory.appendingPathComponent("vd_in_\(UUID().uuidString).wav")
+                let outURL = fm.temporaryDirectory.appendingPathComponent("vd_out_\(UUID().uuidString).wav")
+                defer {
+                    try? fm.removeItem(at: inURL)
+                    try? fm.removeItem(at: outURL)
+                }
+                try wav.write(to: inURL)
+                var p = VoiceDSP.Params()
+                p.semi = voice.pitch / 100          // 音分 → 半音
+                p.thick = voice.low
+                p.bright = voice.presence
+                p.lowpass = 8500
+                p.gateDB = -58
+                p.comp = 0.55
+                p.gain = 1.0
+                try VoiceDSP.convertFile(input: inURL, output: outURL, p: p)
+                return try Data(contentsOf: outURL)
+            }
+            do {
+                return try await task.value
+            } catch let e as VoiceChangerError {
+                throw e
+            } catch {
+                throw VoiceChangerError.localProcess(error.localizedDescription)
+            }
+        }
+
+        return try await convertLocalLegacy(voice: voice, wav: wav)
+    }
+
+    /// 系统变调单元那条老路（男→女仍用它）
+    static func convertLocalLegacy(voice: VoiceOption, wav: Data) async throws -> Data {
         guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
 
         let task = Task.detached(priority: .userInitiated) {
@@ -373,9 +411,10 @@ final class VoiceSession: ObservableObject {
             .appendingPathComponent("voice_\(Int(Date().timeIntervalSince1970)).wav")
         recordURL = url
 
+        // 48 kHz：16k 会把 8 kHz 以上的气声、齿音全砍掉，变完就发闷、有塑料味
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatLinearPCM,
-            AVSampleRateKey: 16000,
+            AVSampleRateKey: 48000,
             AVNumberOfChannelsKey: 1,
             AVLinearPCMBitDepthKey: 16,
             AVLinearPCMIsFloatKey: false,
