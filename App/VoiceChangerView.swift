@@ -26,6 +26,9 @@ struct VoiceChangerView: View {
     @State private var selfTestText = ""
     @State private var selfTestRunning = false
     @State private var showTextVoice = false
+    @State private var showTextMale = false
+    @State private var showTextActor = false
+    @State private var showVolcanoVoice = false
     @Environment(\.presentationMode) private var presentation
 
     private let ds = DesignSystem.shared
@@ -62,32 +65,37 @@ struct VoiceChangerView: View {
                         }
                     }
 
-                    // 文字转语音（打字 → 男声，不用录音；最干净的一条路）
+                    // 三张模式卡片：文字转男声 / 文字转声优男声 / 录音变男声
                     Button {
-                        showTextVoice = true
+                        showTextMale = true
                     } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "text.bubble.fill")
-                                .font(.title3)
-                                .foregroundColor(accent)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("文字转语音 · 男声 / 声优男声")
-                                    .font(.subheadline).fontWeight(.semibold)
-                                Text("打一段字，直接念成男声；不用录音、不用变声，最像真人")
-                                    .font(.caption2).foregroundColor(.secondary)
-                                    .multilineTextAlignment(.leading)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption).foregroundColor(.secondary)
-                        }
-                        .padding(14)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(.systemBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        modeCard(icon: "text.bubble.fill", tint: accent,
+                                 title: "文字转男声",
+                                 detail: "打一段字，直接念成稳重男声；不用录音、不用变声，最像真人")
                     }
                     .buttonStyle(.plain)
-                    .sheet(isPresented: $showTextVoice) { TextVoiceView() }
+                    .sheet(isPresented: $showTextMale) { TextVoiceView(initialStyle: .male) }
+
+                    Button {
+                        showTextActor = true
+                    } label: {
+                        modeCard(icon: "theatermasks.fill", tint: pink,
+                                 title: "文字转声优男声",
+                                 detail: "同样的字，换成年轻、情绪更足的声优男声；可调语速")
+                    }
+                    .buttonStyle(.plain)
+                    .sheet(isPresented: $showTextActor) { TextVoiceView(initialStyle: .actor) }
+
+                    // 火山换声（独立页面）：你自己的录音 → 目标男声，保留语气
+                    Button {
+                        showVolcanoVoice = true
+                    } label: {
+                        modeCard(icon: "waveform.badge.mic", tint: accent,
+                                 title: "录音变男声 · 火山换声",
+                                 detail: "内容和语气还是你，只换音色；比本机变调干净，需火山凭据")
+                    }
+                    .buttonStyle(.plain)
+                    .sheet(isPresented: $showVolcanoVoice) { VolcanoVoiceView() }
 
                     // AI 档缺 Key 时的落地引导（注册 → 建 Key → 粘贴，三步）
                     if mode == .ai && SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -426,6 +434,30 @@ struct VoiceChangerView: View {
         .navigationViewStyle(.stack)
     }
 
+    private func modeCard(icon: String, tint: Color, title: String, detail: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.title3)
+                .foregroundColor(tint)
+                .frame(width: 26)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline).fontWeight(.semibold)
+                Text(detail)
+                    .font(.caption2).foregroundColor(.secondary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption).foregroundColor(.secondary)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.systemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
     private var modeTitle: String {
         switch mode {
         case .pc:    return "🖥 连电脑变声"
@@ -674,3 +706,4 @@ struct VoiceKeySettings: View {
         .navigationViewStyle(.stack)
     }
 }
+

@@ -17,6 +17,10 @@ struct TextVoiceView: View {
     @Environment(\.presentationMode) private var presentation
     @State private var text = ""
     @State private var style: Style = .male
+
+    init(initialStyle: Style = .male) {
+        _style = State(initialValue: initialStyle)
+    }
     @State private var speed: Double = 1.0
     @State private var appid = SharedStore.volcanoAppID
     @State private var token = SharedStore.volcanoToken

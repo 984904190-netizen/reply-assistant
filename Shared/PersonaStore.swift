@@ -233,6 +233,24 @@ enum SharedStore {
         set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "tts_actor_voice") }
     }
 
+    /// 音色转换（变声）用的 Cluster，一般填 volcano_vc
+    static var volcanoVCCluster: String {
+        get {
+            let v = d.string(forKey: "volcano_vc_cluster") ?? ""
+            return v.isEmpty ? "volcano_vc" : v
+        }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "volcano_vc_cluster") }
+    }
+
+    /// 音色转换的目标音色（VC_ 开头，火山音色列表里的 ID）
+    static var volcanoVCVoice: String {
+        get {
+            let v = d.string(forKey: "volcano_vc_voice") ?? ""
+            return v.isEmpty ? "VC_BV006_streaming" : v
+        }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "volcano_vc_voice") }
+    }
+
     /// 电脑变声服务的局域网地址（IP:端口），服务端默认监听 8765
     static var voicePCHost: String {
         get { d.string(forKey: "voice_pc_host") ?? "192.168.1.37:8765" }

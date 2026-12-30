@@ -180,6 +180,16 @@ enum VoiceChanger {
 
 
     /// ElevenLabs 官方预置音色（AI 模式，免费账户可用）
+    // MARK: 火山音色转换（把真人录音换成目标男声，保留语气）
+    static let volcanoVoices: [VoiceOption] = [
+        VoiceOption(id: "VC_BV006_streaming", name: "磁性男声", emoji: "🧔", direction: "女→男"),
+        VoiceOption(id: "VC_BV102_streaming", name: "儒雅青年", emoji: "👨", direction: "女→男"),
+        VoiceOption(id: "VC_BV123_streaming", name: "阳光青年", emoji: "👦", direction: "女→男"),
+        VoiceOption(id: "VC_BV004_streaming", name: "开朗青年", emoji: "🙂", direction: "女→男"),
+        VoiceOption(id: "VC_BV411_streaming", name: "解说小帅", emoji: "🎬", direction: "女→男"),
+        VoiceOption(id: "VC_BV222_streaming", name: "北京小伙儿", emoji: "🧢", direction: "女→男")
+    ]
+
     static let voices: [VoiceOption] = [
         VoiceOption(id: "EXAVITQu4vr4xnSDxMaL", name: "温柔女声", emoji: "👩", direction: "男→女"),
         VoiceOption(id: "21m00Tcm4TlvDq8ikWAM", name: "自然女声", emoji: "👧", direction: "男→女"),
