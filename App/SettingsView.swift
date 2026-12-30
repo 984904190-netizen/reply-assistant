@@ -82,8 +82,8 @@ struct SettingsView: View {
                         .font(.caption2).foregroundColor(.orange)
                 }
 
-                Section(header: Text("🎙️ 变声（双模式）")) {
-                    Text("主 App 右上角点 🎙️ 进入变声棚，录一段话 → 选音色 → 变声 → 导出分享。\n\n• 本地免费：默认模式，免注册、免 Key、不联网、完全免费；音频只在本机处理，导出 WAV。\n• 高质量 AI：ElevenLabs 真人声优级效果，保留语气情绪，需联网和 Key，导出 MP3。Key 在变声页右上角 ⚙️ 单独配置。\n• 变声页点「更多免注册变声工具」可打开工具箱，里面收录了网页版和电脑本机工具。")
+                Section(header: Text("🎙️ 变声（本机一键女变男）")) {
+                    Text("主 App 右上角点 🎙️ 进入变声棚，录一段话 → 点「女变男声 · 一键直出」或「本地免费变声」→ 导出分享。\n\n• 本机免费：默认模式，内置「女变男声」按 101 Hz 男声模板一步到位，免注册、免 Key、不联网、完全免费；音频只在本机处理，导出 WAV。\n• 高质量 AI：ElevenLabs 真人声优级效果，保留语气情绪，需联网和 Key，导出 MP3。Key 在变声页右上角 ⚙️ 单独配置。\n• 想要更接近真人的男声，用变声页「录音变男声 · 模板复刻」；变声页点「更多免注册变声工具」可打开工具箱，里面收录了网页版和电脑本机工具。")
                         .font(.footnote).foregroundColor(.secondary)
                 }
 

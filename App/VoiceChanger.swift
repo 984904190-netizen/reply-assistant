@@ -74,6 +74,10 @@ enum VoiceChanger {
     /// 本地免费音色：不联网、不注册、不花钱；变调 + EQ 共振峰补偿。
     /// 效果比 AI 模式略有处理感，但完全免费且隐私不出本机。
     static let localVoices: [VoiceOption] = [
+        /// 一键女变男：对齐 101 Hz 男声模板（用户原声 184 Hz → -10 半音 ≈ 103 Hz），
+        /// 本机DSP免联网免Key，录完直接点就能出男声。
+        VoiceOption(id: "local_male_direct",   name: "女变男声", emoji: "🧔", direction: "女→男",
+                    pitch: -1000, low: 6.0, mid: 2.0, presence: -2.5, air: -2.5, isLocal: true),
         VoiceOption(id: "local_female_warm",   name: "温柔女声", emoji: "👩", direction: "男→女",
                     pitch: 520,  low: -7, mid: -2, presence: 5, air: 8,  isLocal: true),
         VoiceOption(id: "local_female_bright", name: "甜美女声", emoji: "👧", direction: "男→女",
@@ -90,6 +94,7 @@ enum VoiceChanger {
     /// 走的是和电脑版一模一样的 WSOLA+共振峰滤波链路，音色比本机「变调」自然一档。
     /// id 里的后缀就是电脑端预设名（nature/deep/clear）。
     static let pcVoices: [VoiceOption] = [
+        VoiceOption(id: "pc_direct", name: "女变男声·直达", emoji: "🧔", direction: "女→男"),
         VoiceOption(id: "pc_nature", name: "男声·自然", emoji: "🎧", direction: "女→男"),
         VoiceOption(id: "pc_deep",   name: "男声·低沉", emoji: "🧔", direction: "女→男"),
         VoiceOption(id: "pc_clear",  name: "男声·清亮", emoji: "👨", direction: "女→男")
