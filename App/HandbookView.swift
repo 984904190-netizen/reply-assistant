@@ -34,6 +34,7 @@ struct HandbookView: View {
 
     @State private var formulas: [Formula] = []
     @State private var scenes: [Scene] = []
+    @State private var rules: [String] = []
     @State private var copied = ""
     @State private var keyword = ""
 
@@ -84,6 +85,14 @@ struct HandbookView: View {
                 Section {
                     Text("技巧是读通这几本书的章节主题后提炼成的公式；回话是按场景分寸写的口语，能原样发出去。书上原文没有免费全文，这里不做摘抄冒充。")
                         .font(.caption2).foregroundColor(.secondary)
+                }
+                if !rules.isEmpty {
+                    Section(header: Text("写回话的规矩（自己写也照这个来）")) {
+                        ForEach(rules, id: \.self) { r in
+                            Text(r).font(.caption).foregroundColor(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
             }
             .searchable(text: $keyword, prompt: "搜场景或句子里的话")
@@ -172,6 +181,11 @@ struct HandbookView: View {
                 let note = (f["例子"] as? String) ?? (f["适用"] as? String) ?? ""
                 return Formula(name: name, steps: steps, note: note)
             }
+        }
+
+        if let meta = root["meta"] as? [String: Any],
+           let rs = meta["去AI味规则"] as? [String] {
+            rules = rs
         }
 
         if let ss = root["scenes"] as? [[String: Any]] {
