@@ -12,6 +12,7 @@ struct ContentView: View {
     @State private var generating = false
     @State private var showSettings = false
     @State private var showQuoteLibrary = false
+    @State private var showHandbook = false
     @State private var showVoiceChanger = false
     @State private var showKeyboardHelp = false
     @State private var showingResults = false
@@ -41,6 +42,7 @@ struct ContentView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     HStack(spacing: 10) {
                         toolbarIcon("📚") { showQuoteLibrary = true }
+                        toolbarIcon("📖") { showHandbook = true }
                         toolbarIcon("⌨️") { showKeyboardHelp = true }
                         toolbarIcon("🎙️") { showVoiceChanger = true }
                         toolbarIcon("⚙️") { showSettings = true }
@@ -49,6 +51,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showQuoteLibrary) { QuoteLibraryView() }
+            .sheet(isPresented: $showHandbook) { HandbookView() }
             .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
             .alert("键盘启用检测", isPresented: $showKeyboardHelp) {
                 Button("去系统设置添加") {
