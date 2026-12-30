@@ -75,10 +75,12 @@ enum VoiceChanger {
     /// 本地免费音色：不联网、不注册、不花钱；变调 + EQ 共振峰补偿。
     /// 效果比 AI 模式略有处理感，但完全免费且隐私不出本机。
     static let localVoices: [VoiceOption] = [
-        /// 磁性低音（视频同款声线）：对齐参考视频原声段实测 F0≈83Hz / 频谱重心≈1223Hz，
-        /// 用户原声 -13 半音 + 低频厚度 +9dB + 削亮 -6.5dB + 6.3kHz 低通，贴近低沉磁性青年男声。
+        /// 磁性低音（视频同款声线）：按用户真实录音 F0≈220Hz / 重心≈2840Hz 定标，
+        /// 降到参考视频王一博原声段 F0≈83Hz / 重心≈1223Hz：
+        /// -17 半音 + 150Hz 低频 +5dB + 1.5kHz +4dB + 2.8kHz +5dB + 9kHz 低通。
+        /// 走系统 AVAudioUnitTimePitch 原生引擎，不用手写 WSOLA，避免大降调金属噪音。
         VoiceOption(id: "local_male_magnetic", name: "磁性低音", emoji: "🎩", direction: "女→男",
-                    pitch: -1300, low: 9.0, mid: 2.0, presence: -6.5, air: -4.0, lowpass: 6300, isLocal: true),
+                    pitch: -1700, low: 5.0, mid: 4.0, presence: 5.0, air: 2.0, lowpass: 9000, isLocal: true),
         /// 一键女变男：对齐 101 Hz 男声模板（用户原声 184 Hz → -10 半音 ≈ 103 Hz），
         /// 本机DSP免联网免Key，录完直接点就能出男声。
         VoiceOption(id: "local_male_direct",   name: "女变男声", emoji: "🧔", direction: "女→男",
@@ -211,46 +213,15 @@ enum VoiceChanger {
     ]
 
     // MARK: 本地免费变声
-    /// 女→男：走移植过来的 VoiceDSP（WSOLA 变调 + 男性声道滤波，和电脑版同一套参数），
-    ///       这是自然度最高的一条，句尾和气声不会打嗝。
-    /// 男→女：系统 AudioUnitTimePitch + EQ（上采样方向 WSOLA 会有尾巴，交给系统更稳）。
+    /// 全部走系统 AVAudioUnitTimePitch + AVAudioUnitEQ 原生引擎。
+    /// 手写 WSOLA 在 -10 半音以下会出现严重相位叠加伪影（相邻帧相关转负、频谱平坦度翻 20 倍），
+    /// 听感就是金属电音噪音；系统原生引擎在大降调下相位连续，干净得多。
     static func convertLocal(voice: VoiceOption, wav: Data) async throws -> Data {
         guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
-
-        if voice.pitch < 0 {
-            let task = Task.detached(priority: .userInitiated) { () -> Data in
-                let fm = FileManager.default
-                let inURL = fm.temporaryDirectory.appendingPathComponent("vd_in_\(UUID().uuidString).wav")
-                let outURL = fm.temporaryDirectory.appendingPathComponent("vd_out_\(UUID().uuidString).wav")
-                defer {
-                    try? fm.removeItem(at: inURL)
-                    try? fm.removeItem(at: outURL)
-                }
-                try wav.write(to: inURL)
-                var p = VoiceDSP.Params()
-                p.semi = voice.pitch / 100          // 音分 → 半音
-                p.thick = voice.low
-                p.bright = voice.presence
-                p.lowpass = voice.lowpass
-                p.gateDB = -58
-                p.comp = 0.55
-                p.gain = 1.0
-                try VoiceDSP.convertFile(input: inURL, output: outURL, p: p)
-                return try Data(contentsOf: outURL)
-            }
-            do {
-                return try await task.value
-            } catch let e as VoiceChangerError {
-                throw e
-            } catch {
-                throw VoiceChangerError.localProcess(error.localizedDescription)
-            }
-        }
-
         return try await convertLocalLegacy(voice: voice, wav: wav)
     }
 
-    /// 系统变调单元那条老路（男→女仍用它）
+    /// 系统变调单元（本地免费模式统一入口）
     static func convertLocalLegacy(voice: VoiceOption, wav: Data) async throws -> Data {
         guard !wav.isEmpty else { throw VoiceChangerError.noRecording }
 
@@ -271,7 +242,8 @@ enum VoiceChanger {
             let engine = AVAudioEngine()
             let player = AVAudioPlayerNode()
             let pitchNode = AVAudioUnitTimePitch()
-            pitchNode.pitch = voice.pitch * 100   // 音分：100 = 1 个半音
+            // voice.pitch 本身就是音分（100 = 1 个半音），不要再乘 100
+            pitchNode.pitch = voice.pitch
             pitchNode.rate = 1.0
             pitchNode.overlap = 8
 
@@ -289,8 +261,14 @@ enum VoiceChanger {
                 b.bypass = false
             }
             band(0, type: .lowShelf, freq: 180,  bw: 0.5, gain: voice.low)
-            band(1, type: .parametric, freq: 700,  bw: 1.0, gain: voice.mid)
-            band(2, type: .parametric, freq: 2200, bw: 1.2, gain: voice.presence)
+            if voice.pitch < 0 {
+                // 女→男：对齐 Rubber Band 定标出的磁性低音 EQ（150Hz 厚 / 1.5k / 2.8k 提清晰度）
+                band(1, type: .parametric, freq: 1500, bw: 1.0, gain: voice.mid)
+                band(2, type: .parametric, freq: 2800, bw: 1.2, gain: voice.presence)
+            } else {
+                band(1, type: .parametric, freq: 700,  bw: 1.0, gain: voice.mid)
+                band(2, type: .parametric, freq: 2200, bw: 1.2, gain: voice.presence)
+            }
             band(3, type: .highShelf, freq: 5200, bw: 0.5, gain: voice.air)
 
             engine.attach(player)
