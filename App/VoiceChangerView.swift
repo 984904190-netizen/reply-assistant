@@ -25,6 +25,7 @@ struct VoiceChangerView: View {
     @State private var testing = false
     @State private var selfTestText = ""
     @State private var selfTestRunning = false
+    @State private var showTextVoice = false
     @Environment(\.presentationMode) private var presentation
 
     private let ds = DesignSystem.shared
@@ -60,6 +61,33 @@ struct VoiceChangerView: View {
                             session.stopPlayback()
                         }
                     }
+
+                    // 文字转语音（打字 → 男声，不用录音；最干净的一条路）
+                    Button {
+                        showTextVoice = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "text.bubble.fill")
+                                .font(.title3)
+                                .foregroundColor(accent)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("文字转语音 · 男声 / 声优男声")
+                                    .font(.subheadline).fontWeight(.semibold)
+                                Text("打一段字，直接念成男声；不用录音、不用变声，最像真人")
+                                    .font(.caption2).foregroundColor(.secondary)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption).foregroundColor(.secondary)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemBackground))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                    .sheet(isPresented: $showTextVoice) { TextVoiceView() }
 
                     // AI 档缺 Key 时的落地引导（注册 → 建 Key → 粘贴，三步）
                     if mode == .ai && SharedStore.elevenKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

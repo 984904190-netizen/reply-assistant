@@ -192,6 +192,47 @@ enum SharedStore {
         set { d.set(newValue, forKey: "voice_mode") }
     }
 
+    // MARK: 火山引擎（文字转语音 / 声优男声）
+
+    /// 火山引擎语音合成 AppID（控制台 → 语音技术 → 应用列表）
+    static var volcanoAppID: String {
+        get { d.string(forKey: "volcano_appid") ?? "" }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "volcano_appid") }
+    }
+
+    /// 火山引擎 Access Token（只存本机，不上传）
+    static var volcanoToken: String {
+        get { d.string(forKey: "volcano_token") ?? "" }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "volcano_token") }
+    }
+
+    /// Cluster，语音合成一般填 volcano_tts
+    static var volcanoCluster: String {
+        get {
+            let v = d.string(forKey: "volcano_cluster") ?? ""
+            return v.isEmpty ? "volcano_tts" : v
+        }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "volcano_cluster") }
+    }
+
+    /// 普通男声音色 ID
+    static var ttsMaleVoice: String {
+        get {
+            let v = d.string(forKey: "tts_male_voice") ?? ""
+            return v.isEmpty ? "zh_male_beijingxiaoye_moon_bigtts" : v
+        }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "tts_male_voice") }
+    }
+
+    /// 声优男声音色 ID（更有情绪、更年轻）
+    static var ttsActorVoice: String {
+        get {
+            let v = d.string(forKey: "tts_actor_voice") ?? ""
+            return v.isEmpty ? "zh_male_yangguangqingnian_moon_bigtts" : v
+        }
+        set { d.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "tts_actor_voice") }
+    }
+
     /// 电脑变声服务的局域网地址（IP:端口），服务端默认监听 8765
     static var voicePCHost: String {
         get { d.string(forKey: "voice_pc_host") ?? "192.168.1.37:8765" }

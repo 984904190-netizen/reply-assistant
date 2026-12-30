@@ -583,3 +583,129 @@ final class VoiceSession: ObservableObject {
 
     func stopPlayback() { player?.stop() }
 }
+
+// MARK: - 火山引擎 文字转语音（真男声 / 声优男声）
+
+/// 火山引擎「语音合成」HTTP 接口：POST https://openspeech.bytedance.com/api/v1/tts
+/// 凭据：AppID + AccessToken，来自控制台「语音技术 → 应用列表」；
+/// Cluster 语音合成一般填 volcano_tts。
+/// 返回的是 base64 编码的整段音频，这里解码后直接给 AVAudioPlayer / 分享用。
+enum VolcanoTTSError: LocalizedError {
+    case emptyText
+    case missingCreds(String)
+    case badStatus(Int, String)
+    case service(String)
+    case noAudio(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyText:
+            return "先输入要读的文字"
+        case .missingCreds(let f):
+            return "还缺 \(f)，去火山控制台复制一下"
+        case .badStatus(let code, let body):
+            return "请求失败（HTTP \(code)）：\(body)"
+        case .service(let msg):
+            return msg
+        case .noAudio(let msg):
+            return "没拿到音频：\(msg)"
+        }
+    }
+}
+
+enum VolcanoTTS {
+    static let endpoint = "https://openspeech.bytedance.com/api/v1/tts"
+
+    struct Creds {
+        var appid: String
+        var token: String
+        var cluster: String
+        var voiceType: String
+        var speed: Double
+        var pitch: Double
+        var volume: Double
+
+        init(appid: String, token: String, cluster: String,
+             voiceType: String, speed: Double = 1.0,
+             pitch: Double = 1.0, volume: Double = 1.0) {
+            self.appid = appid
+            self.token = token
+            self.cluster = cluster
+            self.voiceType = voiceType
+            self.speed = speed
+            self.pitch = pitch
+            self.volume = volume
+        }
+    }
+
+    /// 常用男声音色（示例值，随时可改成控制台里看到的 ID）
+    static let malePresets: [(id: String, name: String)] = [
+        ("zh_male_beijingxiaoye_moon_bigtts", "北京小爷·偏低沉"),
+        ("zh_male_jieshuonansheng_mars_bigtts", "解说男声·稳"),
+        ("zh_male_M392_conversation_wvae_bigtts", "对话男声·自然"),
+        ("zh_male_yangguangqingnian_moon_bigtts", "阳光青年·亮")
+    ]
+
+    /// 声优取向的男声（情绪更足、更年轻）
+    static let actorPresets: [(id: String, name: String)] = [
+        ("zh_male_yangguangqingnian_moon_bigtts", "阳光青年"),
+        ("zh_male_beijingxiaoye_moon_bigtts", "北京小爷"),
+        ("zh_male_jieshuonansheng_mars_bigtts", "解说男声"),
+        ("zh_male_M392_conversation_wvae_bigtts", "对话男声")
+    ]
+
+    static func synthesize(text: String, creds: Creds) async throws -> Data {
+        let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !body.isEmpty else { throw VolcanoTTSError.emptyText }
+        guard !creds.appid.isEmpty else { throw VolcanoTTSError.missingCreds("AppID") }
+        guard !creds.token.isEmpty else { throw VolcanoTTSError.missingCreds("Access Token") }
+        guard !creds.voiceType.isEmpty else { throw VolcanoTTSError.missingCreds("音色 ID") }
+
+        let payload: [String: Any] = [
+            "app": [
+                "appid": creds.appid,
+                "token": creds.token,
+                "cluster": creds.cluster.isEmpty ? "volcano_tts" : creds.cluster
+            ],
+            "user": ["uid": "replyassistant"],
+            "audio": [
+                "voice_type": creds.voiceType,
+                "encoding": "wav",
+                "speed_ratio": creds.speed,
+                "volume_ratio": creds.volume,
+                "pitch_ratio": creds.pitch,
+                "rate": 24000
+            ],
+            "request": [
+                "reqid": UUID().uuidString,
+                "text": body,
+                "text_type": "plain",
+                "operation": "query"
+            ]
+        ]
+
+        guard let url = URL(string: endpoint) else { throw VolcanoTTSError.service("接口地址无效") }
+        var req = URLRequest(url: url)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 45
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        // 火山官方要求的就是这个写法：Bearer;<token>
+        req.setValue("Bearer;\(creds.token)", forHTTPHeaderField: "Authorization")
+        req.httpBody = try JSONSerialization.data(withJSONObject: payload, options: [])
+
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw VolcanoTTSError.badStatus(status, String(data: data.prefix(200), encoding: .utf8) ?? "")
+        }
+        let code = (obj["code"] as? Int) ?? (obj["code"] as? NSNumber)?.intValue ?? -1
+        let message = (obj["message"] as? String) ?? "未知错误"
+        guard code == 3000 else {
+            throw VolcanoTTSError.service("火山返回 code=\(code)：\(message)")
+        }
+        guard let b64 = obj["data"] as? String, let audio = Data(base64Encoded: b64) else {
+            throw VolcanoTTSError.noAudio(message)
+        }
+        return audio
+    }
+}
