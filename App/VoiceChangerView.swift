@@ -65,7 +65,7 @@ struct VoiceChangerView: View {
                         }
                     }
 
-                    // 一键女变男：本机直达，免 Key 免联网，对齐 101 Hz 男声模板
+                    // 一键磁性低音：本机直达，免 Key 免联网，对齐参考视频 83 Hz 低沉磁性声线
                     Button {
                         oneTapFemaleToMale()
                     } label: {
@@ -75,9 +75,9 @@ struct VoiceChangerView: View {
                                 .foregroundColor(accent)
                                 .frame(width: 26)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("女变男声 · 一键直出")
+                                Text("磁性低音 · 一键直出")
                                     .font(.subheadline).fontWeight(.semibold)
-                                Text("本机免联网，按 101 Hz 男声模板；录完点一下直接出男声")
+                                Text("本机免联网，按视频同款 83 Hz 低沉磁性声线；录完点一下直接出男声")
                                     .font(.caption2).foregroundColor(.secondary)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -411,7 +411,7 @@ struct VoiceChangerView: View {
                             Text("当前电脑：\(pcHost)，点右上角 ⚙️ 可改地址、测连接")
                         } else if mode == .local {
                             Text("✅ 完全本机处理，不上传、不注册、不花钱")
-                            Text("默认「女变男声」按 101 Hz 男声模板一步到位；本机是变调 + 音色补偿，想要更真人的音色可用上面的「录音变男声 · 模板复刻」")
+                            Text("默认「磁性低音」按参考视频实测 83 Hz / 1223 Hz 声线调校；想要 101 Hz 常规男声可切「女变男声」，想要更真人的音色可用「录音变男声 · 模板复刻」")
                         } else {
                             Text("💡 免费账户每月约 10 分钟额度，单次最长 60 秒")
                             Text("真人声优级效果，需联网。Key 只存本机，不上传。")
@@ -504,7 +504,7 @@ struct VoiceChangerView: View {
         case .pc:
             return "用电脑上那台已经调好的变声引擎：录音从手机发过去，男声传回来。音色比本机变调自然一档，不花钱。"
         case .local:
-            return "不注册、不要 Key、不联网、完全免费。默认就是「女变男声」，录一段话点变声直接出 101 Hz 男声，音频不上传。"
+            return "不注册、不要 Key、不联网、完全免费。默认就是「磁性低音」，录一段话点变声直接出低沉磁性男声，音频不上传。"
         case .ai:
             return "最像真人的一档：保留你原本的语气、停顿和情绪，只换音色。免费档每月约 10 分钟，单次 60 秒。"
         }
