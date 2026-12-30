@@ -221,9 +221,15 @@ struct VolcanoVoiceView: View {
         // 简单的电平示意，录音时按 session.level 起伏
         let base: CGFloat = 6
         guard session.isRecording else { return base }
-        let lvl = max(0, min(1, (session.level + 60) / 50))
-        let wobble = CGFloat((i * 37) % 11) / 11
-        return base + (34 * lvl * (0.4 + 0.6 * wobble))
+        let raw: Float = (session.level + 60.0) / 50.0
+        let clamped: Float = max(0.0, min(1.0, raw))
+        let lvl: CGFloat = CGFloat(clamped)
+        let step: Int = (i * 37) % 11
+        let wobble: CGFloat = CGFloat(step) / 11.0
+        let factor: CGFloat = 0.4 + 0.6 * wobble
+        let amp: CGFloat = 34.0
+        let extra: CGFloat = amp * lvl * factor
+        return base + extra
     }
 
     @ViewBuilder
