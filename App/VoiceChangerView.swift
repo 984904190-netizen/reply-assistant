@@ -65,7 +65,7 @@ struct VoiceChangerView: View {
                         }
                     }
 
-                    // 一键磁性低音：本机直达，免 Key 免联网，对齐参考视频 83 Hz 低沉磁性声线
+                    // 一键 A 自然清亮：本机直达，免 Key 免联网；下方本机列表还有 S1/R1/F 三档可切
                     Button {
                         oneTapFemaleToMale()
                     } label: {
@@ -75,9 +75,9 @@ struct VoiceChangerView: View {
                                 .foregroundColor(accent)
                                 .frame(width: 26)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("磁性低音 · 一键直出")
+                                Text("A 自然清亮 · 一键直出")
                                     .font(.subheadline).fontWeight(.semibold)
-                                Text("本机免联网，清亮不闷的低沉磁性男声；录完点一下直接出")
+                                Text("本机免联网，另有 S1 磁性 / R1 低沉 / F 明亮可切；录完点一下直接出")
                                     .font(.caption2).foregroundColor(.secondary)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -565,7 +565,7 @@ struct VoiceChangerView: View {
         return CGFloat(min(1, max(0, (l + 60) / 50)))
     }
 
-    /// 一键女变男：强制落到本机「女变男声」档，不依赖当前模式与 Key
+    /// 一键女变男：强制落到本机首选「A 自然清亮」档（localVoices[0]），不依赖当前模式与 Key
     private func oneTapFemaleToMale() {
         mode = .local
         SharedStore.voiceMode = VoiceChangerMode.local.rawValue

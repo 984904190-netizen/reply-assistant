@@ -75,6 +75,23 @@ enum VoiceChanger {
     /// 本地免费音色：不联网、不注册、不花钱；变调 + EQ 共振峰补偿。
     /// 效果比 AI 模式略有处理感，但完全免费且隐私不出本机。
     static let localVoices: [VoiceOption] = [
+        /// A · 自然清亮男声（用户听感首选，一键直出默认档）
+        /// 对应电脑端 A_自然清亮男声_首选.wav：F0 121.5Hz / 重心 479Hz / HNR +3.7dB。
+        /// iOS 系统引擎不支持保共振峰与 RVC，这里是按声学特征做的参数近似，少降半音换自然不压。
+        VoiceOption(id: "local_male_A_natural",   name: "A 自然清亮", emoji: "⭐", direction: "女→男",
+                    pitch: -1100, low: 1.5, mid: 3.5, presence: 2.5, air: 1.5, lowpass: 14000, isLocal: true),
+        /// S1 · 磁性清晰男声（均衡版）
+        /// 对应 S1_磁性清晰男声_均衡版.wav：F0 96.7Hz / 重心 477Hz / HNR +0.1dB。
+        VoiceOption(id: "local_male_S1_magnetic", name: "S1 磁性清晰", emoji: "🎩", direction: "女→男",
+                    pitch: -1400, low: 2.0, mid: 3.5, presence: 2.0, air: 1.0, lowpass: 12000, isLocal: true),
+        /// R1 · 低沉磁性男声（更沉版）
+        /// 对应 R1_低沉磁性男声_更沉版.wav：F0 93.9Hz / 重心 418Hz / HNR -2.2dB。
+        VoiceOption(id: "local_male_R1_deep",     name: "R1 低沉磁性", emoji: "🎧", direction: "女→男",
+                    pitch: -1500, low: 2.5, mid: 3.0, presence: 1.5, air: 0.5, lowpass: 10000, isLocal: true),
+        /// F · 明亮不闷男声（旧版对照，保留不删）
+        /// 对应 F_明亮不闷男声_旧版对照.wav：F0 108.7Hz / 重心 1043Hz，高频偏亮，留作对照。
+        VoiceOption(id: "local_male_F_bright",    name: "F 明亮不闷", emoji: "👨", direction: "女→男",
+                    pitch: -1250, low: 0.0, mid: 4.0, presence: 4.0, air: 3.0, lowpass: 16000, isLocal: true),
         /// 磁性低音（视频同款声线）：按用户真实录音 F0≈220Hz / 重心≈2840Hz 定标，
         /// 降到参考视频王一博原声段 F0≈83Hz / 重心≈1223Hz：
         /// 改用 -14 半音 + 中高频补偿（iOS 系统引擎不支持保共振峰，-17 会发闷），F0≈98Hz；
