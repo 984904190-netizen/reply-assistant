@@ -77,7 +77,7 @@ struct VoiceChangerView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("磁性低音 · 一键直出")
                                     .font(.subheadline).fontWeight(.semibold)
-                                Text("本机免联网，按视频同款 83 Hz 低沉磁性声线；录完点一下直接出男声")
+                                Text("本机免联网，清亮不闷的低沉磁性男声；录完点一下直接出")
                                     .font(.caption2).foregroundColor(.secondary)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -411,7 +411,7 @@ struct VoiceChangerView: View {
                             Text("当前电脑：\(pcHost)，点右上角 ⚙️ 可改地址、测连接")
                         } else if mode == .local {
                             Text("✅ 完全本机处理，不上传、不注册、不花钱")
-                            Text("默认「磁性低音」按你的真实录音定标 -17 半音，对齐参考视频 83 Hz / 1223 Hz 声线，走系统原生引擎不出金属噪音；想要 101 Hz 常规男声可切「女变男声」")
+                            Text("默认「磁性低音」改为 -14 半音 + 中高频补偿，系统引擎不支持保共振峰，少降 3 半音换清晰度、不发闷；想要更低沉且不闷，用电脑端保共振峰转换脚本")
                         } else {
                             Text("💡 免费账户每月约 10 分钟额度，单次最长 60 秒")
                             Text("真人声优级效果，需联网。Key 只存本机，不上传。")

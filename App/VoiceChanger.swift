@@ -77,10 +77,11 @@ enum VoiceChanger {
     static let localVoices: [VoiceOption] = [
         /// 磁性低音（视频同款声线）：按用户真实录音 F0≈220Hz / 重心≈2840Hz 定标，
         /// 降到参考视频王一博原声段 F0≈83Hz / 重心≈1223Hz：
-        /// -17 半音 + 150Hz 低频 +5dB + 1.5kHz +4dB + 2.8kHz +5dB + 9kHz 低通。
+        /// 改用 -14 半音 + 中高频补偿（iOS 系统引擎不支持保共振峰，-17 会发闷），F0≈98Hz；
+        /// 要更低且清晰用电脑端 Rubber Band -F 保共振峰脚本。
         /// 走系统 AVAudioUnitTimePitch 原生引擎，不用手写 WSOLA，避免大降调金属噪音。
         VoiceOption(id: "local_male_magnetic", name: "磁性低音", emoji: "🎩", direction: "女→男",
-                    pitch: -1700, low: 5.0, mid: 4.0, presence: 5.0, air: 2.0, lowpass: 9000, isLocal: true),
+                    pitch: -1400, low: 2.0, mid: 2.5, presence: 2.0, air: 1.0, lowpass: 12000, isLocal: true),
         /// 一键女变男：对齐 101 Hz 男声模板（用户原声 184 Hz → -10 半音 ≈ 103 Hz），
         /// 本机DSP免联网免Key，录完直接点就能出男声。
         VoiceOption(id: "local_male_direct",   name: "女变男声", emoji: "🧔", direction: "女→男",
