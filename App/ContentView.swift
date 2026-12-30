@@ -493,6 +493,14 @@ struct ContentView: View {
                 status = "🪄 请先输入对方的话，再点智能回复"
                 return
             }
+            // 🎯 恋爱场景走固定 SOP（硬指标）：判阶段 → 判情绪 → 红线过滤，优先级高于通用检索
+            if let love = LoveEngine.plan(input) {
+                showingResults = true
+                status = ""
+                generating = false
+                results = [love.badge] + love.replies
+                return
+            }
             generating = true
             showingResults = true
             results = ["⏳ 智能识别中…"]

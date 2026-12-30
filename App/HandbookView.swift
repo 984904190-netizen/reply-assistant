@@ -204,5 +204,34 @@ struct HandbookView: View {
                              lines: (s["回话"] as? [String]) ?? [])
             }
         }
+
+        // 恋爱固定 SOP：按阶段分行列出，标注哪一句只能在哪个阶段发
+        if let lurl = Bundle.main.url(forResource: "LoveSOP", withExtension: "json"),
+           let ldata = try? Data(contentsOf: lurl),
+           let lroot = try? JSONSerialization.jsonObject(with: ldata) as? [String: Any],
+           let ls = lroot["scenes"] as? [[String: Any]] {
+            let order: [(String, String)] = [("new", "刚认识"), ("talk", "聊得开"), ("flirt", "暧昧"), ("together", "在一起")]
+            for s in ls {
+                let ts = (s["技巧"] as? [[String: Any]]) ?? []
+                let techs = ts.map { t in
+                    Technique(principle: (t["原则"] as? String) ?? "",
+                              formula: (t["公式"] as? String) ?? "",
+                              example: (t["例子"] as? String) ?? "—")
+                }
+                var flat: [String] = []
+                if let byStage = s["lines"] as? [String: [String]] {
+                    for (k, label) in order {
+                        for l in (byStage[k] ?? []) { flat.append("[" + label + "] " + l) }
+                    }
+                }
+                if flat.isEmpty { continue }
+                scenes.append(Scene(key: "love_" + ((s["key"] as? String) ?? UUID().uuidString),
+                                    name: "恋爱·" + ((s["name"] as? String) ?? ""),
+                                    books: "恋爱回复固定 SOP（硬指标）",
+                                    when: (s["何时用"] as? String) ?? "",
+                                    techniques: techs,
+                                    lines: flat))
+            }
+        }
     }
 }
