@@ -22,9 +22,20 @@ struct VolcanoVoiceView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
 
-                    Text("录你的一段话，交给豆包助手换成男声。说的内容、语速、停顿全保留，只有音色变了——就是你说“这个可以”的那一版效果。")
+                    Text("录 5–10 秒，交给豆包助手按 101 Hz 男声模板免费复刻：内容、语速、停顿全保留，只换音色——就是你说“这个可以”的那一版效果。")
                         .font(.footnote).foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+
+                    HStack(spacing: 8) {
+                        Image(systemName: "checkmark.seal.fill").foregroundColor(accent)
+                        Text("模板标准：基频 101–110 Hz · 时长保住 83% · 响度 −16 LUFS")
+                            .font(.caption2).foregroundColor(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.systemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
 
                     // 录音区
                     VStack(spacing: 12) {
