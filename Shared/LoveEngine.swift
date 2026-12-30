@@ -21,6 +21,8 @@ enum LoveEngine {
     private static var scenes: [Scene] = []
     private static var globalBan: [String] = []
     private static var newBan: [String] = []
+    private static var aiBan: [String] = ["希望我们", "值得", "本质上", "综上所述", "总的来说", "首先", "其次"]
+    private static var maxLen = 30
     private static var turn = 0
 
     private static let groupBan = ["多喝热水", "你又怎么了", "呵呵", "随便", "早点睡",
@@ -40,6 +42,8 @@ enum LoveEngine {
         if let meta = root["meta"] as? [String: Any] {
             if let g = meta["全局禁词"] as? [String], !g.isEmpty { globalBan = g }
             if let n = meta["刚认识额外禁词"] as? [String], !n.isEmpty { newBan = n }
+            if let a = meta["去AI味禁词"] as? [String], !a.isEmpty { aiBan = a }
+            if let m = meta["句子长度上限"] as? Int, m > 0 { maxLen = m }
         }
         if let ss = root["scenes"] as? [[String: Any]] {
             scenes = ss.map { s in
@@ -92,7 +96,9 @@ enum LoveEngine {
                                     "亲一个", "抱抱", "晚安", "对象", "相亲",
                                     "睡了吗", "睡了没", "在不在", "在吗", "睡不着",
                                     "没回", "没消息", "不理我", "生气", "吵架", "闹别扭", "想见",
-                                    "到家", "到了", "回家了", "困了", "睡觉", "想我", "想你"]
+                                    "到家", "到了", "回家了", "困了", "睡觉", "想我", "想你",
+                                    "第一次见面", "我没事", "随便", "对不起", "和好", "见家长",
+                                    "结婚", "买房", "将来", "吐槽", "冷淡", "话少", "我胖", "配不上"]
 
     static func plan(_ raw: String) -> Result? {
         load()
@@ -119,6 +125,10 @@ enum LoveEngine {
             pool = pool.filter { line in !newBan.contains { line.contains($0) } }
         }
         pool = pool.filter { line in !globalBan.contains { line.contains($0) } }
+        // 去 AI 味硬校验：禁词命中或超长（30 字）直接丢弃，宁可少一条不上 ai 味句子
+        pool = pool.filter { line in
+            line.count <= maxLen && !aiBan.contains { line.contains($0) }
+        }
         guard !pool.isEmpty else { return nil }
 
         // 轮换：同一句话多点几次不会永远是同 4 条
