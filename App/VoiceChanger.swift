@@ -33,6 +33,7 @@ struct VoiceOption: Identifiable, Hashable {
     var presence: Float = 0
     var air: Float = 0
     var lowpass: Float = 9000
+    var eqProfile: String = "legacy"  // legacy = 4 段；z4 / z4b = 6 段复刻电脑端 Z4 频谱
     var isLocal: Bool = false
 }
 
@@ -75,7 +76,19 @@ enum VoiceChanger {
     /// 本地免费音色：不联网、不注册、不花钱；变调 + EQ 共振峰补偿。
     /// 效果比 AI 模式略有处理感，但完全免费且隐私不出本机。
     static let localVoices: [VoiceOption] = [
-        /// A · 自然清亮男声（用户听感首选，一键直出默认档）
+        /// Z4 · 去重音综合终版（用户听感确认首选，一键直出默认档）
+        /// 对应电脑端 Z4_去重音_综合终版.wav / *_综合终版_去重音.wav：
+        /// 单次 RVC key -18 + 宽带 EQ + 100-260Hz 低频重击轻压，F0 94.1Hz，
+        /// 掩蔽比 +7.9dB，低频重击帧占比 4.8%（Z3 6.3%，参考 3.3%）。
+        /// iOS 系统引擎不支持 RVC 与包络轻压，这里用 6 段 EQ 复刻 Z4 频谱曲线做参数近似。
+        VoiceOption(id: "local_male_Z4_clean",  name: "Z4 去重音", emoji: "⭐", direction: "女→男",
+                    pitch: -1500, low: 1.5, mid: 13.0, presence: 2.0, air: 4.0, lowpass: 12000,
+                    eqProfile: "z4", isLocal: true),
+        /// Z4b · 去重音更稳档（字头更平，备选；电脑端 200Hz 多削 1dB、低频再收一档）
+        VoiceOption(id: "local_male_Z4b_steady", name: "Z4b 更稳", emoji: "🎩", direction: "女→男",
+                    pitch: -1500, low: 1.0, mid: 13.0, presence: 2.0, air: 4.0, lowpass: 12000,
+                    eqProfile: "z4b", isLocal: true),
+        /// A · 自然清亮男声（旧版首选，保留不删）
         /// 对应电脑端 A_自然清亮男声_首选.wav：F0 121.5Hz / 重心 479Hz / HNR +3.7dB。
         /// iOS 系统引擎不支持保共振峰与 RVC，这里是按声学特征做的参数近似，少降半音换自然不压。
         VoiceOption(id: "local_male_A_natural",   name: "A 自然清亮", emoji: "⭐", direction: "女→男",
@@ -265,7 +278,8 @@ enum VoiceChanger {
             pitchNode.rate = 1.0
             pitchNode.overlap = 8
 
-            let eq = AVAudioUnitEQ(numberOfBands: 4)
+            let isZ4 = voice.eqProfile.hasPrefix("z4")
+            let eq = AVAudioUnitEQ(numberOfBands: isZ4 ? 6 : 4)
             func band(_ index: Int,
                       type: AVAudioUnitEQFilterType,
                       freq: Float,
@@ -278,16 +292,28 @@ enum VoiceChanger {
                 b.gain = gain
                 b.bypass = false
             }
-            band(0, type: .lowShelf, freq: 180,  bw: 0.5, gain: voice.low)
-            if voice.pitch < 0 {
-                // 女→男：对齐 Rubber Band 定标出的磁性低音 EQ（150Hz 厚 / 1.5k / 2.8k 提清晰度）
-                band(1, type: .parametric, freq: 1500, bw: 1.0, gain: voice.mid)
-                band(2, type: .parametric, freq: 2800, bw: 1.2, gain: voice.presence)
+            if isZ4 {
+                // 6 段复刻电脑端 Z4 / Z4b 的 EQ_FINAL：150Hz +1.5 / 200Hz -5.0(-6.0) /
+                // 700Hz +13 / 1300Hz +11 / 3300Hz +2 / 6000Hz +4，削桶音、补胸腔吐字、保泛音不过亮
+                let bucket: Float = voice.eqProfile == "z4b" ? -6.0 : -5.0
+                band(0, type: .lowShelf,   freq: 150,  bw: 1.5, gain: voice.low)
+                band(1, type: .parametric, freq: 200,  bw: 1.1, gain: bucket)
+                band(2, type: .parametric, freq: 700,  bw: 2.0, gain: voice.mid)
+                band(3, type: .parametric, freq: 1300, bw: 2.2, gain: 11.0)
+                band(4, type: .parametric, freq: 3300, bw: 2.2, gain: voice.presence)
+                band(5, type: .highShelf,  freq: 6000, bw: 0.5, gain: voice.air)
             } else {
-                band(1, type: .parametric, freq: 700,  bw: 1.0, gain: voice.mid)
-                band(2, type: .parametric, freq: 2200, bw: 1.2, gain: voice.presence)
+                band(0, type: .lowShelf, freq: 180,  bw: 0.5, gain: voice.low)
+                if voice.pitch < 0 {
+                    // 女→男：对齐 Rubber Band 定标出的磁性低音 EQ（150Hz 厚 / 1.5k / 2.8k 提清晰度）
+                    band(1, type: .parametric, freq: 1500, bw: 1.0, gain: voice.mid)
+                    band(2, type: .parametric, freq: 2800, bw: 1.2, gain: voice.presence)
+                } else {
+                    band(1, type: .parametric, freq: 700,  bw: 1.0, gain: voice.mid)
+                    band(2, type: .parametric, freq: 2200, bw: 1.2, gain: voice.presence)
+                }
+                band(3, type: .highShelf, freq: 5200, bw: 0.5, gain: voice.air)
             }
-            band(3, type: .highShelf, freq: 5200, bw: 0.5, gain: voice.air)
 
             engine.attach(player)
             engine.attach(pitchNode)
