@@ -233,5 +233,42 @@ struct HandbookView: View {
                                     lines: flat))
             }
         }
+
+        // 通用接话 SOP：职场 / 客户 / 谈判 / 社交 / 朋友 / 长辈 / 微信，按语气档分行
+        if let gnurl = Bundle.main.url(forResource: "GeneralSOP", withExtension: "json"),
+           let gndata = try? Data(contentsOf: gnurl),
+           let gnroot = try? JSONSerialization.jsonObject(with: gndata) as? [String: Any],
+           let gs = gnroot["scenes"] as? [[String: Any]] {
+            var modeNames: [String: String] = [:]
+            if let ms = gnroot["模式"] as? [[String: Any]] {
+                for m in ms {
+                    if let k = m["key"] as? String, let n = m["name"] as? String { modeNames[k] = n }
+                }
+            }
+            let toneOrder: [(String, String)] = [("formal", "对上"), ("peer", "平级"), ("close", "亲近")]
+            for s in gs {
+                let ts = (s["技巧"] as? [[String: Any]]) ?? []
+                let techs = ts.map { t in
+                    Technique(principle: (t["原则"] as? String) ?? "",
+                              formula: (t["公式"] as? String) ?? "",
+                              example: (t["例子"] as? String) ?? "—")
+                }
+                var flat: [String] = []
+                if let byTone = s["lines"] as? [String: [String]] {
+                    for (k, label) in toneOrder {
+                        for l in (byTone[k] ?? []) { flat.append("[" + label + "] " + l) }
+                    }
+                }
+                if flat.isEmpty { continue }
+                let mk = (s["mode"] as? String) ?? ""
+                let prefix = modeNames[mk] ?? mk
+                scenes.append(Scene(key: "gen_" + ((s["key"] as? String) ?? UUID().uuidString),
+                                    name: prefix + "·" + ((s["name"] as? String) ?? ""),
+                                    books: "通用接话固定 SOP（多模式 · 硬指标）",
+                                    when: (s["何时用"] as? String) ?? "",
+                                    techniques: techs,
+                                    lines: flat))
+            }
+        }
     }
 }

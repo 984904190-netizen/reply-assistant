@@ -501,6 +501,14 @@ struct ContentView: View {
                 results = [love.badge] + love.replies
                 return
             }
+            // 🧩 非恋爱场景走通用接话 SOP：判模式 → 判语气 → 禁词/长度过滤
+            if let gen = GeneralEngine.plan(input) {
+                showingResults = true
+                status = ""
+                generating = false
+                results = [gen.badge] + gen.replies
+                return
+            }
             generating = true
             showingResults = true
             results = ["⏳ 智能识别中…"]
