@@ -79,29 +79,39 @@ enum VoiceChanger {
         VoiceOption(id: "local_female_bright", name: "甜美女声", emoji: "👧", direction: "男→女",
                     pitch: 680,  low: -8, mid: -3, presence: 7, air: 9,  isLocal: true),
         VoiceOption(id: "local_male_deep",     name: "低沉男声", emoji: "🧔", direction: "女→男",
-                    pitch: -750, low: 6,  mid: 2,  presence: -4.5, air: -6, isLocal: true),
+                    pitch: -700, low: 5,  mid: 2,  presence: -1.5, air: -2, isLocal: true),
         VoiceOption(id: "local_male_warm",     name: "磁性男声", emoji: "👨", direction: "女→男",
-                    pitch: -550, low: 4,  mid: 1,  presence: -3,   air: -5, isLocal: true),
+                    pitch: -520, low: 3.5, mid: 1, presence: -1,   air: -1.5, isLocal: true),
         VoiceOption(id: "local_male_young",    name: "青年男声", emoji: "👦", direction: "女→男",
-                    pitch: -400, low: 2,  mid: 1,  presence: -1.5, air: -3, isLocal: true)
+                    pitch: -380, low: 2,  mid: 1,  presence: 0,    air: -1, isLocal: true)
     ]
 
     /// 连电脑模式：把录音发到同 WiFi 电脑上那个已经调好参数的变声引擎，
     /// 走的是和电脑版一模一样的 WSOLA+共振峰滤波链路，音色比本机「变调」自然一档。
     /// id 里的后缀就是电脑端预设名（nature/deep/clear）。
     static let pcVoices: [VoiceOption] = [
-        VoiceOption(id: "pc_nature", name: "男声·自然", emoji: "🎧", direction: "女 → 男"),
-        VoiceOption(id: "pc_deep",   name: "男声·低沉", emoji: "🧔", direction: "女 → 男"),
-        VoiceOption(id: "pc_clear",  name: "男声·清亮", emoji: "👨", direction: "女 → 男")
+        VoiceOption(id: "pc_nature", name: "男声·自然", emoji: "🎧", direction: "女→男"),
+        VoiceOption(id: "pc_deep",   name: "男声·低沉", emoji: "🧔", direction: "女→男"),
+        VoiceOption(id: "pc_clear",  name: "男声·清亮", emoji: "👨", direction: "女→男")
     ]
 
     /// 每个模式默认选中的第一个音色（放在这个 enum 里，避免主线程隔离的类型在属性初始化时引用静态方法）
+    /// 进入某个模式时默认选中的音色：一律先给「女→男」那一档。
+    /// 这个 App 的主用途就是把女生的话变成男声，默认落在女声上是反的。
     static func firstVoice(for mode: VoiceChangerMode) -> VoiceOption {
+        let list: [VoiceOption]
         switch mode {
-        case .pc:    return pcVoices[0]
-        case .local: return localVoices[0]
-        case .ai:    return voices[0]
+        case .pc:    list = pcVoices
+        case .local: list = localVoices
+        case .ai:    list = voices
         }
+        return list.first { dirKey($0.direction) == "女→男" } ?? list[0]
+    }
+
+    /// 方向标签在几个数组里写法不统一（有的带空格），比较前统一去掉空格，
+    /// 否则界面上按「女 → 男」分组筛不到任何音色，列表会是空的。
+    static func dirKey(_ s: String) -> String {
+        s.replacingOccurrences(of: " ", with: "")
     }
 
     // MARK: 连电脑变声（局域网）
@@ -200,7 +210,7 @@ enum VoiceChanger {
                 p.semi = voice.pitch / 100          // 音分 → 半音
                 p.thick = voice.low
                 p.bright = voice.presence
-                p.lowpass = 8500
+                p.lowpass = 9000
                 p.gateDB = -58
                 p.comp = 0.55
                 p.gain = 1.0

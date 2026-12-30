@@ -159,8 +159,8 @@ struct VoiceChangerView: View {
                             Text(mode == .ai ? "导出 MP3" : "导出 WAV")
                                 .font(.caption2).foregroundColor(.secondary)
                         }
-                        ForEach(["男 → 女", "女 → 男"], id: \.self) { dir in
-                            let list = availableVoices.filter { $0.direction == dir }
+                        ForEach(["女→男", "男→女"], id: \.self) { dir in
+                            let list = availableVoices.filter { VoiceChanger.dirKey($0.direction) == dir }
                             if !list.isEmpty {
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text(dir).font(.caption).foregroundColor(.secondary)
@@ -189,6 +189,16 @@ struct VoiceChangerView: View {
                                 }
                             }
                         }
+
+                        // 当前选中的是哪一档，写清楚，避免录完才发现选错方向
+                        HStack(spacing: 4) {
+                            Text("当前：")
+                            Text("\(selectedVoice.emoji) \(selectedVoice.name)")
+                                .fontWeight(.semibold)
+                            Text("（\(VoiceChanger.dirKey(selectedVoice.direction))）")
+                        }
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
