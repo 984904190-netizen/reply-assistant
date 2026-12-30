@@ -90,9 +90,9 @@ struct VoiceChangerView: View {
                     Button {
                         showVolcanoVoice = true
                     } label: {
-                        modeCard(icon: "waveform.badge.mic", tint: accent,
-                                 title: "录音变男声 · 火山换声",
-                                 detail: "内容和语气还是你，只换音色；比本机变调干净，需火山凭据")
+                        modeCard(icon: "paperplane.fill", tint: accent,
+                                 title: "录音变男声 · 云端代转",
+                                 detail: "录一段，一键发给豆包助手换成男声再回你；手机本地跑不出这种真人男声")
                     }
                     .buttonStyle(.plain)
                     .sheet(isPresented: $showVolcanoVoice) { VolcanoVoiceView() }
