@@ -12,7 +12,7 @@ struct ReplyAssistantApp: App {
                     await LearnPackStore.shared.autoCheckIfDue()
                 }
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { phase in
             if phase == .active {
                 Task { await LearnPackStore.shared.autoCheckIfDue() }
             }
