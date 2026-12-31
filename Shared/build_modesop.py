@@ -29,6 +29,8 @@ from modesop_part22 import PATCH22
 from modesop_part23 import PATCH23
 from modesop_part24 import PATCH24
 from modesop_part25 import PATCH25
+from modesop_part26 import PATCH26
+from modesop_part27 import PATCH27
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -68,7 +70,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -90,7 +92,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v120",
+    "版本": "v122",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -284,6 +286,27 @@ meta = {
                  "普律网外卖纠纷实务（三句话投诉模板：单号时间+问题证据+明确诉求、先赔到位再给差评、平台对入驻商家有审核义务、骑手无权退款记工号找平台）",
                  "新浪财经消费维权指南（投诉跟进建时间轴防工单沉底、黑猫公开推动+12315权威兜底）"],
          "模式": [p["id"] for p in PATCH25]},
+        {"版本": "v121", "日期": "2026-12-31", "内容": "学习型补丁第二十一批：帮润色、知识帮回 2 个模式追加 17 条技巧、14 句、4 段对话",
+         "来源": ["36氪《得罪人，没效果？如何有效地提建议》（丑话说在前面立预期、三明治原则、肯定句代替否定句、说观点＋摆事实＋问问题）",
+                 "今日头条《好心提建议，反而被当成挑刺》（看见付出再谈改、把「但是」换成「如果」、事实不带标签、给 1-2 个选项把决定权交回、收尾降低期待）",
+                 "四川组工网《正确开展批评的十大要领》（先判断能不能改善、要给出可执行的改进方案、确认对方听懂）",
+                 "BetterWriteNow《How to give writing feedback a writer can use》（意见要有位置＋读者卡点＋改法方向，不替对方写）",
+                 "Columbia GSAS《Reading Others' Work》（非评价式反馈、说阅读体验、不夺作者主导权）",
+                 "搜狐《被问到不会的问题，别硬撑》（承认不会三步：界定范围＋给出已知＋给出路径；拆问题答一半；反问先给自己的看法；当天给时间、补答带判断）",
+                 "微博「轩师处世之道」《回答问题》（先复述问题再答、给框架不给结论、框架带条件、把不知道换成知道去哪查）",
+                 "腾讯网《老师，您曾经被问倒过吗》（不拿模糊答案应付、记下跟进闭环）",
+                 "Everyday Wording《What to Say When You Know Nothing About the Topic》（具体缺口比整体不懂好补、别把不确定伪装成赞同）"],
+         "模式": [p["id"] for p in PATCH26]},
+        {"版本": "v122", "日期": "2026-12-31", "内容": "学习型补丁第二十二批：暖场话题、站队艺术 2 个模式追加 16 条技巧、14 句、4 段对话",
+         "来源": ["中国青年网《如何化解尴尬的冷场》（就地取材聊正在做的事、话题下切、回到对方刚说过的话、肩并肩比面对面压力小）",
+                 "澎湃新闻《过年相亲时，如何避免尬聊》（细节式夸奖再接一句、具体开放问题不务虚、交流事实也给感受、年龄体重收入前任是雷区）",
+                 "嘉待情感《第一次约会的尴尬多半就是这么来的》（视线有去处、冷场用窗外与店里的东西开口、菜单本身就是话题）",
+                 "广州相亲网《相亲聊天话题攻略》（接话三件套：重复关键词＋表达好奇＋抛回问题；卡住就坦然承认再给个小动作）",
+                 "QQ阅读《幸福的女人会说话》第2章（开放式问句与夸赞式问话取代连珠炮式审问）",
+                 "中新网《揭示职场选择定律》（一味附和让拍板的人在错路上走更快、最后吃亏是自己；建议别当众让人下不来台）",
+                 "刷刷题《面试题站队问题》（考分析过程与协作：先看双方出发点、分析优缺点、给折中，不直接站人）",
+                 "搜狐《被问到不会的问题，别硬撑》（反问问口径问边界问优先级，且先给自己的初步看法）"],
+         "模式": [p["id"] for p in PATCH27]},
     ],
 }
 
@@ -313,6 +336,8 @@ if bad:
 else:
     print("体检 0 违规")
 print("文件", p, os.path.getsize(p))
+
+
 
 
 
