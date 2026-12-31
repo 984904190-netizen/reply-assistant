@@ -22,6 +22,8 @@ from modesop_part15 import PATCH15
 from modesop_part16 import PATCH16
 from modesop_part17 import PATCH17
 from modesop_part18 import PATCH18
+from modesop_part19 import PATCH19
+from modesop_part20 import PATCH20
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -61,7 +63,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -83,7 +85,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v113",
+    "版本": "v115",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -211,7 +213,7 @@ meta = {
                  "简单创「先扣成本薪酬再按约定分配」",
                  "今日头条《春节灵魂拷问应对：语气软态度稳、模糊化反夸》、灰蓝书签《追问工资3招：反向提问、幽默化解、温柔重定义》"],
          "模式": [p["id"] for p in PATCH17]},
-        {"版本": "v113", "日期": "2026-12-31", "内容": "学习型补丁第十三批：房产中介行话、职场黑话翻译、以退为进、反客为主 4 个模式追加 20 条技巧、24 句、8 段对话",
+        {"版本": "v115", "日期": "2026-12-31", "内容": "学习型补丁第十三批：房产中介行话、职场黑话翻译、以退为进、反客为主 4 个模式追加 20 条技巧、24 句、8 段对话",
          "来源": ["搜狐《同一套房两套谈法》「先查同栋近三月成交价、问房东为何卖能等多久、一口价带依据当天不加价、用付款方式与交期换价格、别先问最低多少」",
                  "上观新闻《一中介分饰两角吃26万差价》「托底协议与居间协议两套价、不让上下家见面、法院判吃差价要赔」",
                  "中新网《二手房业主被降价逼疯》「挑房源毛病压预期、拿隔壁低价制造紧迫、业主反问客户细节识破套底价」",
@@ -222,6 +224,19 @@ meta = {
                  "当当《谈判制胜21条军规》目录「没有免费的礼物、起点要高、不接受第一次报价」",
                  "HBS《Negotiation Strategies》「先开价且偏高、但别高到对方走人」"],
          "模式": [p["id"] for p in PATCH18]},
+        {"版本": "v115", "日期": "2026-12-31", "内容": "学习型补丁第十四批：暗线博弈、铺垫造势 2 个模式追加 10 条技巧、12 句、4 段对话",
+         "来源": ["今日头条《先帮个小忙，后面更难拒绝？3步看懂登门槛效应》「请求顺序先小后大、第一步要小到难以拒绝」",
+                 "新华网《职场新人，小心这些心理学套路》「登门槛、留面子（先大后小）、低球（先答应再加条件）」",
+                 "中国青年网《说服·创造行为一致性》「小要求先点头，后面更难拒」",
+                 "《小城生存指南》第17课「提要求三步：铺垫讲为什么→请求讲哪天多久怎么补→退路不方便直说」",
+                 "Apple 播客「想了又涂」pr.44《你请人帮忙，先给他说好处》「先替对方算收益、给参谋角色不给任务、把成本压到最低、留一句没空我自己想办法、先递对他有用的东西」"],
+         "模式": [p["id"] for p in PATCH19]},
+        {"版本": "v115", "日期": "2026-12-31", "内容": "学习型补丁第十五批：晒娃晒宠、美食点评 2 个模式追加 11 条技巧、12 句、4 段对话",
+         "来源": ["找法网《亲戚发孩子照片怎么回应》「先谢再夸具体细节、别敷衍也别夸张、常晒就加互动问新技能、背景露学校门牌委婉提醒、孩子大了尊重本人意愿」",
+                 "Natural Baby Life《How To Compliment Babies》与 Unanswered《compliment a cute baby without sounding awkward》「公开评论区简短、想多说改私信、不猜性别」",
+                 "搜狐《如何撰写美食评论》「挑 3-5 道印象最深的写、写摆盘味道口感、褒贬结合、站在店家定位评」",
+                 "Grammarly 与 Royalknows 食评指南「避免'很好吃'空话、先事实再判断、问题要写店家怎么处理、把偏好标明为偏好」"],
+         "模式": [p["id"] for p in PATCH20]},
     ],
 }
 
@@ -251,4 +266,6 @@ if bad:
 else:
     print("体检 0 违规")
 print("文件", p, os.path.getsize(p))
+
+
 
