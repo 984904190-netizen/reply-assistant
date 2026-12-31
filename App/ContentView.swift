@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var showVoiceChanger = false
     @State private var showKeyboardHelp = false
     @State private var showGuide = false
+    @State private var panelOpen = false
     @AppStorage("guide_seen_v99") private var guideSeen = false
     @State private var showingResults = false
     @State private var history = SharedStore.historyMessages()
@@ -207,9 +208,9 @@ struct ContentView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .stroke(ds.hairline, lineWidth: 1))
-                .onSubmit(sendIncoming)
+                .onSubmit(sendAndGenerate)
 
-            Button(action: sendIncoming) {
+            Button(action: sendAndGenerate) {
                 Image(systemName: "arrow.up").font(.system(size: 19, weight: .bold))
                     .foregroundColor(ds.ink)
                     .frame(width: 42, height: 42)
@@ -225,10 +226,50 @@ struct ContentView: View {
         .background(ds.card)
     }
 
+    // MARK: - 模式摘要条（主屏只留这一行，点开才展开宫格）
+
+    private var modeSummary: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.18)) { panelOpen.toggle() }
+        } label: {
+            HStack(spacing: 9) {
+                Text(smartOn ? "🪄" : (curMode?.em ?? "🎛")).font(.system(size: 16))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(smartOn ? "智能模式" : (curMode?.name ?? "选一个模式"))
+                        .font(.footnote.weight(.semibold)).foregroundColor(ds.ink)
+                    Text(subTitle).font(.caption2).foregroundColor(.secondary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
+                Spacer(minLength: 6)
+                Text(panelOpen ? "收起" : "换模式")
+                    .font(.caption2.weight(.semibold)).foregroundColor(ds.accentDeep)
+                Image(systemName: panelOpen ? "chevron.up" : "chevron.down")
+                    .font(.system(size: 9, weight: .bold)).foregroundColor(ds.accentDeep)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(ds.card)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(ds.hairline, lineWidth: 1))
+            .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 2)
+    }
+
+    private var subTitle: String {
+        if smartOn { return "粘对方的话，发出去就自动出句" }
+        guard let m = curMode else { return "点开挑一个场合" }
+        let w = ModeSOP.when(m.id)
+        return w.isEmpty ? m.desc : w
+    }
+
     // MARK: - 键盘面板（精致版）
 
     private var keyboardPanel: some View {
         VStack(spacing: 0) {
+            modeSummary
+            if panelOpen {
             // 分组标签
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 7) {
@@ -272,29 +313,7 @@ struct ContentView: View {
                 .layoutPriority(1)
             }
 
-            // 当前模式：一句话讲清「这个模式什么时候用」
-            if let m = curMode, !smartOn {
-                HStack(spacing: 6) {
-                    Text(m.em).font(.system(size: 13))
-                    Text("\(m.name)：").font(.caption.weight(.semibold)).foregroundColor(ds.ink)
-                    Text(ModeSOP.when(m.id).isEmpty ? m.desc : ModeSOP.when(m.id))
-                        .font(.caption).foregroundColor(.secondary)
-                        .lineLimit(1).minimumScaleFactor(0.8)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 14).padding(.top, 2).padding(.bottom, 6)
-            } else if smartOn {
-                HStack(spacing: 6) {
-                    Text("🪄").font(.system(size: 13))
-                    Text("智能模式：只把对方那句话粘进来，自动判场景出句（恋爱 → 模式 → 通用）")
-                        .font(.caption).foregroundColor(.secondary)
-                        .lineLimit(2).minimumScaleFactor(0.85)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 14).padding(.top, 2).padding(.bottom, 6)
-            }
-
-            // 阶段条
+            // 阶段条（只在手动模式、展开面板时出现）
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 7) {
                     ForEach(db.stages, id: \.self) { s in
@@ -319,11 +338,11 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 14)
             }
-            .padding(.top, 10).padding(.bottom, 10)
+            .padding(.top, 4).padding(.bottom, 10)
+            }
 
-            // 操作栏
+            // 操作栏（只留高频：粘贴 / 截图 / 智能开关 / 出句 / 更多）
             HStack(spacing: 8) {
-                squareAction("🧹", tint: ds.card) { clearAll() }
                 screenshotButton
                 squareAction("📋", tint: ds.card) { pasteText() }
                 Button {
@@ -357,8 +376,21 @@ struct ContentView: View {
                 .buttonStyle(.plain)
                 .disabled(generating || (!smartOn && curMode == nil))
                 .opacity((!smartOn && curMode == nil) ? 0.5 : 1)
-                squareAction("🔥", tint: ds.pinkSoft) { generate(theirMsg: "") }
-                squareAction("💘", tint: ds.pinkSoft) { practice() }
+                Menu {
+                    Button("🔥 热门灵感") { generate(theirMsg: "") }
+                    Button("🧹 清空上下文") { clearAll() }
+                    Button("💘 练习一句") { practice() }
+                    Button("📖 接话手册") { showHandbook = true }
+                    Button("❓ 使用说明") { showGuide = true }
+                } label: {
+                    Text("⋯").font(.system(size: 18, weight: .bold))
+                        .frame(width: 42, height: 46)
+                        .background(ds.card)
+                        .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous)
+                            .stroke(ds.hairline, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 12)
@@ -369,7 +401,10 @@ struct ContentView: View {
     private func modeCell(_ m: ModeItem) -> some View {
         let selected = curMode?.id == m.id
         return Button {
-            withAnimation(.easeInOut(duration: 0.12)) { curMode = m }
+            withAnimation(.easeInOut(duration: 0.15)) {
+                curMode = m
+                panelOpen = false      // 选完就收起，主屏保持干净
+            }
         } label: {
             VStack(spacing: 4) {
                 Text(m.em).font(.system(size: 20))
@@ -492,6 +527,14 @@ struct ContentView: View {
 
     // MARK: - 动作
 
+    /// 发完话直接出句：一步到底，不用再点「生成」
+    private func sendAndGenerate() {
+        let t = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        input = ""
+        generate(theirMsg: t)
+    }
+
     private func sendIncoming() {
         let t = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
@@ -516,16 +559,18 @@ struct ContentView: View {
             return
         }
         input = s
-        SharedStore.appendHistory(role: "them", text: s)
-        history = SharedStore.historyMessages()
-        status = "📋 已粘贴并加入上下文，点 ✨ 生成"
-        showingResults = true
+        status = "📋 已粘贴，直接出句"
+        generate(theirMsg: s)
     }
 
     private func generate(theirMsg: String) {
         if !theirMsg.isEmpty {
-            SharedStore.appendHistory(role: "them", text: theirMsg)
-            history = SharedStore.historyMessages()
+            // 同一条话只记一次，避免重复累加上下文
+            let last = history.last(where: { $0.role == "them" })?.text
+            if last != theirMsg {
+                SharedStore.appendHistory(role: "them", text: theirMsg)
+                history = SharedStore.historyMessages()
+            }
         }
         // 🪄 智能识别：自动识别关系+意图，检索真实话术（离线可用）
         if smartOn {
