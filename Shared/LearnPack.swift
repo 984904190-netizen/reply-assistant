@@ -236,4 +236,33 @@ final class LearnPackStore: ObservableObject {
         updateState = pack == nil ? "没连上，先粘贴导入" : "没连上，离线照用现有的"
         return ""
     }
+
+    // MARK: - 全自动联网训练
+
+    private static let autoAtKey = "LearnPackAutoCheckAt"
+    private static let autoTimesKey = "LearnPackAutoRounds"
+
+    /// 给用户看的一句话：上次自己联网学是什么时候、一共跑了几轮
+    var autoCheckText: String {
+        let times = UserDefaults.standard.integer(forKey: Self.autoTimesKey)
+        guard let at = UserDefaults.standard.object(forKey: Self.autoAtKey) as? Date else {
+            return "还没自动学过，下次打开会自动拉"
+        }
+        let f = DateFormatter()
+        f.dateFormat = "MM-dd HH:mm"
+        return "上次自动学 \(f.string(from: at)) · 已自动跑 \(times) 轮"
+    }
+
+    /// 打开 App、回到前台、隔一段时间都会走这里：够了间隔就真去联网拉一次
+    @MainActor
+    func autoCheckIfDue(minGapHours: Double = 6) async {
+        if isChecking { return }
+        let last = UserDefaults.standard.object(forKey: Self.autoAtKey) as? Date
+        if let last, Date().timeIntervalSince(last) < minGapHours * 3600 { return }
+        await checkForUpdate()
+        UserDefaults.standard.set(Date(), forKey: Self.autoAtKey)
+        UserDefaults.standard.set(UserDefaults.standard.integer(forKey: Self.autoTimesKey) + 1,
+                                  forKey: Self.autoTimesKey)
+        objectWillChange.send()
+    }
 }
