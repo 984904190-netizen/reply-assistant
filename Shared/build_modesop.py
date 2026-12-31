@@ -37,6 +37,8 @@ from modesop_part30 import PATCH30
 from modesop_part31 import PATCH31
 from modesop_part32 import PATCH32
 from modesop_part33 import PATCH33
+from modesop_part34 import PATCH34
+from modesop_part35 import PATCH35
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -76,7 +78,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -98,7 +100,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v128",
+    "版本": "v130",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -387,6 +389,25 @@ meta = {
                  "闪电新闻「济南话墙」（刚赛来、干么来、滋洇）",
                  "潮新闻《山东车牌之歌爆火出圈》（倒装句成梗、一个「叨」字管夹菜）"],
          "模式": [p["id"] for p in PATCH33]},
+        {"版本": "v129", "日期": "2027-01-01", "内容": "方言人设组收尾上批：四川孬妹 8 技巧 8 句 2 对话、台式腔调 8 技巧 8 句 2 对话（巴适夸结果、安逸夸状态、得板只加一次、川话不用「吗」、不存在接道歉、不摆了带细节、讲抻抖；台式一句一个语气词、啦放软不定死、欸表惊讶、耶软拒绝、喔叮嘱、嘛讲道理、超只夸、少用「好吧」）",
+         "来源": ["四川省社会科学院《四川方言恭维语简论》（巴适与安逸是万能恭维词；巴适偏结果体验、安逸偏状态感受）",
+                 "江西财经大学转载稿《四川地方称呼》（得板＝非常，巴适得板比单说更有口语色彩）",
+                 "豆丁《四川话与普通话的各种区别》（抻抖＝平整/清楚/好看；瓜、宝＝傻；恼火、麻咋）",
+                 "《四川话整合版》（语气词没得、的嘛、噶、老、嘞、嘛、噻、哒；川话不用「吗」；不摆了、不存在、冲壳子、空了吹、涮坛子）",
+                 "金锄头《成都和四川方言词语汇释》（不摆了、大声武气、打烂条）",
+                 "《华文教学与研究》两岸语气标记比较（台湾国语啦、的啦、喔、耶是台湾腔代表；无「是吧/好吧/对吧」用法）",
+                 "John Benjamins《The utterance-final particle la in Taiwan Mandarin》（啦预告补充，用于同意会削弱强度）",
+                 "哈佛 DASH《Gendered Use of Sentence-Final Particles in Taiwan Mandarin》（欸/耶是提请注意与惊讶，喔最常用）",
+                 "《从台湾娱乐节目看当地的语言文化特色》（语气虚词特别多：哦、啦、啊、嘛、吗、吧、耶）"],
+         "模式": [p["id"] for p in PATCH34]},
+        {"版本": "v130", "日期": "2027-01-01", "内容": "全库最薄两档补厚：登门槛求助 8 技巧 8 句 2 对话、留面子让步 8 技巧 8 句 2 对话（第一步小到顺手且不谈钱、两步相关、第二步明说是大忙、加码重新问、被加码时停在答应那一步；让步等对方拒了再让、一次比一次小、先问条件、让价换条件、熟人当帮忙生人当谈判、隔天再答、落地写清、留一条不让的线）",
+         "来源": ["Freedman & Fraser 1966《Compliance Without Pressure: The Foot-in-the-Door Technique》（小请求先过再提相关的较大请求，后续答应率明显更高）",
+                 "中科大心理教育中心《登进门坎效应》（小招牌先挂超半数答应放大招牌，直接提不足 20%；请愿签字几乎都照办）",
+                 "Yu-kai Chou《Foot-in-the-Door Technique》（52.8% 对 22.2%；第一步给报酬效应消失；第一步要真容易真自愿）",
+                 "Cialdini 等 1975《Reciprocal Concessions Procedure: The Door-in-the-Face Technique》（极端请求被拒再提小的，答应率约翻倍；对方没拒过就不起作用）",
+                 "Tusing & Dillard 2000《The Psychological Reality of the Door-in-the-Face》（熟人看成求助、生人看成谈判；大请求在前让第二个显得没那么贵）",
+                 "《Meta-Analysis of Foot-in-the-Door and Door-in-the-Face》（两步策略都是第一步不是目标、第二步才是）"],
+         "模式": [p["id"] for p in PATCH35]},
     ],
 }
 
