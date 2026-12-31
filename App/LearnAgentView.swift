@@ -4,6 +4,7 @@ import UIKit
 /// 学习体页面：判场景 → 给技巧 → 出可直接发的句子 → 你教它一句真人原话
 struct LearnAgentView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var store = LearnStore.shared
     @ObservedObject private var packs = LearnPackStore.shared
 
@@ -44,6 +45,9 @@ struct LearnAgentView: View {
                 }
             }
             .sheet(isPresented: $showPicker) { pickerSheet }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Task { await autoRefresh() } }
+            }
             .overlay(alignment: .bottom) {
                 if !hint.isEmpty {
                     Text(hint)
@@ -113,13 +117,20 @@ struct LearnAgentView: View {
             if !packs.updateState.isEmpty {
                 Text(packs.updateState).font(.caption2).foregroundStyle(accent)
             }
+            Text(packs.autoCheckText).font(.caption2).foregroundStyle(.secondary)
             Text("自动拉的是我筛过的包（真人做法，不是模型现编）；拉到不合规的句子会当场挡掉。")
                 .font(.caption2).foregroundStyle(.tertiary)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
-        .onAppear { Task { await refreshPack() } }
+        .onAppear { Task { await autoRefresh() } }
+    }
+
+    private func autoRefresh() async {
+        await packs.autoCheckIfDue()
+        if !packs.updateState.isEmpty { flash(packs.updateState) }
+        if let p = plan { plan = LearnAgent.plan(raw: input, modeId: p.modeId) }
     }
 
     private func refreshPack() async {
