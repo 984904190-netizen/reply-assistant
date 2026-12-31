@@ -254,8 +254,9 @@ final class LearnPackStore: ObservableObject {
     }
 
     /// 打开 App、回到前台、隔一段时间都会走这里：够了间隔就真去联网拉一次
+    /// 默认 0.5 小时——电脑端每小时刷新一轮学习包，手机半小时拉一次就够跟上
     @MainActor
-    func autoCheckIfDue(minGapHours: Double = 6) async {
+    func autoCheckIfDue(minGapHours: Double = 0.5) async {
         if isChecking { return }
         let last = UserDefaults.standard.object(forKey: Self.autoAtKey) as? Date
         if let last, Date().timeIntervalSince(last) < minGapHours * 3600 { return }
