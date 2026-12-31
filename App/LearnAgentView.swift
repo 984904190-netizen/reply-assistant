@@ -45,7 +45,7 @@ struct LearnAgentView: View {
                 }
             }
             .sheet(isPresented: $showPicker) { pickerSheet }
-            .onChange(of: scenePhase) { _, phase in
+            .onChange(of: scenePhase) { phase in
                 if phase == .active { Task { await autoRefresh() } }
             }
             .overlay(alignment: .bottom) {
