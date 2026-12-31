@@ -20,6 +20,7 @@ from modesop_part13 import PATCH13
 from modesop_part14 import PATCH14
 from modesop_part15 import PATCH15
 from modesop_part16 import PATCH16
+from modesop_part17 import PATCH17
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -59,11 +60,18 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17:
     _m = _by_id.get(_p["id"])
     if _m is None:
-        print("!! 补丁找不到模式", _p["id"])
-        continue
+        if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
+            _m = {"id": _p["id"], "group": _p.get("group", "生活社交"),
+                  "name": _p["name"], "何时用": _p.get("何时用", ""),
+                  "keyword": list(_p.get("keyword", [])), "技巧": [], "lines": []}
+            MODES.append(_m)
+            _by_id[_m["id"]] = _m
+        else:
+            print("!! 补丁找不到模式", _p["id"])
+            continue
     for _t in _p.get("add_技巧", []):
         if _t not in _m["技巧"]:
             _m["技巧"].append(_t)
@@ -74,7 +82,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v111",
+    "版本": "v112",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -189,6 +197,19 @@ meta = {
                  "丁香园「借调十问：编制不动、三类困难、半年到一年、核心业务不断」",
                  "今日头条南都小吏「去不去都给准话」/腾讯网豆瓣实帖「拒绝借调要请直属领导帮争取」"],
          "模式": [p["id"] for p in PATCH16]},
+        {"版本": "v112", "日期": "2026-12-31", "内容": "学习型补丁第十二批：客户拜访回访（新）、租房买房押金、医院学校办事、AA 与合伙（新）、亲戚饭桌追问 5 个模式追加 20 条技巧、30 句、10 段对话；新增 2 模式（145→147）",
+         "来源": ["IMA 企业知识库「回访四场景模板：成交后只问顺不顺不同时推销、久不来只给理由不追问」",
+                 "IMA 福耀玻璃案例「拜访后第3天跟进：提上次交流、方案已整理、给两个时间选项」",
+                 "澎湃新闻《退租押金该退多少：自然损耗属折旧不赔、签约丑话在前附清单、入住退房拍照留痕》",
+                 "广州市总工会《提灯定损：扣款逐项要条款与票据》、北京12348「违约金过高可调减」",
+                 "人民网健康《聪明就医三四五：资料全、药物清、重点突出、时间线陈述》",
+                 "百度健康「主诉-病程-伴随顺序陈述、复述确认医嘱、术语请医生通俗化」",
+                 "家长-老师沟通文「现象+家里试过+请教三段式、平时也聊孩子的好变化」",
+                 "牛企老板俱乐部《把丑话说在前面：投入/分配/退出白纸黑字、退出不敢谈是危险信号》",
+                 "上海坤瀚律师团队「工资是劳动报酬分红是资本回报、亏损与退出条款写清」",
+                 "简单创「先扣成本薪酬再按约定分配」",
+                 "今日头条《春节灵魂拷问应对：语气软态度稳、模糊化反夸》、灰蓝书签《追问工资3招：反向提问、幽默化解、温柔重定义》"],
+         "模式": [p["id"] for p in PATCH17]},
     ],
 }
 
