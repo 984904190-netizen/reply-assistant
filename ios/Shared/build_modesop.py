@@ -27,6 +27,7 @@ from modesop_part20 import PATCH20
 from modesop_part21 import PATCH21
 from modesop_part22 import PATCH22
 from modesop_part23 import PATCH23
+from modesop_part24 import PATCH24
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -66,7 +67,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -88,7 +89,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v118",
+    "版本": "v119",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -267,6 +268,14 @@ meta = {
                  "广州南源街12345案例（装修法定休息日全天及午休夜间禁高噪）",
                  "荆州e线民生律师答复（装修规约押金有约束力、劝阻留痕是投诉前置）"],
          "模式": [p["id"] for p in PATCH23]},
+        {"版本": "v119", "日期": "2026-12-31", "内容": "学习型补丁第十九批（心理技巧类）：巴纳姆破冰、登门槛求助、留面子让步、富兰克林借力、锚定开价 5 个新模式，24 条技巧、26 句、10 段对话",
+         "来源": ["元宝分享《巴纳姆效应100句》（只吸收说两面/留弹性/正面归因/点到就收配方，不搬句子）",
+                 "中国网·中国青年网《职场新人 小心这些心理学套路》（登门槛、留面子、低球、过度理由、被动依从六种依从策略及职场实例）",
+                 "生命时报《请别人帮忙是个技术活》（弗里德曼与弗雷瑟1966签字竖牌实验17%对55%、查尔迪尼1975门前技术50%对16.7%）",
+                 "世界经济论坛《赢得谈判的9种科学策略》（先开价锚定、记住保留价值、模仿行为扩大共赢）",
+                 "网易《无形之锚》（对比效应：西装与领带的参照顺序、隐蔽锚点）",
+                 "科普中国《锚定效应》（原价999现价199套路、反锚三招：提前自我锚定、屏蔽无效锚点、杜绝情绪化决策）"],
+         "模式": [p["id"] for p in PATCH24]},
     ],
 }
 
