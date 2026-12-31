@@ -51,6 +51,8 @@ from modesop_part44 import PATCH44
 from modesop_part45 import PATCH45
 from modesop_part46 import PATCH46
 from modesop_part47 import PATCH47
+from modesop_part48 import PATCH48
+from modesop_part49 import PATCH49
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -90,7 +92,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -112,7 +114,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v142",
+    "版本": "v144",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -582,6 +584,26 @@ meta = {
                  "羊城晚报《车位被占 如何正确维权》（划车扎胎泼漆一旦造成财物损毁有理变没理；找物业是最简单的办法，物业不作为可依物业服务合同追责）",
                  "法治周末《该如何根治僵尸车现象》（长期占位可拍车辆长期未动状态、用交管 12123 一键挪车留记录；联系不上就在车身与公告栏贴限期驶离通知拍照留证；再分类找消防 110 街道 12345；最后诉讼主张驶离与占用费）"],
          "模式": [p["id"] for p in PATCH47]},
+        {"版本": "v143", "日期": "2027-01-01", "内容": "学习型补丁第四十三批：锚定开价、富兰克林借力两档 5 句/4 技巧补厚，追加 16 条技巧、16 句（对话样本进学习包）",
+         "来源": ["哈佛谈判项目 Price Anchoring 101、When to Make the First Offer（先出价即锚、区间报价、精确数字）",
+                 "华盛顿大学法学院《谈判培训第二期 单一问题谈判》（首报价按目标不按底线、支撑区间宽度约两成）",
+                 "Sage《The Language of Negotiation》（首报价过高会被拒谈、过低白送利润、保留点早说吃亏）",
+                 "企赢培训学院《采购谈判 别再只会说再便宜点》（拆成本结构、让步换条件、沉默等价、当场书面确认）",
+                 "Unanswered《How can I politely negotiate a lower price》（先做功课、拿同类成交价当依据、目标价与最高价）",
+                 "山东大学心理健康教育与咨询中心《朋友是靠麻烦出来的》《以影知心 情书中的富兰克林效应》",
+                 "Marie Claire《越麻烦他他却越喜欢你》、Geoffrey Chen《Why Might Helping Someone Make Us Like Them More》",
+                 "中国心理网《心理小知识 富兰克林效应》、光明网《真正的人际关系高手都是麻烦精》"],
+         "模式": [p["id"] for p in PATCH48]},
+        {"版本": "v144", "日期": "2027-01-01", "内容": "学习型补丁第四十四批：催生二胎、劝长辈防保健品两档补厚（长辈家人组 5 句档清零），追加 16 条技巧、16 句（对话样本进学习包）",
+         "来源": ["搜狐《柔性沟通与结构化表达 父母催生二胎怎么回不吵架》",
+                 "新黄河《信心理问答 在代际碰撞中寻找温柔的平衡》",
+                 "中华网《婆家催生二胎 高情商回应话术》、搜狐《婆婆催我生二胎 我说出条件家里不再提了》",
+                 "央视网《00后整顿亲戚圈成热梗 怎样的相处才是理想模式》",
+                 "北京市市场监管局《保健食品护老提升专项行动第二批典型案例》",
+                 "市场监管总局《食品安全专题新闻发布会实录》（保健品与保健食品之别、三认清一选好一留存）",
+                 "澎湃新闻《内江市315消费维权警示 涉老保健品欺诈 温柔陷阱》",
+                 "光明网转新华网《保健品营养指导乱象调查》、宿州市与江山市市场监管局典型案例"],
+         "模式": [p["id"] for p in PATCH49]},
     ],
 }
 
