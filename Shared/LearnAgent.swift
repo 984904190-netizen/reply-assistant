@@ -105,7 +105,8 @@ enum LearnAgent {
     /// 学习体出句：智能判模式 → 先放你教过的句子 → 再补内置句 → 附两条技巧
     static func plan(_ raw: String) -> Plan? {
         guard let m = ModeSOP.matchSmart(raw) else { return nil }
-        return plan(raw: raw, modeId: m.id, hitText: m.hit, score: m.score, group: m.group, name: m.name)
+        return plan(raw: raw, modeId: m.id, hitText: m.hit, score: m.score,
+                    group: ModeSOP.groupName(m.id), name: ModeSOP.modeName(m.id))
     }
 
     /// 指定模式出句（手动挑模式、或教完一句立刻看效果）

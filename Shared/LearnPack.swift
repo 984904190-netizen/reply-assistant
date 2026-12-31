@@ -176,7 +176,6 @@ final class LearnPackStore: ObservableObject {
     }
 
     var version: String { pack?.version ?? "未导入" }
-}
 
     // MARK: - 自己联网更新
 
@@ -237,3 +236,4 @@ final class LearnPackStore: ObservableObject {
         updateState = pack == nil ? "没连上，先粘贴导入" : "没连上，离线照用现有的"
         return ""
     }
+}
