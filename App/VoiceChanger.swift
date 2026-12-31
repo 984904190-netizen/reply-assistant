@@ -132,7 +132,12 @@ enum VoiceChanger {
     /// 走的是和电脑版一模一样的 WSOLA+共振峰滤波链路，音色比本机「变调」自然一档。
     /// id 里的后缀就是电脑端预设名（nature/deep/clear）。
     static let pcVoices: [VoiceOption] = [
-        VoiceOption(id: "pc_magnetic", name: "磁性低音·视频同款", emoji: "🎩", direction: "女→男"),
+        /// 电脑端 Z4 去重音链路（变声服务.py preset=z4/z4b）：单次 RVC male_us key -18
+        /// + EQ_FINAL + 低频重击轻压 + 响度对齐，与「转换录音_清晰男声.bat」默认输出同一链路。
+        /// 慢（约 35 秒/12 秒音频，另加约 10 秒模型加载），但音色是 RVC 真人男声底子。
+        VoiceOption(id: "pc_z4",  name: "Z4 去重音·电脑RVC", emoji: "⭐", direction: "女→男"),
+        VoiceOption(id: "pc_z4b", name: "Z4b 更稳·电脑RVC", emoji: "🎩", direction: "女→男"),
+        VoiceOption(id: "pc_magnetic", name: "磁性低音·视频同款", emoji: "🎧", direction: "女→男"),
         VoiceOption(id: "pc_direct", name: "女变男声·直达", emoji: "🧔", direction: "女→男"),
         VoiceOption(id: "pc_nature", name: "男声·自然", emoji: "🎧", direction: "女→男"),
         VoiceOption(id: "pc_deep",   name: "男声·低沉", emoji: "🧔", direction: "女→男"),
@@ -169,7 +174,8 @@ enum VoiceChanger {
 
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
-        req.timeoutInterval = 180
+        // Z4/Z4b 走电脑端 RVC 神经换声，长录音可能要几分钟，放宽到 10 分钟
+        req.timeoutInterval = 600
         req.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
         req.httpBody = wav
 

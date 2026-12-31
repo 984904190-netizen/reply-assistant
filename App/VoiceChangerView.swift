@@ -502,7 +502,7 @@ struct VoiceChangerView: View {
     private var modeDesc: String {
         switch mode {
         case .pc:
-            return "用电脑上那台已经调好的变声引擎：录音从手机发过去，男声传回来。音色比本机变调自然一档，不花钱。"
+            return "录音从手机发到电脑换完传回来。Z4 / Z4b 走电脑端 RVC 神经换声（和「转换录音_清晰男声.bat」同链路，音色最像真人男声，约 35 秒/12 秒音频，慢请等一下）；其余几档走 DSP 变调，几秒就回。不花钱。"
         case .local:
             return "不注册、不要 Key、不联网、完全免费。默认就是「磁性低音」，录一段话点变声直接出低沉磁性男声，音频不上传。"
         case .ai:
