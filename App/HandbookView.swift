@@ -270,5 +270,29 @@ struct HandbookView: View {
                                     lines: flat))
             }
         }
+
+        // 模式话术 SOP：职场/体制内/黑话/谋略/人情/长辈/砍价/生活/难题，按模式逐个列出
+        if let mnurl = Bundle.main.url(forResource: "ModeSOP", withExtension: "json"),
+           let mndata = try? Data(contentsOf: mnurl),
+           let mnroot = try? JSONSerialization.jsonObject(with: mndata) as? [String: Any],
+           let mm = mnroot["modes"] as? [[String: Any]] {
+            for s in mm {
+                let ts = (s["技巧"] as? [[String: Any]]) ?? []
+                let techs = ts.map { t in
+                    Technique(principle: (t["原则"] as? String) ?? "",
+                              formula: (t["公式"] as? String) ?? "",
+                              example: (t["例子"] as? String) ?? "—")
+                }
+                let flat = (s["lines"] as? [String]) ?? []
+                if flat.isEmpty { continue }
+                let g = (s["group"] as? String) ?? ""
+                scenes.append(Scene(key: "mode_" + ((s["id"] as? String) ?? UUID().uuidString),
+                                    name: (g.isEmpty ? "" : g + "·") + ((s["name"] as? String) ?? ""),
+                                    books: "模式话术固定 SOP（硬指标）",
+                                    when: (s["何时用"] as? String) ?? "",
+                                    techniques: techs,
+                                    lines: flat))
+            }
+        }
     }
 }

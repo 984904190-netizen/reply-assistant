@@ -525,6 +525,14 @@ struct ContentView: View {
             return
         }
         guard let mode = curMode else { return }
+        // 🧩 模式话术 SOP（硬指标）：选中模式命中本地模式库就先出本地句子，离线可用、不烧 API
+        if let ms = ModeSOP.plan(modeId: mode.id, hint: theirMsg) {
+            showingResults = true
+            status = ""
+            generating = false
+            results = [ms.badge] + ms.replies
+            return
+        }
         generating = true
         showingResults = true
         results = ["⏳ 生成中…"]
