@@ -39,6 +39,8 @@ from modesop_part32 import PATCH32
 from modesop_part33 import PATCH33
 from modesop_part34 import PATCH34
 from modesop_part35 import PATCH35
+from modesop_part36 import PATCH36
+from modesop_part37 import PATCH37
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -78,7 +80,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -100,7 +102,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v130",
+    "版本": "v132",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -408,6 +410,27 @@ meta = {
                  "Tusing & Dillard 2000《The Psychological Reality of the Door-in-the-Face》（熟人看成求助、生人看成谈判；大请求在前让第二个显得没那么贵）",
                  "《Meta-Analysis of Foot-in-the-Door and Door-in-the-Face》（两步策略都是第一步不是目标、第二步才是）"],
          "模式": [p["id"] for p in PATCH35]},
+        {"版本": "v131", "日期": "2027-01-01", "内容": "趣味工具组最薄两档补厚：藏头诗 8 技巧 8 句 2 对话、恋爱测试 8 技巧 8 句 2 对话（藏头先定藏字对象句式、首字对才算、七言四＋三断五言两＋三、偶数句同辙、虚字要组词、读不通换句不换字、生僻字换同音并注明、送人前连读首字并查句式；测试三层由浅入深、各写各的再交换、结果只说倾向、先问意愿说边界、一次六题限时、敏感题只谈看法、自己也要答一遍、当话头不当判分）",
+         "来源": ["DeerTools《藏头诗生成器》说明页（藏头只要求首字连成句，不押韵也算；二四句押同辙；七言四＋三、五言两＋三；虚字要组词；生僻字换同音并注明；机器写的诗常见首字错、句式混、偶数句不押韵）",
+                 "中国楹联学会《嵌名联之三要五忌》（三要合律自然切题；五忌贬其义、倒其序、改其声、假其字、悖其实；不能为嵌字强造新词、故用僻典）",
+                 "楹联网梁健《嵌字联的创作》（嵌字要无痕，不能以所嵌之字害意）",
+                 "腾讯新闻《如何写出更有古诗词格调的藏头诗》（七言首字可不论平仄；五言平平仄仄平句藏仄声字会造成孤平）",
+                 "Aron 等 1997 三组递进式互问 ／ Greater Good in Action 版说明（分三组各 12 题、各 15 分钟；先确认双方都愿意分享；研究测的是亲近感，没测是否相爱）",
+                 "浙江大学心理健康教育与咨询中心《帮助你建立情感联结的36个问题》（三组由浅入深，最后对视四分钟）",
+                 "问卷星《情侣默契问答》系列（基础默契、心动回忆、底线真心话、未来规划四层；规则禁止敷衍、答完交换查看）"],
+         "模式": [p["id"] for p in PATCH36]},
+        {"版本": "v132", "日期": "2027-01-01", "内容": "游戏社交与节日祝福各补一档：游戏搭讪 8 技巧 8 句 2 对话、春节拜年 8 技巧 8 句 2 对话（搭讪开场给邀约＋时段＋位置、先当个好队友、别盘问真假玩家和声音长相、接一句再问、先打短局、玩过再要好、不主动问真名电话住址、被拒不纠缠；拜年先加称呼、一条一件具体事、祝愿按对象换落点、感谢举真事、对领导不用发财话、绕开避讳词、当天上午单发、发完不等回）",
+         "来源": ["DOR《游戏好友与开黑队友怎么找：组队资料和招募模板》（写清段位、模式、位置、上线时间、语音需求；第一次只用游戏昵称与平台内联系；先打一两局压力低的模式；看是否简短沟通、是否尊重约定结束时间）",
+                 "Cold Approach《How to Meet Gamer Women》（先当个好队友，报点和一句「nice one」比夸长相有用；别盘问是否真玩家、别提性别声音长相；没成朋友前别要照片年龄住址；说一句就留空间；被拒照常当队友）",
+                 "GSPOT《Let's Play Together》（只发「hi」等于把活儿全丢给对方；有效开场同时回答邀什么、什么时候、为什么是你）",
+                 "NGA 帖《怎么温和又不失礼貌地向女生要微信》（先聊游戏让话题自己落到加好友；当同好不当猎物；对方冷淡就收）",
+                 "17173《二次元脱单圣经》（从「你推的是谁」「这角色怎么玩」开始，别问哪里人几岁要照片）",
+                 "掌阅《秘书工作手记3：学会办事》（祝福套路：专门称呼＋具体感谢＋实际祝福＋恭敬署名；给领导别用「财源广进」「恭喜发财」；当天上午发别赶零点；对回复别执着）",
+                 "太平洋家居《给亲友拜年：用模板改出自然文案》（称呼＋近况或感谢＋祝愿＋署名；不熟别用亲昵称呼；没细节宁可省）",
+                 "今日头条《元旦、春节祝福语，别毁在复制粘贴上》（对象决定语气，别给爸妈写事业蒸蒸日上；具体的事击败华丽词；查节日名称呼与这句话换人是否还成立）",
+                 "佛山Plus《新年问候不敷衍》（加专属称呼、结合年度经历、匹配关系、简短不等于敷衍）",
+                 "DeerTools《新年祝福语》避讳表（没钱、晦气、倒闭、散伙、砸了、白干、不行了要绕开；给长辈别开玩笑讨红包；给九十多岁的老人别说长命百岁）"],
+         "模式": [p["id"] for p in PATCH37]},
     ],
 }
 
