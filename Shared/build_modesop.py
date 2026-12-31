@@ -21,6 +21,7 @@ from modesop_part14 import PATCH14
 from modesop_part15 import PATCH15
 from modesop_part16 import PATCH16
 from modesop_part17 import PATCH17
+from modesop_part18 import PATCH18
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -60,7 +61,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -82,7 +83,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v112",
+    "版本": "v113",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -210,6 +211,17 @@ meta = {
                  "简单创「先扣成本薪酬再按约定分配」",
                  "今日头条《春节灵魂拷问应对：语气软态度稳、模糊化反夸》、灰蓝书签《追问工资3招：反向提问、幽默化解、温柔重定义》"],
          "模式": [p["id"] for p in PATCH17]},
+        {"版本": "v113", "日期": "2026-12-31", "内容": "学习型补丁第十三批：房产中介行话、职场黑话翻译、以退为进、反客为主 4 个模式追加 20 条技巧、24 句、8 段对话",
+         "来源": ["搜狐《同一套房两套谈法》「先查同栋近三月成交价、问房东为何卖能等多久、一口价带依据当天不加价、用付款方式与交期换价格、别先问最低多少」",
+                 "上观新闻《一中介分饰两角吃26万差价》「托底协议与居间协议两套价、不让上下家见面、法院判吃差价要赔」",
+                 "中新网《二手房业主被降价逼疯》「挑房源毛病压预期、拿隔壁低价制造紧迫、业主反问客户细节识破套底价」",
+                 "腾讯《说不说黑话都要好好说话》与澎湃《半月谈·黑话太多干扰职场生态》「对齐=核对口径、拉通=协调串起来、颗粒度=粗细、抓手=切入点、沉淀=积累留存」",
+                 "经济观察网《谈判力·5F策略》「准备充分就率先提议、多方案同步提、有计划留出让步空间」",
+                 "经理人网《谈判艺术》「条件句代替是或否、先锁门再掏钥匙、单议题转多议题」",
+                 "人人文库《谈判七个落地技巧》「锚定要给理由、说完就停、每次让步换一样东西、幅度递减」",
+                 "当当《谈判制胜21条军规》目录「没有免费的礼物、起点要高、不接受第一次报价」",
+                 "HBS《Negotiation Strategies》「先开价且偏高、但别高到对方走人」"],
+         "模式": [p["id"] for p in PATCH18]},
     ],
 }
 
