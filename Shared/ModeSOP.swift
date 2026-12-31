@@ -98,29 +98,77 @@ enum ModeSOP {
         load()
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.count >= 2, !modes.isEmpty else { return nil }
+        guard let hit = matchSmart(text),
+              let m = modes[hit.id],
+              let base = plan(modeId: hit.id, hint: text) else { return nil }
+        let smartBadge = m.group.isEmpty
+            ? "🧠 智能·模式SOP · \(m.name)"
+            : "🧠 智能·模式SOP · \(m.group) · \(m.name)"
+        return Result(badge: smartBadge, replies: base.replies)
+    }
+
+    struct Match {
+        let id: String
+        let score: Int
+        let hit: String
+    }
+
+    /// 智能判模式（学习体复用同一套判据，保证两边不打架）
+    static func matchSmart(_ raw: String) -> Match? {
+        load()
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.count >= 2, !modes.isEmpty else { return nil }
         var bestId = ""
         var bestScore = 0
         var bestHit = 0
+        var bestWord = ""
         for id in smartOrder {
             guard let m = modes[id] else { continue }
             var sc = 0
             var longest = 0
+            var word = ""
             for k in m.keywords where text.contains(k) {
                 sc += k.count >= 3 ? 3 : 2
-                longest = max(longest, k.count)
+                if k.count > longest {
+                    longest = k.count
+                    word = k
+                }
             }
             // 分高者胜；同分时命中的关键词更长者胜（更具体）
             if sc > bestScore || (sc == bestScore && sc > 0 && longest > bestHit) {
                 bestScore = sc
                 bestId = id
                 bestHit = longest
+                bestWord = word
             }
         }
-        guard bestScore >= 2, let m = modes[bestId], let base = plan(modeId: bestId, hint: text) else { return nil }
-        let smartBadge = m.group.isEmpty
-            ? "🧠 智能·模式SOP · \(m.name)"
-            : "🧠 智能·模式SOP · \(m.group) · \(m.name)"
-        return Result(badge: smartBadge, replies: base.replies)
+        guard bestScore >= 2, !bestId.isEmpty else { return nil }
+        return Match(id: bestId, score: bestScore, hit: bestWord)
+    }
+
+    static func groupName(_ modeId: String) -> String {
+        load()
+        return modes[modeId]?.group ?? ""
+    }
+
+    static func modeName(_ modeId: String) -> String {
+        load()
+        return modes[modeId]?.name ?? ""
+    }
+
+    /// 手动挑模式时也算一下分，界面用来解释「为什么判到这个模式」
+    static func score(_ raw: String, modeId: String) -> Int {
+        load()
+        guard let m = modes[modeId] else { return 0 }
+        return m.keywords.filter { raw.contains($0) }
+            .reduce(0) { $0 + ($1.count >= 3 ? 3 : 2) }
+    }
+
+    static func hitWord(_ raw: String, modeId: String) -> String {
+        load()
+        guard let m = modes[modeId] else { return "" }
+        return m.keywords.filter { raw.contains($0) }
+            .max { $0.count < $1.count } ?? ""
     }
 
     /// 智能识别的遍历顺序：专项组优先，恋爱向/万能排最后

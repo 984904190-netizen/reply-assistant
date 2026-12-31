@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var showVoiceChanger = false
     @State private var showKeyboardHelp = false
     @State private var showGuide = false
+    @State private var showLearnAgent = false
     @State private var panelOpen = false
     @AppStorage("guide_seen_v99") private var guideSeen = false
     @State private var showingResults = false
@@ -47,6 +48,8 @@ struct ContentView: View {
                         toolbarIcon("❓") { showGuide = true }
                         toolbarIcon("🎙️") { showVoiceChanger = true }
                         Menu {
+                            Button("🧠 学习体（自己学真人句）") { showLearnAgent = true }
+                            Divider()
                             Button("📖 接话手册") { showHandbook = true }
                             Button("📚 句子库") { showQuoteLibrary = true }
                             Button("⌨️ 键盘启用检测") { showKeyboardHelp = true }
@@ -66,6 +69,7 @@ struct ContentView: View {
             .sheet(isPresented: $showQuoteLibrary) { QuoteLibraryView() }
             .sheet(isPresented: $showHandbook) { HandbookView() }
             .sheet(isPresented: $showGuide) { GuideView() }
+            .sheet(isPresented: $showLearnAgent) { LearnAgentView() }
             .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
             .onAppear {
                 // 第一次进来先把用法讲清楚，之后不再打扰

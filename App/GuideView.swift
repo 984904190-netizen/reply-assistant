@@ -29,6 +29,7 @@ struct GuideView: View {
                     steps
                     whichWay
                     stats
+                    learnAgent
                     modeIntro
                     redlines
                     footer
@@ -49,6 +50,32 @@ struct GuideView: View {
         }
         .navigationViewStyle(.stack)
         .accentColor(ds.ink)
+    }
+
+    // MARK: - 学习体
+
+    private var learnAgent: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text("🧠 学习体：自己学真人句，越用越像你")
+                .font(.subheadline.bold())
+                .foregroundColor(ds.ink)
+            Text("右上角 ⋯ → 🧠 学习体")
+                .font(.footnote.bold())
+                .foregroundColor(ds.accentDeep)
+            Text("· 输入对方的话，点「判场景并出句」：先给两条技巧，再给 4 句能直接发的。")
+                .font(.footnote).foregroundColor(.secondary)
+            Text("· 想更准就用「教它一句」：朋友原话、帖子、书里的一句都行，挂到对应模式上。")
+            Text("· 你点过复制的每一句，它也会自己记住，下次排前面。")
+                .font(.footnote).foregroundColor(.secondary)
+            Text("· 只收 30 字以内、不带书面腔的句子；你教过的，下次排在这个模式最前面。")
+                .font(.footnote).foregroundColor(.secondary)
+            Text("· 不联网、不自己编句；库里每句都带来源，随时能删。")
+                .font(.footnote).foregroundColor(.secondary)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(ds.card)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     // MARK: - 头部
