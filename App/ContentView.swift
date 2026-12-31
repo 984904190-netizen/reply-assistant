@@ -15,6 +15,8 @@ struct ContentView: View {
     @State private var showHandbook = false
     @State private var showVoiceChanger = false
     @State private var showKeyboardHelp = false
+    @State private var showGuide = false
+    @AppStorage("guide_seen_v99") private var guideSeen = false
     @State private var showingResults = false
     @State private var history = SharedStore.historyMessages()
     @State private var stage = SharedStore.stage
@@ -41,10 +43,20 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     HStack(spacing: 10) {
-                        toolbarIcon("📚") { showQuoteLibrary = true }
-                        toolbarIcon("📖") { showHandbook = true }
-                        toolbarIcon("⌨️") { showKeyboardHelp = true }
+                        toolbarIcon("❓") { showGuide = true }
                         toolbarIcon("🎙️") { showVoiceChanger = true }
+                        Menu {
+                            Button("📖 接话手册") { showHandbook = true }
+                            Button("📚 句子库") { showQuoteLibrary = true }
+                            Button("⌨️ 键盘启用检测") { showKeyboardHelp = true }
+                        } label: {
+                            Text("⋯").font(.system(size: 17, weight: .bold))
+                                .frame(width: 34, height: 34)
+                                .background(ds.card)
+                                .clipShape(Circle())
+                                .overlay(Circle().stroke(ds.hairline, lineWidth: 1))
+                                .shadow(color: ds.shadowColor, radius: 4, x: 0, y: 2)
+                        }
                         toolbarIcon("⚙️") { showSettings = true }
                     }
                 }
@@ -52,7 +64,15 @@ struct ContentView: View {
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showQuoteLibrary) { QuoteLibraryView() }
             .sheet(isPresented: $showHandbook) { HandbookView() }
+            .sheet(isPresented: $showGuide) { GuideView() }
             .sheet(isPresented: $showVoiceChanger) { VoiceChangerView() }
+            .onAppear {
+                // 第一次进来先把用法讲清楚，之后不再打扰
+                if !guideSeen {
+                    guideSeen = true
+                    showGuide = true
+                }
+            }
             .alert("键盘启用检测", isPresented: $showKeyboardHelp) {
                 Button("去系统设置添加") {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -250,6 +270,28 @@ struct ContentView: View {
                 }
                 .frame(height: 168)
                 .layoutPriority(1)
+            }
+
+            // 当前模式：一句话讲清「这个模式什么时候用」
+            if let m = curMode, !smartOn {
+                HStack(spacing: 6) {
+                    Text(m.em).font(.system(size: 13))
+                    Text("\(m.name)：").font(.caption.weight(.semibold)).foregroundColor(ds.ink)
+                    Text(ModeSOP.when(m.id).isEmpty ? m.desc : ModeSOP.when(m.id))
+                        .font(.caption).foregroundColor(.secondary)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14).padding(.top, 2).padding(.bottom, 6)
+            } else if smartOn {
+                HStack(spacing: 6) {
+                    Text("🪄").font(.system(size: 13))
+                    Text("智能模式：只把对方那句话粘进来，自动判场景出句（恋爱 → 模式 → 通用）")
+                        .font(.caption).foregroundColor(.secondary)
+                        .lineLimit(2).minimumScaleFactor(0.85)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14).padding(.top, 2).padding(.bottom, 6)
             }
 
             // 阶段条
@@ -499,6 +541,14 @@ struct ContentView: View {
                 status = ""
                 generating = false
                 results = [love.badge] + love.replies
+                return
+            }
+            // 🧠 智能模式：145 个模式按关键词猜，命中就出该模式的本地句子（离线、免费）
+            if let mo = ModeSOP.planSmart(input) {
+                showingResults = true
+                status = ""
+                generating = false
+                results = [mo.badge] + mo.replies
                 return
             }
             // 🧩 非恋爱场景走通用接话 SOP：判模式 → 判语气 → 禁词/长度过滤

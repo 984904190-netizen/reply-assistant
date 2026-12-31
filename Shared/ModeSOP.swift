@@ -21,6 +21,7 @@ enum ModeSOP {
 
     private static var loaded = false
     private static var modes: [String: Mode] = [:]
+    private static var whenMap: [String: String] = [:]
     private static var order: [String] = []
     private static var globalBan: [String] = []
     private static var aiBan: [String] = ["希望我们", "值得", "本质上", "综上所述", "总的来说", "首先", "其次"]
@@ -53,8 +54,14 @@ enum ModeSOP {
                                  name: (m["name"] as? String) ?? "",
                                  keywords: (m["keyword"] as? [String]) ?? [],
                                  lines: (m["lines"] as? [String]) ?? [])
+                whenMap[id] = (m["何时用"] as? String) ?? ""
                 order.append(id)
             }
+        }
+        smartOrder = order.sorted { a, b in
+            let ra = groupRank[modes[a]?.group ?? ""] ?? 1
+            let rb = groupRank[modes[b]?.group ?? ""] ?? 1
+            return ra == rb ? false : ra < rb
         }
     }
 
@@ -66,8 +73,7 @@ enum ModeSOP {
     }
 
     /// 该模式的技巧（原则/公式/例子），可选展示
-    static func tips(_ modeId: String) -> [String] {
-        load()
+    static func tips(_ modeId: String) -> [String] {        load()
         guard modes[modeId] != nil else { return [] }
         guard let url = Bundle.main.url(forResource: "ModeSOP", withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -85,6 +91,63 @@ enum ModeSOP {
     }
 
     // MARK: - 主入口
+
+    /// 智能模式：按输入内容猜模式（长词 3 分、短词 2 分，≥2 分接管）
+    /// 同分时按组优先：专项场景组 > 职场/商家类 > 恋爱向与万能（恋爱由恋爱 SOP 先接）
+    static func planSmart(_ raw: String) -> Result? {
+        load()
+        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.count >= 2, !modes.isEmpty else { return nil }
+        var bestId = ""
+        var bestScore = 0
+        var bestHit = 0
+        for id in smartOrder {
+            guard let m = modes[id] else { continue }
+            var sc = 0
+            var longest = 0
+            for k in m.keywords where text.contains(k) {
+                sc += k.count >= 3 ? 3 : 2
+                longest = max(longest, k.count)
+            }
+            // 分高者胜；同分时命中的关键词更长者胜（更具体）
+            if sc > bestScore || (sc == bestScore && sc > 0 && longest > bestHit) {
+                bestScore = sc
+                bestId = id
+                bestHit = longest
+            }
+        }
+        guard bestScore >= 2, let m = modes[bestId], let base = plan(modeId: bestId, hint: text) else { return nil }
+        let smartBadge = m.group.isEmpty
+            ? "🧠 智能·模式SOP · \(m.name)"
+            : "🧠 智能·模式SOP · \(m.group) · \(m.name)"
+        return Result(badge: smartBadge, replies: base.replies)
+    }
+
+    /// 智能识别的遍历顺序：专项组优先，恋爱向/万能排最后
+    private static var smartOrder: [String] = []
+    private static let groupRank: [String: Int] = [
+        "游戏社交": 0, "趣味工具": 0, "方言人设": 0, "朋友圈文案": 0,
+        "节日祝福": 0, "高频难题": 0, "商家砍价": 1, "长辈家人": 1,
+        "职场·私企": 1, "职场·体制内": 1, "黑话翻译": 1, "谋略博弈": 1,
+        "人情世故": 1, "生活社交": 1,
+        "破冰开局": 2, "暧昧升温": 2, "热恋日常": 2, "吵架挽回": 2,
+        "心动嘴替": 2, "万能": 3,
+    ]
+
+    /// 模式的一句话用途（界面提示用）
+    static func when(_ modeId: String) -> String {
+        load()
+        return whenMap[modeId] ?? ""
+    }
+
+    /// 全部模式的用途（说明页用）
+    static func allModesDetailed() -> [(id: String, group: String, name: String, when: String)] {
+        load()
+        return order.compactMap { id in
+            guard let m = modes[id] else { return nil }
+            return (m.id, m.group, m.name, whenMap[id] ?? "")
+        }
+    }
 
     static func plan(modeId: String, hint: String = "") -> Result? {
         load()
@@ -123,7 +186,7 @@ enum ModeSOP {
         return Result(badge: badge, replies: uniq(picked))
     }
 
-    /// 全部模式（手册页用）
+    /// 全部模式（说明页用）
     static func allModes() -> [(id: String, group: String, name: String, lines: [String])] {
         load()
         return order.compactMap { id in
@@ -137,3 +200,4 @@ enum ModeSOP {
         return xs.filter { seen.insert($0).inserted }
     }
 }
+
