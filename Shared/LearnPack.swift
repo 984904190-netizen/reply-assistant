@@ -35,9 +35,12 @@ struct PackFile: Codable {
 final class LearnPackStore: ObservableObject {
     static let shared = LearnPackStore()
 
-    /// 固定地址：仓库 main 分支根目录的 LearnPack.json（公开 raw 地址，不带 token）
-    static let remoteURLString =
-        "https://raw.githubusercontent.com/984904190-netizen/reply-assistant/main/LearnPack.json"
+    /// 固定地址（公开仓库，不带 token）。api 接口最稳，raw 作备用
+    static let remoteURLs = [
+        "https://api.github.com/repos/984904190-netizen/reply-assistant/contents/LearnPack.json",
+        "https://raw.githubusercontent.com/984904190-netizen/reply-assistant/main/LearnPack.json",
+    ]
+    static var remoteURLString: String { remoteURLs[0] }
 
     @Published private(set) var pack: PackFile?
     @Published private(set) var isChecking = false
@@ -177,7 +180,26 @@ final class LearnPackStore: ObservableObject {
 
     // MARK: - 自己联网更新
 
-    /// 拉线上包；成功合并返回一句提示，失败返回空（离线照用旧库）
+    /// GitHub contents 接口的返回壳
+    private struct ContentsPayload: Codable {
+        var content: String
+        var encoding: String?
+    }
+
+    /// 既能读纯 JSON，也能读 contents 接口的 base64 壳
+    private func unpack(_ data: Data) -> Data? {
+        if (try? JSONDecoder().decode(PackFile.self, from: data)) != nil { return data }
+        if let box = try? JSONDecoder().decode(ContentsPayload.self, from: data) {
+            let clean = box.content.replacingOccurrences(of: "\n", with: "")
+            if let inner = Data(base64Encoded: clean),
+               (try? JSONDecoder().decode(PackFile.self, from: inner)) != nil {
+                return inner
+            }
+        }
+        return nil
+    }
+
+    /// 拉线上包：成功合并返回一句提示，失败返回空（离线照用旧库）
     @MainActor
     @discardableResult
     func checkForUpdate() async -> String {
@@ -185,36 +207,33 @@ final class LearnPackStore: ObservableObject {
         isChecking = true
         defer { isChecking = false }
 
-        guard let url = URL(string: Self.remoteURLString) else {
-            updateState = "地址写错了"
-            return ""
-        }
-        var req = URLRequest(url: url)
-        req.timeoutInterval = 15
-        req.cachePolicy = .reloadIgnoringLocalCacheData
+        for urlString in Self.remoteURLs {
+            guard let url = URL(string: urlString) else { continue }
+            var req = URLRequest(url: url)
+            req.timeoutInterval = 15
+            req.cachePolicy = .reloadIgnoringLocalCacheData
+            req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
 
-        do {
-            let (data, resp) = try await URLSession.shared.data(for: req)
-            guard let code = (resp as? HTTPURLResponse)?.statusCode, code == 200 else {
-                updateState = "线上暂时没有包，先用现有的"
-                return ""
+            do {
+                let (raw, resp) = try await URLSession.shared.data(for: req)
+                guard let code = (resp as? HTTPURLResponse)?.statusCode, code == 200 else { continue }
+                guard let data = unpack(raw),
+                      let incoming = try? JSONDecoder().decode(PackFile.self, from: data) else { continue }
+
+                let incomingLines = incoming.batches.reduce(0) { a, b in
+                    a + b.modes.reduce(0) { $0 + $1.lines.count }
+                }
+                if let cur = pack, cur.version == incoming.version, lineCount == incomingLines {
+                    updateState = "已是最新 \(incoming.version) · \(lineCount) 句"
+                    return ""
+                }
+                let msg = importData(data)
+                updateState = "\(incoming.version) 已更新 · \(msg)"
+                return updateState
+            } catch {
+                continue
             }
-            guard let incoming = try? JSONDecoder().decode(PackFile.self, from: data) else {
-                updateState = "线上文件格式不对，这次不装"
-                return ""
-            }
-            let incomingLines = incoming.batches.reduce(0) { a, b in
-                a + b.modes.reduce(0) { $0 + $1.lines.count }
-            }
-            if let cur = pack, cur.version == incoming.version, lineCount == incomingLines {
-                updateState = "已是最新 \(incoming.version) · \(lineCount) 句"
-                return ""
-            }
-            let msg = importData(data)
-            updateState = "\(incoming.version) 已更新 · \(msg)"
-            return updateState
-        } catch {
-            updateState = "没连上，离线照用"
-            return ""
         }
+        updateState = pack == nil ? "没连上，先粘贴导入" : "没连上，离线照用现有的"
+        return ""
     }
