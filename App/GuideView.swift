@@ -73,7 +73,7 @@ struct GuideView: View {
         .shadow(color: ds.shadowColor, radius: 6, x: 0, y: 2)
     }
 
-    private var modeLineCount: Int { modes.count * 5 } // 每个模式固定出 5 句
+    private var modeLineCount: Int { ModeSOP.totalLines() }
 
     // MARK: - 三步
 
@@ -262,3 +262,4 @@ struct GuideView: View {
         Text(t).font(.footnote.weight(.bold)).foregroundColor(ds.ink)
     }
 }
+

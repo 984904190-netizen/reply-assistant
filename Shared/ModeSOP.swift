@@ -134,9 +134,14 @@ enum ModeSOP {
         "心动嘴替": 2, "万能": 3,
     ]
 
-    /// 模式的一句话用途（界面提示用）
-    static func when(_ modeId: String) -> String {
+    /// 全库句子总数（说明页统计用）
+    static func totalLines() -> Int {
         load()
+        return order.reduce(0) { $0 + (modes[$1]?.lines.count ?? 0) }
+    }
+
+    /// 模式的一句话用途（界面提示用）
+    static func when(_ modeId: String) -> String {        load()
         return whenMap[modeId] ?? ""
     }
 
