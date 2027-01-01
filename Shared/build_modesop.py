@@ -78,6 +78,8 @@ from modesop_part71 import PATCH71
 from modesop_part72 import PATCH72
 from modesop_part73 import PATCH73
 from modesop_part74 import PATCH74
+from modesop_part75 import PATCH75
+from modesop_part76 import PATCH76
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -117,7 +119,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -139,7 +141,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v169",
+    "版本": "v171",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1020,6 +1022,65 @@ meta = {
                  "VisitCN「中国餐桌礼仪指南」",
                  "掌阅「这绝不仅仅是客套话」第17节"],
          "模式": [p["id"] for p in PATCH74]},
+        {"版本": "v170", "日期": "2027-01-01",
+         "内容": "高频难题 jh 挂号加号、yb 医保退件 各补 8 技巧 8 句 2 段真人对话：加号走分诊台问规则、挑开诊前时机、按外地急重复诊三条对齐、材料拿在手上、被拒给台阶、加号排最后守秩序、复诊走绿色通道、加不上换普通号兜检查；医保退件问清差哪样并记录、索取告知单、按清单一次补齐、发票丢了开盖章复印件、先问要不要原件、结算错了回医院冲销重结、线上限期内补、异地老人请帮办代办。",
+         "来源": [
+                 "DB32/T 5090.2—2025《医院医患沟通规范 第2部分：门诊》加号与退号条款",
+                 "腾讯新闻「要不要加?加给谁?大医院专家加号也犯难」",
+                 "腾讯新闻「凭什么给他加号，不给我加?｜医院加号调查①」",
+                 "健康160「医生，能加号吗?」",
+                 "河北大学附属医院「如何完成诊间加号就诊?」",
+                 "搜狐「门诊排队总被偷跑?揭秘叫号的小心思」",
+                 "首都儿童医学中心、齐鲁医院德州医院、徐州仁慈医院门诊叫号规则公示",
+                 "央视网「多地推出一次挂号管多天」",
+                 "人民日报健康时报「华西医院复诊挂号难?」",
+                 "上观新闻「候补转诊齐上线 多渠道拿专家号」",
+                 "江苏政风热线「省人民医院精准加号」",
+                 "佛山市基本医疗保险待遇业务经办规程",
+                 "泰州市「全省医疗保障经办政务服务事项清单和办事指南(2025版)」",
+                 "江苏省医保局「手工(零星)报销服务流程」含未予受理一次性告知单",
+                 "江西省医保局「住院费用报销」办事指南",
+                 "广州市「穗好办医保业务新增补齐、撤回功能」",
+                 "枝江市政务服务中心「暖心帮办解难题 异地报销少跑腿」",
+                 "延平区「医保窗口靠前协调报销难题」、丰宁县「线上服务零跑腿」",
+                 "华西医院医保办「从反复驳回到高效通关」",
+                 "湘潭在线「双通道报销堵点个案会商」、朝阳区医保中心手工报销审核",
+                 "今日头条「报销材料被退回那天，母亲翻出装票据的铁盒子」",
+                 "长沙市医保局「医保基本概念」「医保报销范围全解读」",
+                 "国家医保局「哪些药品能报销?」甲类乙类口径",
+                 "潜江市、无锡市医保报销政策解读"],
+         "模式": [p["id"] for p in PATCH75]},
+        {"版本": "v171", "日期": "2027-01-01",
+         "内容": "职场·私企 bo 拒绝加班、人情世故 dx 答谢感谢 各补 8 技巧 8 句 2 段真人对话：拒绝加班先接事再说时间、四句接住事实选项确认、只讲客观安排、被说搞特殊就连群体认事实转安排、把时长问题转成优先级、长期加班谈现状影响建议、法定口径心里有数、拒绝后不补偿式过度热情；答谢说出具体动作、点明对方代价、讲清影响、给可执行小回馈、两次回应、按关系调分寸、登门不说「不成敬意」、真心就把改天换成具体日子。",
+         "来源": [
+                 "腾讯新闻「学会三明治拒绝法后有多爽」",
+                 "搜狐「领导说今晚必须做完，加班这事怎么拒」",
+                 "36氪「拒绝他人时这样表述，不尴尬、不被动」",
+                 "104职场力「温暖婉拒法三步骤」",
+                 "微博「轩师处世之道」先陈述事实、给选项、问优先级",
+                 "广州市总工会「单位强制劳动者加班，劳动者是否有权拒绝」",
+                 "中国劳动保障报「员工选择不加班违纪吗」",
+                 "中工网「女子拒绝周末加班被辞退」法院判决",
+                 "劳动午报加班争议判例「延时工作超越限度职工有权拒绝」",
+                 "观察者网风闻「带头抵抗加班，我离职了」",
+                 "光明网「老板：为什么不加班」",
+                 "南方工报「职场花式福利是暖心馈赠还是暗藏套路」",
+                 "中国网「隐形加班：数字时代的法学难题」",
+                 "搜狐「如何得体地表达感谢」看见-认可-感激三问",
+                 "微博「轩师-上善若水」道谢落在三处",
+                 "小宇宙「真正的感谢，不止一句谢谢」CABRAISE 八维",
+                 "今日头条「别再只说谢谢了」高情商致谢",
+                 "安康市疾控「感谢感激：从心到口的表达步骤与场景话术」四步法",
+                 "解果「别人说谢谢怎么回复」",
+                 "今日头条「事办成上门道谢，别再说一句不成敬意」",
+                 "光明网「如何高情商回复对方的谢谢」",
+                 "澎湃「你对我这么好，吓到我了」",
+                 "简书「对恩人，不必急着请客送礼」",
+                 "K-State 汉语感谢语的间接策略：承诺回报",
+                 "汴梁晚报「有些客套话别当真」",
+                 "中国新闻网「当代人类社交黑话图鉴」",
+                 "搜狐「改天请你吃饭」、海南日报「哪天请你吃个饭」"],
+         "模式": [p["id"] for p in PATCH76]},
     ],
 }
 
