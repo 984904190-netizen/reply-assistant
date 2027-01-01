@@ -69,6 +69,8 @@ from modesop_part62 import PATCH62
 from modesop_part63 import PATCH63
 from modesop_part64 import PATCH64
 from modesop_part65 import PATCH65
+from modesop_part66 import PATCH66
+from modesop_part67 import PATCH67
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -108,7 +110,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -130,7 +132,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v160",
+    "版本": "v162",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -845,6 +847,40 @@ meta = {
                  "人民网科普同文", "南艺心理能量站「星座 MBTI 说到心坎里」",
                  "山东大学「你是一个饿了会吃饭的人」"],
          "模式": [p["id"] for p in PATCH65]},
+        {"版本": "v161", "日期": "2027-01-01",
+         "内容": "职场客户回访 khbf 与 AA合伙 aa 各补 8 技巧 8 句 2 对话：khbf 补再考虑只补卡点、间隔一两天换时段、沉默期用上次卡点重启、满意拆三问、一次只请确认一件事、明确拒绝就停、不在回访里要好评价、承诺落人和时限；aa 补出钱出力分档、四样落纸留凭证、收支走独立账户、退伙写谁买多少钱几天付、干股先问实缴、保底条款删掉、AA 先说人均、垫款群里发收款。",
+         "来源": ["客套 CRM「销售跟进频率与话术」", "人人文库「客户跟进话术指南」",
+                 "人人文库「客户回访记录模板」", "秒信通「销售跟进短信模板」",
+                 "Bebop「Sales Follow Up Email」", "轻流「跟进客户话术」",
+                 "搜狐「客户中心服务洞察：回访」", "数阔云听 CEM 同文",
+                 "腾讯网「回访客户先定节奏」", "36 氪「把打扰客户当服务」",
+                 "水手客服「售后回访 SOP」", "我爱我妻「年底客户回访三时段」",
+                 "有赞「顾客不回复怎么跟进」", "Axly Tham「再考虑之后怎么跟」",
+                 "外贸跟单手册「客户消失压价犹豫拖单」", "商业新知「说完考虑就消失的客户」",
+                 "搜狐「销售 6 年：勤奋怎么成了骚扰」", "点晴「客户不回消息这样跟进」",
+                 "澎湃「股东协议最先写清什么」", "澎湃「重庆一中院合伙类纠纷审判情况」",
+                 "德和衡「合伙协议核心条款起草规范」", "丰台法院「想要合伙不翻车」",
+                 "市场监管总局《合伙企业法》", "发现律所「民事合伙风险防范」",
+                 "学到「朋友约吃饭谁付钱」", "豆瓣「如何暗示 AA 要回钱」等帖",
+                 "微博「AA 聚餐预算也该一起定」", "今日头条「五五分干股动态股权」",
+                 "糜珺律师「技术入股与干股」", "界面「股权期权代持里的坑」",
+                 "i黑马「拿股权前 15 个问题」"],
+         "模式": [p["id"] for p in PATCH66]},
+        {"版本": "v162", "日期": "2027-01-01",
+         "内容": "生活社交组最后两薄档补厚：装修扰民 zx2 与邻里噪音 yl 各补 8 技巧 8 句 2 对话：zx2 补挑收工时段上门、别跟工人较劲找东家、把抱怨换成时间表、赶工先接理解只提一条、自家贴公示单、带点东西先打招呼、两周观察期、物业只能劝要留记录；yl 补先确认声源、带东西先夸、请对方下楼听、只压深夜加垫子、送垫子说自己也铺、先微信再上门、定作息约定、写下来签字定回访。",
+         "来源": ["中国人大网《噪声污染防治法》第六十六条", "济南市政府「装修时间与找谁处理」",
+                 "深圳市公安局《生态环境法典》噪声分编条文解读",
+                 "上海普陀《相邻关系纠纷处置软法指引》", "澎湃「社区室内装修规范指引」",
+                 "澎湃「噪声扰民莫伤和气」", "吉林省公安厅同文",
+                 "今晚报「趁暑假赶工期 邻里矛盾如何解」",
+                 "搜狐「楼上装修从早响到晚怎么交涉」", "大庆文明网「新邻居的装修致歉信」",
+                 "喜百年装饰「装修期间邻里沟通」", "OPEN Design「楼上脚步声很吵怎么办」",
+                 "佛山在线「楼上半夜吵闹怎么处理」", "河北广电「俩娃在家跑跳引邻居不满」",
+                 "岳塘新闻网「长塘社区化解邻里噪音纠纷」", "人民日报「住宅隔音短板怎么补」",
+                 "正观新闻「共学云课堂：邻里纠纷调解」", "凤凰网「楼上噪音逼疯中国家庭」",
+                 "凤凰网「隐秘震楼行为为何能被发现」", "澎湃「首例噪声扰民被行政处罚」",
+                 "中国警察网四川公安同案", "广州海珠法院「震楼器之扰」"],
+         "模式": [p["id"] for p in PATCH67]},
     ],
 }
 
