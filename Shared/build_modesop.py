@@ -57,6 +57,8 @@ from modesop_part50 import PATCH50
 from modesop_part51 import PATCH51
 from modesop_part52 import PATCH52
 from modesop_part53 import PATCH53
+from modesop_part54 import PATCH54
+from modesop_part55 import PATCH55
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -96,7 +98,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -118,7 +120,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v148",
+    "版本": "v150",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -660,6 +662,31 @@ meta = {
                  "笔杆子文库《50条中秋国庆双节祝福分场景版》（亲友/同事/客户分对象写，朋友可短到一句）",
                  "九天企信王《企业短信沟通实用指南》（具体称呼、祝福里不夹促销、同节只发一条）"],
          "模式": [p["id"] for p in PATCH53]},
+        {"版本": "v149", "日期": "2027-01-01",
+         "内容": "学习型补丁第四十九批：游戏怼人、战术沟通两档 6 句/2 技巧补厚（游戏社交组开工），追加 16 条技巧、16 句",
+         "来源": ["中国网心理中国「如何优雅应对阴阳式沟通」",
+                "央视网「嘴笨的人如何回击暗戳戳的刺」",
+                "壹心理「MOBA游戏中的有毒行为」",
+                "NGA「怎么忍受固定队队友的讲话方式」",
+                "Squad Academy「Callouts」",
+                "Gankster「Valorant Callouts」",
+                "Sky Media「How to Make Good Callouts」",
+                "PC Gamer「PUBG squad guide」",
+                "OurPlay「回坑找队先约分工与报点」",
+                "游侠网「三角洲行动黑话大全」",
+                "英雄联盟官网「常用语句」"],
+         "模式": [p["id"] for p in PATCH54]},
+        {"版本": "v150", "日期": "2027-01-01",
+         "内容": "学习型补丁第五十批：胜利嘲讽、失败甩锅两档 6 句/2 技巧补厚（游戏社交组四档补完），追加 16 条技巧、16 句",
+         "来源": ["36氪「玩了一天游戏，我被收徒了20次」",
+                "Debrett's「Winning Well」",
+                "Tots to Teens「A gold medal attitude」",
+                "3DM「CS:GO中的N种甩锅方式」",
+                "Everyday Wording「Respond When a Teammate Blames You for a Loss」",
+                "澎湃「胡闹厨房？分手厨房？」",
+                "NGA「请大家在甩锅时尽量讲讲道理」",
+                "NGA「可不可以看清楚再分锅」"],
+         "模式": [p["id"] for p in PATCH55]},
     ],
 }
 
