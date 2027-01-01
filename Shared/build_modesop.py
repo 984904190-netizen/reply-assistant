@@ -98,6 +98,8 @@ from modesop_part91 import PATCH91
 from modesop_part92 import PATCH92
 from modesop_part93 import PATCH93
 from modesop_part94 import PATCH94
+from modesop_part95 import PATCH95
+from modesop_part96 import PATCH96
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -137,7 +139,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -159,7 +161,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v189",
+    "版本": "v191",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1486,6 +1488,65 @@ meta = {
              "https://m.36kr.com/p/1680225199596807",
          ],
         "模式": [p["id"] for p in PATCH94]},
+        {"版本": "v190", "日期": "2027-01-02",
+         "内容": "第九十二批（每轮补 2 个模式到 20 句 14 技巧）：lc 离职沟通、sg 甩锅应对 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://blog.104.com.tw/how-to-tell-boss-you-are-quitting-6-steps/",
+             "https://www.managertoday.com.tw/columns/view/73177",
+             "https://news.sohu.com/a/1106959928_122921261",
+             "https://rsj.wuhu.gov.cn/ztzl/rsfy/8919417.html",
+             "https://m12333.cn/qa/pfmwu.html",
+             "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394622.html",
+             "https://prismresume.cn/blog/%E9%9D%A2%E8%AF%95%E7%A6%BB%E8%81%8C%E5%8E%9F%E5%9B%A0%E6%80%8E%E4%B9%88%E8%AF%B4",
+             "https://copilotinterview.com/zh/reason-for-leaving",
+             "https://blog.104.com.tw/interview-answer-reasons-for-leaving-positive-and-negative/",
+             "https://m.jiemian.com/article/13596075.html",
+             "https://finance.sina.com.cn/tech/csj/2022-02-20/doc-imcwiwss1886343.shtml",
+             "http://www.shturl.cc/d5a16617a95ddf70484a8b33271759e9",
+             "https://m.weibo.cn/detail/5329270803010777",
+             "https://edu.gmw.cn/2025-08/18/content_38225666.htm",
+             "https://m.sohu.com/a/1104683529_121852412/",
+             "https://www.meipian.cn/5rvesrxt",
+             "https://m.sohu.com/a/1120669389_122921261/",
+             "https://www.woshipm.com/share/6366145.html",
+             "https://news.qq.com/rain/a/20250522A01RNY00",
+             "https://maimai.cn/community/gossip-detail/38162679",
+             "https://m.weibo.cn/detail/5331482643010678",
+             "http://www.shturl.cc/af1a92b0c741d95a503ef75042e7138d",
+             "https://jieguo.ai/wiki/beiguo-xia",
+             "http://paper.people.com.cn/rmrbhwb/html/2022-10/08/content_25942812.htm",
+         ],
+        "模式": [p["id"] for p in PATCH95]},
+        {"版本": "v191", "日期": "2027-01-02",
+         "内容": "第九十三批（每轮补 2 个模式到 20 句 14 技巧）：tg 跨部门协作、xrs 新人请教 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://www.sohu.com/a/1092998177_122921261",
+             "https://www.coach.top/article/influencing-without-formal-authority",
+             "https://www.coach.top/article/suifeng-cross-department-collaboration",
+             "https://www.sohu.com/a/1109690539_122994335",
+             "https://m.renrendoc.com/paper/542421661.html",
+             "https://m.renrendoc.com/paper/542116414.html",
+             "https://m.renrendoc.com/paper/542116413.html",
+             "http://www.12371.cn/2026/08/07/ARTI1786065155243247.shtml",
+             "http://cpc.people.com.cn/n1/2025/0818/c64387-40544584.html",
+             "http://paper.people.com.cn/rmrb/pc/content/202512/24/content_30126790.html",
+             "https://jidzhang.github.io/posts/2026-08-01-corp-jargon/",
+             "https://znh.yzwb.net/zncontent/4989308.html",
+             "http://m.toutiao.com/group/7270081884389294648/",
+             "https://www.sohu.com/a/1096485292_121106991",
+             "https://www.sina.cn/news/detail/5353339253424962.html",
+             "https://www.36kr.com/p/1457794118985861",
+             "https://www.36kr.com/p/2837553921870729",
+             "https://m.weibo.cn/detail/5370908156892309",
+             "https://pd.shanghairc.com/ask/10771.html",
+             "http://www.shturl.cc/bf00b0ff54991451f99584bc33ee5aec",
+             "http://www.shturl.cc/0c787ecb20b581dab44715947e9e5fa3",
+             "https://m.nowcoder.com/feed/main/detail/9bde88e2944a4e49a2298611c2fee464",
+             "http://share.bighandan.com/wap/thread/view-thread/tid/313720",
+             "https://cmoneylearning.com.tw/%E6%AF%8F%E5%A4%A9%E6%80%95%E8%A2%AB%E7%9C%8B%E5%87%BA%E4%B8%8D%E6%9C%83%EF%BC%9A%E6%96%B0%E5%B7%A5%E4%BD%9C%E9%81%A9%E6%87%89%E6%9C%9F%EF%BC%8C%E6%B5%81%E7%A8%8B%E8%A8%98%E4%B8%8D%E4%BD%8F%E4%B9%9F/",
+             "https://view.inews.qq.com/a/20251207A03X9Z00",
+         ],
+        "模式": [p["id"] for p in PATCH96]},
     ],
 }
 
