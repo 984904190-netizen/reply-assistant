@@ -76,6 +76,8 @@ from modesop_part69 import PATCH69
 from modesop_part70 import PATCH70
 from modesop_part71 import PATCH71
 from modesop_part72 import PATCH72
+from modesop_part73 import PATCH73
+from modesop_part74 import PATCH74
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -115,7 +117,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -137,7 +139,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v167",
+    "版本": "v169",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -969,6 +971,55 @@ meta = {
                  "豆瓣「人生第一次要微信失败」", "豆瓣「第一次加帅哥微信被委婉拒绝」",
                  "豆瓣「网球场遇到crush 要微信被拒」"],
          "模式": [p["id"] for p in PATCH72]},
+        {"版本": "v168", "日期": "2027-01-01",
+         "内容": "材料改稿 ly2、领导指示回复 sb 各补 8 技巧 8 句 2 段真人对话（12 句 4 技巧档清零）",
+         "来源": [
+                 "云起书院「公文写作实战秘籍」第6章（公文写作的立场适度原则）",
+                 "应用写作杂志社「公文高度的三个维度」",
+                 "中国组织人事报「如何有效提高文稿站位」",
+                 "应用写作杂志社「四步成文法」",
+                 "公选王遴选网「工作报告、讲话稿如何有高度能出彩」",
+                 "新湖南「青绿小组三个一主题线上分享」",
+                 "澎湃「挤破脑袋进体制，我成了领导的枪手」",
+                 "笔杆儿网「实例：领导意见与稿子修改」",
+                 "豆瓣「写材料写材料与南辕北辙的修改意见」",
+                 "中国组织人事报「第一篇文稿被改得只剩标点」",
+                 "澎湃「在基层写材料5年，我痛并快乐着」",
+                 "廉政瞭望「那些让公务员崩溃的改稿故事」",
+                 "重庆科技报「领导线上安排任务该如何回复」",
+                 "虎嗅「领导发微信，该回收到还是好的」",
+                 "36氪「领导发微信，该回收到还是好的」",
+                 "三茅网「除了好的收到，接到领导任务还能回复什么」",
+                 "人人都是产品经理「领导在员工群里布置任务怎么回」",
+                 "掌阅「秘书工作手记3：学会办事」第6节",
+                 "豆瓣「领导说这块你熟你来做」",
+                 "哔哩哔哩「领导说你看着办，别真自己看着办」",
+                 "筑招建筑人才网「电力行业主管最容易犯的10个沟通错误」",
+                 "求存网「有效布置任务：不是把话甩出去」",
+                 "MBA智库「听懂老板的弦外之音」"],
+         "模式": [p["id"] for p in PATCH73]},
+        {"版本": "v169", "日期": "2027-01-01",
+         "内容": "拒绝帮忙 jubang、拒酒话术 bj 各补 8 技巧 8 句 2 段真人对话（12 句 4 技巧档清零、拒绝类 12 句 5 技巧档起补）",
+         "来源": [
+                 "腾讯网「学会三明治拒绝法后有多爽」",
+                 "腾讯网夜读「学会这种能力，是爱自己的开始」",
+                 "哔哩哔哩「同事把活推给你，怎么推回去」",
+                 "搜狐「不敢拒绝的人，不是人缘好」",
+                 "搜狐「小城生存指南第18课：怎么拒绝别人又不伤感情」",
+                 "104职场力「亲友同事频凹专业怎么拒绝」",
+                 "36氪「13万人都在研究的推辞学」",
+                 "豆瓣「帮室友取快递崩溃大哭」",
+                 "豆瓣「拒绝不太熟的校友找我人肉跨城代购」",
+                 "豆瓣「别人来找我帮忙，我大多会拒绝」",
+                 "豆瓣「拒绝了不熟亲戚的帮孩子选高考志愿」",
+                 "腾讯新闻「防内耗，我选择大胆拒绝分外工作」",
+                 "香港卫生署「拒绝饮酒7式攻略」",
+                 "男士职场与社交实验室「商务饭局礼仪完整清单」",
+                 "Becoming Chinese「Chinese Toasting Etiquette」",
+                 "China Travel Pulse「Drinking Culture in China」",
+                 "VisitCN「中国餐桌礼仪指南」",
+                 "掌阅「这绝不仅仅是客套话」第17节"],
+         "模式": [p["id"] for p in PATCH74]},
     ],
 }
 
