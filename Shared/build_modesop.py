@@ -53,6 +53,8 @@ from modesop_part46 import PATCH46
 from modesop_part47 import PATCH47
 from modesop_part48 import PATCH48
 from modesop_part49 import PATCH49
+from modesop_part50 import PATCH50
+from modesop_part51 import PATCH51
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -92,7 +94,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -114,7 +116,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v144",
+    "版本": "v146",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -604,6 +606,27 @@ meta = {
                  "澎湃新闻《内江市315消费维权警示 涉老保健品欺诈 温柔陷阱》",
                  "光明网转新华网《保健品营养指导乱象调查》、宿州市与江山市市场监管局典型案例"],
          "模式": [p["id"] for p in PATCH49]},
+        {"版本": "v145", "日期": "2027-01-01", "内容": "学习型补丁第四十五批：早安问候、晚安语录两档补厚（朋友圈文案组 6 句档起步），追加 16 条技巧、16 句（对话样本进学习包）",
+         "来源": ["人人文库《早安的说说模板》（自律打卡写具体做了什么、生活记录以细节取胜、配图选与文字同场景）",
+                 "中关村在线问答《怎么用文案打造自己的朋友圈》（早安别发广告、要有当下感、两段式、摘抄要改口吻、六行内）",
+                 "小鹿tools《朋友圈文案生成》说明页（按「这条会被谁看到」定语气、长了被折叠、高级感靠克制）",
+                 "知识星球《深扒 5 条 5W+ 早安文案》（锚定节气与星期几、小细节共鸣、口语化招呼）",
+                 "微博《君君来信 分享 5 个把日常写出高级感的小窍门》（先写画面再写心情、形容词换动作、最后一句写给看的人）",
+                 "人人文库与原创力文档《晚安说说模板》（分类写法：奋斗类写进度、幽默类别倒苦水、简短高级类二十字内）",
+                 "今日头条《8 句甜到犯规的晚安文案》（甜度看关系阶段、借物传情、闹别扭当晚别硬塞甜话）",
+                 "The Digital Reader《Good Night 40 Quotes + 5 Tips》（晚安别群发通讯录、关系越近越要个人化）",
+                 "手机搜狐《自媒体行业话术大全》（行话对照：私域/公域、硬广/软广、KOC/素人）"],
+         "模式": [p["id"] for p in PATCH50]},
+        {"版本": "v146", "日期": "2027-01-01", "内容": "学习型补丁第四十六批：励志正能量、纪念日祝福两档补厚，追加 16 条技巧、16 句（对话样本进学习包）",
+         "来源": ["刺猬星球《励志提示词怎么写 标语海报文案与短视频口播》（三段结构：处境-小动作-不打包票的收尾、三个坑、自我感动检验）",
+                 "清华大学出版社《新媒体文案编写与运营实战》（具体痛点＋解决方案）",
+                 "人民网《民生观 三个升维》（画面感与形象感、大白话娓娓道来、对比文案）",
+                 "和秋叶一起学《7大新媒体写作实操技巧》（反复、对比句式「我以为…没想到…」）",
+                 "桂林晚报《爱人之间该不该有仪式感》（仪式感不等价于贵礼物、天天当纪念日就成平常日）",
+                 "洛阳晚报《生活中的仪式感 是对爱的用心表达》（记细节：揉肚子、生理期、姜枣茶；恋爱日记写法）",
+                 "洛阳晚报《今年七夕 我再给你个惊喜》（心思花在柴米油盐、千纸鹤与一顿早饭）",
+                 "微博《轩师处世之道 纪念日的意义》（不比排场、记下随口心愿、留出不被打扰的时间、看见对方的表达方式）"],
+         "模式": [p["id"] for p in PATCH51]},
     ],
 }
 
