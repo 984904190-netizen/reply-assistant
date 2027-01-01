@@ -67,6 +67,8 @@ from modesop_part60 import PATCH60
 from modesop_part61 import PATCH61
 from modesop_part62 import PATCH62
 from modesop_part63 import PATCH63
+from modesop_part64 import PATCH64
+from modesop_part65 import PATCH65
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -106,7 +108,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -128,7 +130,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v158",
+    "版本": "v160",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -813,6 +815,36 @@ meta = {
                  "得到「听不出黑话的人最危险」", "新浪财经「大厂黑话困局」",
                  "牛客网「互联网黑话」", "疯狂的键盘「黑话与常用语对照」"],
          "模式": [p["id"] for p in PATCH63]},
+        {"版本": "v159", "日期": "2027-01-01",
+         "内容": "黑话翻译组金融理财行话 jrx 与朋友圈文案探店打卡 td 各补 8 技巧 8 句 2 对话：jrx 补业绩比较基准问最差那年、演示利率配实现率、只认合同风险等级、先问投向配比、拆最短持有期与到账日、收益率要长周期、回撤问修复时间、费用先算清；td 补第一句给判断、人均位置排队放前面、亮点落画面、写真缺点、结尾给具体动作、删空词换数字、标题带商圈品类、收钱标广告写清券限制。",
+         "来源": ["蓝鲸财经「银行年终奖营销争夺战」", "羊城晚报「分红险加速向主流」",
+                 "手机新浪「监管整治保险不当销售」", "新浪财经同文",
+                 "大同日报「最短持有期理财走俏」", "北京商报「结构性存款销售边界」",
+                 "浦发银行理财产品说明书两则", "私募排排网「最大回撤是什么意思」",
+                 "私募排排网「私募基金收益指标全解析」", "BigQuant「动态回撤控制」",
+                 "星岛环球「冲着稳健买的理财亏钱了」", "新浪财经「一句这个你放心」",
+                 "中国经济网「202 万买理财亏 35 万」", "经济导报「20 万浮亏千元」",
+                 "澎湃「无处安放的定存」", "京报网「买理财像拆收益盲盒」",
+                 "海螺社「探店脚本 5 段式」", "海螺社「美食探店拍什么」",
+                 "海螺社「探店笔记四段结构」", "意克研究院「门店号笔记怎么才有到店」",
+                 "海鲸AI「小红书 6 类笔记模板」", "优渠道「如何写出一则精品笔记」",
+                 "抖音生活服务「探店模式与履约规则」", "小红书蒲公英「探店招募与置换」",
+                 "十方众声「蒲公英计费规则」", "牛企老板「达人探店怎么谈」",
+                 "36 氪「高德扫街榜踩坑」", "新京报「流量围城里的中小餐馆」",
+                 "沧州晚报「博主吃的美食顾客吃不到」", "上游新闻「天价探店」",
+                 "光明网「探店博主的真实一面」", "淄博日报「推广诱人店内缩水」"],
+         "模式": [p["id"] for p in PATCH64]},
+        {"版本": "v160", "日期": "2027-01-01",
+         "内容": "破冰开局夸夸 pp 与巴纳姆破冰 bnm 各补 8 技巧 8 句 2 对话：pp 补夸具体一件事不下总结论、夸过程不夸天赋、夸完不加要求、不做比较式夸奖、夸的份量对得上事、不评长相只夸做的选的、短一点说完就走、对方自嘲别追问；bnm 补通用句配真事、用是不是收尾、只猜感受不猜隐私、把抱怨翻成在意、用同感接成同类、猜完给纠正台阶、一条就够、当开场不当判词。",
+         "来源": ["人民日报海外版「赞美礼仪」", "山东大学「花式彩虹屁」",
+                 "江西师大「夸人是技术活」", "橙星云「一句真心的夸奖」",
+                 "ChatBlink「怎么在网上夸人不尴尬」",
+                 "Corpus & Good「The Effects of Praise」",
+                 "澎湃「史上最准心理测试」", "科普中国「全世界都在说你准」",
+                 "科普中国「心理测验星座运势能不能帮你了解自己」",
+                 "人民网科普同文", "南艺心理能量站「星座 MBTI 说到心坎里」",
+                 "山东大学「你是一个饿了会吃饭的人」"],
+         "模式": [p["id"] for p in PATCH65]},
     ],
 }
 
