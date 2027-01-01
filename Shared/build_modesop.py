@@ -82,6 +82,8 @@ from modesop_part75 import PATCH75
 from modesop_part76 import PATCH76
 from modesop_part77 import PATCH77
 from modesop_part78 import PATCH78
+from modesop_part79 import PATCH79
+from modesop_part80 import PATCH80
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -121,7 +123,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -143,7 +145,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v173",
+    "版本": "v175",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1144,6 +1146,39 @@ meta = {
                  "人民网、科普中国「宴饮聚会喝倒为止？劝酒者和被劝者往往没自信」",
                  "微博 轩师「酒局上的勉强多半不是酒的问题」重复同一句"],
          "模式": [p["id"] for p in PATCH78]},
+        {"版本": "v174", "日期": "2027-01-01", "内容": "第七十六批：ld 冷战破冰、qc 汽车谈判各补 8 技巧 8 句 2 段对话",
+         "来源": ["https://enjoy-quiz.com/article/fight-repair/",
+                 "https://harborsimply.com/manage/6a056917a424b6055e21efc8",
+                 "https://jieguo.ai/guide/lengzhan-pobing-diyiju",
+                 "https://www.higheq.top/scenarios/apology-icebreak",
+                 "https://lovers.tw/blog/couple-cold-war",
+                 "http://www.ganlanshugy.com/?news_21/408.html",
+                 "https://soiching.com/zh/blog/after-argument-reach-out-or-give-space",
+                 "https://m.weibo.cn/detail/5380331236754033",
+                 "https://youjia-pc.bdstatic.com/article/9851393107049616883.html",
+                 "https://youjia-pc.bdstatic.com/article/9827865276329374393.html",
+                 "https://www.sohu.com/a/1087790492_122532727",
+                 "https://auto.sina.cn/2026-12-14/detail-inkczkyz3344627.d.html",
+                 "https://36kr.com/p/3401117833894017",
+                 "https://m.gmw.cn/2025-03/28/content_1304003106.htm",
+                 "https://newpaper.dahe.cn/dhb/resfile/2026-01-13/A09/dhb20260113A09.pdf"],
+         "模式": [p["id"] for p in PATCH79]},
+        {"版本": "v175", "日期": "2027-01-01", "内容": "第七十七批：xk 线下砍价、yy 邀约牵线各补 8 技巧 8 句 2 段对话",
+         "来源": ["https://visitcn.com.cn/zh/guides/china-bargaining-guide",
+                 "https://www.xinlingshou.com/contents/articles/69349.html",
+                 "https://static.nfapp.southcn.com/content/202308/08/c7977598.html?enterColumnId=3453",
+                 "https://www.nfnews.com/content/O3GD5weg60.html",
+                 "https://m.36kr.com/p/3548217433813122",
+                 "https://m.gmw.cn/2023-01/18/content_1303258597.htm",
+                 "http://m.toutiao.com/group/7628930952110096896/",
+                 "https://m.sohu.com/a/394748491_303907/",
+                 "https://planetlovelife.com/how-to-ask-someone-out/",
+                 "https://smalltalkmaster.com/improve-social-skills/how-to-ask-someone-to-hang-out/",
+                 "https://www.artofmanliness.com/social/social-skills/make-non-awkward-invitations/",
+                 "http://news.qq.com/rain/a/20260731A01F3300",
+                 "http://news.qq.com/rain/a/20260915A03SLJ00",
+                 "https://grass.camp/blog/dating-app-how-to-ask-out-meetup-taiwan"],
+         "模式": [p["id"] for p in PATCH80]},
     ],
 }
 
