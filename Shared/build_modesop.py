@@ -65,6 +65,8 @@ from modesop_part58 import PATCH58
 from modesop_part59 import PATCH59
 from modesop_part60 import PATCH60
 from modesop_part61 import PATCH61
+from modesop_part62 import PATCH62
+from modesop_part63 import PATCH63
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -104,7 +106,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -126,7 +128,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v156",
+    "版本": "v158",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -785,6 +787,32 @@ meta = {
                  "潮新闻「伪暖男与真暖男」", "腾讯「社交中最受欢迎的类型」",
                  "豆瓣男朋友系列 6 帖"],
          "模式": [p["id"] for p in PATCH61]},
+        {"版本": "v157", "日期": "2027-01-01",
+         "内容": "万能组直爽 zq 与敷衍文学 wx 各补 8 技巧 8 句 2 对话：zq 补先说事实再说评价、先结论后理由、把但是换同时、不用「我这人说话直你别介意」、开口前辨目的、分场合收着说、留接话口、说清自己要什么；wx 补给下一次的落点、用当下一件事结束、只接对方末句、先摘细节再收、表情包收尾不斗图、换话题、已收尾不再回、真忙报时长。",
+         "来源": ["搜狐「说话直的人少了一道工序」", "中国青年报「沟通无需照搬话术」",
+                 "中国青年网「职场委婉语手册」", "壹点灵「我这人说话比较直」",
+                 "宁波晚报「10 后直率还是情商低」", "齐鲁晚报「改掉嘴欠的毛病」",
+                 "湛江日报「我们从此绝交」", "央广网「何同学的好评争议」",
+                 "华北石油报「老爱说实话」",
+                 "解果百科「NPC 发言是什么意思」", "人民日报「文字讨好」",
+                 "壹心理「当代年轻人的聊天记录」", "青年之声「线上社交礼仪调研」",
+                 "浙江传媒学院「莫让文字讨好限定交流」", "新浪财经「曾毅回复法」",
+                 "新浪新闻「我先吃饭了下次再聊」", "上游新闻「不失礼貌结束微信聊天」",
+                 "南方+「优雅结束不愉快的聊天」", "豆瓣三帖（结束聊天 / 不想聊 / 委婉收尾）"],
+         "模式": [p["id"] for p in PATCH62]},
+        {"版本": "v158", "日期": "2027-01-01",
+         "内容": "黑话翻译组官场话解析 yw 与商务行话 sh 各补 8 技巧 8 句 2 对话：yw 补再研究是不合意、原则同意的重点在调整、下次再议要线下协调、抽时间看是马上办、不懂就复述确认、看着办先问标准、有潜力是要加劲、口头谈完书面留痕；sh 补价格面议先问口径、战略合作落到条款、隐性成本写进合同、长期合作换阶梯返利、打包价拆明细、先问还卡什么、让价换条件、同行报价先核可比性。",
+         "来源": ["手机网易「体制内向上沟通五个技巧」", "澎湃「领导干部慎用口头禅」",
+                 "澎湃「怎样领会领导的想法」", "人民网「领导的话外音」",
+                 "人民网「领导干部莫豁翎子」", "大众日报「上司谜语几个意思」",
+                 "中国军网「莫把再研究当卸责借口」", "浙江宣传「再研究研究」",
+                 "晋中组织部「掀掉再研究的遮羞布」", "豆瓣「体制内领导潜台词」",
+                 "今日头条外贸星哥「同行报价压你 10%」", "永丰银行「商务谈判 5 步骤」",
+                 "36 氪「没有备选方案时的谈判」", "企赢培训「既要拿单也要护住利润」",
+                 "商务谈判教材「报价原则」", "外贸跟单手册「压价与拖单」",
+                 "得到「听不出黑话的人最危险」", "新浪财经「大厂黑话困局」",
+                 "牛客网「互联网黑话」", "疯狂的键盘「黑话与常用语对照」"],
+         "模式": [p["id"] for p in PATCH63]},
     ],
 }
 
