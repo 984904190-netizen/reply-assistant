@@ -88,6 +88,8 @@ from modesop_part81 import PATCH81
 from modesop_part82 import PATCH82
 from modesop_part83 import PATCH83
 from modesop_part84 import PATCH84
+from modesop_part85 import PATCH85
+from modesop_part86 import PATCH86
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -127,7 +129,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -149,7 +151,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v179",
+    "版本": "v181",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1251,6 +1253,43 @@ meta = {
                  "https://www.renrendoc.com/paper/544409244.html",
                  "https://willychina.com/chinese-culture/red-envelopes/"],
          "模式": [p["id"] for p in PATCH84]},
+        {"版本": "v180", "日期": "2027-01-02", "内容": "学习型补丁第八十二批：qr 求人办事、bxt 保险推销应对各追加 8 条技巧、8 句",
+         "来源": [
+                 "https://m.hrloo.com/hr/special/vip/audio_play?id=1520",
+                 "https://m.sohu.com/a/1094322957_122921261/",
+                 "https://www.sohu.com/a/1088489930_123020473",
+                 "https://jy.ncut.edu.cn/uploadfile/front/ncut/default/D440DFD908A23D70B4245656B99421EE.pdf",
+                 "https://m.weibo.cn/detail/5335452332852038",
+                 "https://m.weibo.cn/detail/5366662077351178",
+                 "https://www.sohu.com/a/1097623453_122921261",
+                 "http://www.sxdaily.com.cn/2018-07/09/content_1380051.html",
+                 "https://www.36kr.com/p/1722735362049",
+                 "https://hcommons.org/app/uploads/sites/1005059/2018/11/Unit-8-%E4%BA%BA%E9%99%85%E5%85%B3%E7%B3%BB%EF%BC%88part-1%EF%BC%89Sample.pdf",
+                 "http://www.yzrb.com/yzrb2/wap/content/202501/20/content_246334.htm",
+                 "https://www.shenlanbao.com/zhishi/6-745257",
+                 "https://www.gov.cn/zhengce/202310/content_6907619.htm",
+                 "https://www.nfra.gov.cn/branch/shenzhen/view/pages/common/ItemDetail.html?docId=1255179&itemId=1041",
+                 "https://www.sompo-cn.com/cn/NewsInfo.aspx?Id=11596",
+                 "https://www.hsgl.cn/k-yinhang/liuyining-insurance-basic-sales-full-process-closed-loop-skills-training.html"],
+         "模式": [p["id"] for p in PATCH85]},
+        {"版本": "v181", "日期": "2027-01-02", "内容": "学习型补丁第八十三批：kf 线上议价、jnr 纪念日各追加 8 条技巧、8 句",
+         "来源": [
+                 "https://www.betteryeah.com/blog/customer-service-price-negotiation-scripts",
+                 "http://zjnews.zjol.com.cn/yc/qmt/202611/t20261120_32039378.shtml",
+                 "https://www.nxfrb.com/archives/168239",
+                 "https://news.sina.com.cn/s/2026-11-16/doc-iniyxuez5934831.shtml",
+                 "https://sz.ifeng.com/c/8y5Hb5Trazq",
+                 "http://www.prcfe.com/finance/2026/1116/460946.html",
+                 "https://help.jd.com/user/issue/35-3983.html",
+                 "https://ipkk.com/tools/app/shopping/discount-calculator.html",
+                 "https://www.woshipm.com/operate/5936035.html/comment-page-1",
+                 "https://new.qq.com/rain/a/20210329A0CAU000",
+                 "http://www.shturl.cc/430259b9b9f3ff44bae65e7828b0ae67",
+                 "http://www.shturl.cc/20c2a8099fd6b0fab6246ce61ece6299",
+                 "http://www.shturl.cc/c40e505d6438ac8e3be619e27b7cc4ff",
+                 "https://psy.fenxapp.com/archives/65815",
+                 "https://www.sohu.com/a/486515543_120388781"],
+         "模式": [p["id"] for p in PATCH86]},
     ],
 }
 
