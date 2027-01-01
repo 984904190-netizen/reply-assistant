@@ -61,6 +61,8 @@ from modesop_part54 import PATCH54
 from modesop_part55 import PATCH55
 from modesop_part56 import PATCH56
 from modesop_part57 import PATCH57
+from modesop_part58 import PATCH58
+from modesop_part59 import PATCH59
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -100,7 +102,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -122,7 +124,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v152",
+    "版本": "v154",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -724,6 +726,37 @@ meta = {
                  "EQTiger「Where Is This Going Talk」、mendatinglab「确定关系前聊清 6 件事」",
                  "JSPR「发消息时机的倒 U 效应」"],
          "模式": [p["id"] for p in PATCH57]},
+        {"版本": "v153", "日期": "2027-01-01",
+         "内容": "撩女生 ln / 撩男生 lN 各补 8 技巧 8 句 2 段对话：ln 补具体夸她挑的那处、只调侃她刚说的小事、该不同意就不同意、意思说清不让她猜、给号码让她选投入、她回得短就收、她抛情绪别接成客服话、玩笑落地补正经话；lN 补第一句说清为什么找他、接住他刚说的细节、夸他做成的事、小请求比大表白好接、想说见面就说、一次只发一条、能量好时收、主动不逼表态",
+         "来源": ["Chi Rho Dating「How To Flirt With A Woman Without Being Creepy」",
+                 "Cold Approach「How to Flirt Without Sounding Cheesy」",
+                 "Social Attraction「How to Flirt With Women」",
+                 "Cold Approach「Women Want to Be Approached」",
+                 "wikiHow「13 Ways to Show Interest in a Girl」",
+                 "虎扑步行街「美女搭讪后续」帖内回帖",
+                 "新浪「被当备胎养」案例实录",
+                 "豆瓣「直球选手堵crush」「回忆和男朋友的开始」两帖",
+                 "Bonobology「如何与男生调情」", "Psychology Today「Women 11 Core Flirting Techniques」",
+                 "花镇「追喜欢的男生时怎么聊天」", "Bella.tw「三种主动追求的做球句型」",
+                 "壹心理「直球式恋爱」", "腾讯新闻「爱情里请打直球」",
+                 "The List「Right Way and Wrong Way to Text Your Crush」",
+                 "手机搜狐「女生主动点有问题吗」",
+                 "豆瓣「拥抱的瞬间我仿佛从暗恋变成了被爱」帖"],
+         "模式": [p["id"] for p in PATCH58]},
+        {"版本": "v154", "日期": "2027-01-01",
+         "内容": "土味情话 tw / 晚安话术 wa 各补 8 技巧 8 句 2 段对话：tw 补先看熟不熟、挑跟她生活有关的一句、只两人在场说、看她表情随时换话题、两回合只发第一句、不接就自答、一句只用一次、甜完补真心话；wa 补别只回晚安要接情绪、晚安里放一件明天的事、聊到最高点就收、她回得慢就轻收、刚认识不放昵称、说完不再连发、次日用昨晚的话开场、吵过架不假装没事",
+         "来源": ["搜狐「土味情话的错误打开方式」", "DeerTools「土味情话问答式怎么发」",
+                 "中国新闻网「土味情话其实有点甜」", "搜狐「土味情话分析手册」",
+                 "北京青年报「土学源远流长」", "界面新闻「卑微文学」",
+                 "新浪「土味情话简史」", "搜狐「当土味情话遇上北京大妞」",
+                 "豆瓣「原来真真爱土味情话」帖", "豆瓣「crush了直男干饭王」帖",
+                 "99健康网「晚上和女生聊天怎么结束」", "Chi Rho Dating「Good Night Messages」",
+                 "今日头条「8 句晚安文案」", "wishandmessage「150 Good Night Texts」",
+                 "Response Wheel「Respond to Good Night」", "SlyLines「Good Night Flirty Replies」",
+                 "Speak Awesomely「Respond to Good Night」", "搜狐「她说我睡了别只回晚安」",
+                 "手机搜狐「异性对你说晚安」", "壹心理「女孩说安是什么意思」",
+                 "豆瓣「晚安这个词很暧昧么」两帖"],
+         "模式": [p["id"] for p in PATCH59]},
     ],
 }
 
