@@ -73,6 +73,7 @@ from modesop_part66 import PATCH66
 from modesop_part67 import PATCH67
 from modesop_part68 import PATCH68
 from modesop_part69 import PATCH69
+from modesop_part70 import PATCH70
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -112,7 +113,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -134,7 +135,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v164",
+    "版本": "v165",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -911,6 +912,24 @@ meta = {
                  "武志红「4 种气死人的安慰方式」", "每日调查「失恋人最不想听的十句话」",
                  "同心动力「6 种无效的冷安慰」", "壹心理「安慰朋友别踩四个雷区」"],
          "模式": [p["id"] for p in PATCH69]},
+        {"版本": "v165", "日期": "2027-01-01",
+         "内容": "医疗办事集中扫（十类待扫时间表第 1 轮）：新建 挂号加号 jh / 医保退件 yb / 陪诊沟通 pz 三模式各 8 技巧 8 句 3/3/3 对话；窗口办事 ck 扩展 4 技巧 4 句 2 对话（三句话打发应对：第一句给重点、说症状不说诊断、追问查什么何时复诊、没懂当场问）。jh 覆盖分诊台查排序、早报到误区、加号时机与三要素开口、卖惨无效、被拒换候补、急症走急诊；yb 覆盖一次性告知、书面补正单、发票丢失走盖章存根加承诺、容缺受理书面承诺、12393 问当地、窗口无否决权找带班、办不成事窗口登记；pz 覆盖老人先说家属补、日常对比代诉、时间线、十秒视频、复述医嘱问药物冲突、先问怕什么、降门槛先咨询、让长辈定时间。",
+         "来源": ["国家卫健委政协04162号提案答复函", "广饶县人民医院预约诊疗就诊须知",
+                 "达州市卫健委插队投诉调查回复", "人民日报健康客户端「大医院专家加号也犯难」",
+                 "新民晚报「凭什么给他加号」", "健康160「医生，能加号吗？」",
+                 "好大夫在线黄雷「怎样能看上病」", "好大夫在线陆大夫「如何更有效获得帮助」",
+                 "人民网健康「有话好好说：看病交流很重要」", "浙江省候补挂号线上加号",
+                 "安徽省医保局经办窗口工作管理制度", "辽宁医疗保障经办服务规范征求意见稿",
+                 "松岭区手工零星报销时限管理制度", "厦门医保窗口无否决权",
+                 "盘锦市医保局办不成事窗口工作制度", "莆田医保近距离66期",
+                 "烟台医保政策直通车", "湖北医保局黄冈信访回复（补票后仍可报销）",
+                 "人民网「倾听患者故事」18秒60秒", "中国网心理与健康「看病沟通五个技巧」",
+                 "南京鼓楼医院「医生能更快懂你」", "世界患者安全日门诊安全提示",
+                 "黄山市中医医院就诊须知", "老年健康报道「家属要学会代诉」",
+                 "大众健康报「带年迈父母就诊高效沟通」", "北京老年医院「预习十问」",
+                 "北京卫健委转载清华长庚「老人为何有病不爱看」",
+                 "南京脑科医院「父母拒绝就医怎么办」", "康健·高雄荣总成大医院高龄医学"],
+         "模式": [p["id"] for p in PATCH70]},
     ],
 }
 
