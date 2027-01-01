@@ -63,6 +63,8 @@ from modesop_part56 import PATCH56
 from modesop_part57 import PATCH57
 from modesop_part58 import PATCH58
 from modesop_part59 import PATCH59
+from modesop_part60 import PATCH60
+from modesop_part61 import PATCH61
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -102,7 +104,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -124,7 +126,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v154",
+    "版本": "v156",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -757,6 +759,32 @@ meta = {
                  "手机搜狐「异性对你说晚安」", "壹心理「女孩说安是什么意思」",
                  "豆瓣「晚安这个词很暧昧么」两帖"],
          "模式": [p["id"] for p in PATCH59]},
+        {"版本": "v155", "日期": "2027-01-01",
+         "内容": "撒娇 sj / 直球表白 zb 各补 8 技巧 8 句 2 段对话：sj 补只说真的累不演可怜、要眼前能兑现的小事、给撒娇加时间边界、弱一下再自己站起来、不拿撒娇当筹码、有外人在切回成人模式、他接住就给正反馈、先发微型请求试水；zb 补先有相处基础再开口、用具体的事说为什么喜欢、一句话给核心不写小作文、主动给退路不逼当场答复、不拿付出算账、私下说不上场面、被拒就收口不问第二遍、在一起之后也直球。",
+         "来源": ["腾讯新闻「七夕别只送花 3 招让关系更甜」", "微博「什么样的撒娇和示弱才让男人心疼」",
+                 "微博「和伴侣无负担撒娇的 tips」", "新浪女性「会作才有人宠」",
+                 "B 站「撒娇的正确方式」", "豆瓣「我和对象的故事+我们如何撒娇」帖",
+                 "新浪「硬核撒娇被接住」", "虎扑「女生要学会对男生撒娇」",
+                 "新浪女性「爱你就是你吃火锅我吃火锅底料」", "咪蒙「男朋友把天聊死是什么体验」",
+                 "澎湃新闻「如何表白更容易成功」", "中国青年网「如何向喜欢的人表白」",
+                 "GirlStyle「表白金句 70 句」", "安康疾控「初恋这件小事」",
+                 "山东大学心理中心「怎么表白不尴尬」", "安康疾控「钟情于你」",
+                 "壹心理「直球式恋爱到底有多爽」", "腾讯新闻「爱情里请打直球」",
+                 "澎湃「你也喜欢打直球吗」", "豆瓣「减重 50 斤后表白」等 5 帖"],
+         "模式": [p["id"] for p in PATCH60]},
+        {"版本": "v156", "日期": "2027-01-01",
+         "内容": "文艺范 wk / 暖男 nn 各补 8 技巧 8 句 2 段对话：wk 补用具体小物承载情绪、一句只给一个画面、不懂就承认把话拉回生活、把评价换成细节、用日常词不撑场面、分享具体小场景、赞美落在她做的事上、正事直说不文艺；nn 补先接情绪再给办法、具体动作替万能安慰、记住她随口的小事、赞美落到具体事、低落时先陪着不教育、做了就说清不邀功、别拿付出算账、说清自己的界限。",
+         "来源": ["数英「文艺女青年为何写不好文案」", "金羊文化「装腔指南」",
+                 "东北电力大学「别让网络用语稀释语言力量」", "新浪「语言包装」",
+                 "播客「你说话没营养，是你太装了」", "咪咕阅读「说人话、别滥用术语」",
+                 "壹心理「你好特别文学」", "澎湃「现在结婚，看谁还敢选文艺男」",
+                 "豆瓣「拼好句」帖", "豆瓣「小布尔乔亚」帖", "豆瓣「穷鬼文艺男约会」帖",
+                 "浙江日报「我们为何羞于谈文学」",
+                 "央视新闻「沟通能力强的人说话都有顺序」", "人民日报「10 条沟通技巧」",
+                 "中新网「暖男」热帖专访", "人民日报「送温暖不妨学暖男」",
+                 "潮新闻「伪暖男与真暖男」", "腾讯「社交中最受欢迎的类型」",
+                 "豆瓣男朋友系列 6 帖"],
+         "模式": [p["id"] for p in PATCH61]},
     ],
 }
 
