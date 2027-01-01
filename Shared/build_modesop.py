@@ -55,6 +55,8 @@ from modesop_part48 import PATCH48
 from modesop_part49 import PATCH49
 from modesop_part50 import PATCH50
 from modesop_part51 import PATCH51
+from modesop_part52 import PATCH52
+from modesop_part53 import PATCH53
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -94,7 +96,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -116,7 +118,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v146",
+    "版本": "v148",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -627,6 +629,37 @@ meta = {
                  "洛阳晚报《今年七夕 我再给你个惊喜》（心思花在柴米油盐、千纸鹤与一顿早饭）",
                  "微博《轩师处世之道 纪念日的意义》（不比排场、记下随口心愿、留出不被打扰的时间、看见对方的表达方式）"],
          "模式": [p["id"] for p in PATCH51]},
+        {"版本": "v147", "日期": "2027-01-01",
+         "内容": "第四十七批：七夕情人节、中秋国庆两档各补 8 技巧 8 句，共 16 技巧 16 句 4 段对话",
+         "来源": ["新浪新闻《七夕文案按风格分类精选》（按关系分风格：文艺/直白/俏皮/传统/单身，别硬挤成情侣文案）",
+                 "今日头条《别再说七夕节快乐了》（节日话落在今天怎么过、借煮面多卧一个蛋这种眼前小事）",
+                 "美图设计室《七夕海报别只写我爱你》（拒绝肉麻只推进半步、句子断行别写满、短句才像说出口）",
+                 "澎湃《我们能否可视化爱情》《千万网友都在劝分的异地恋》（异地靠见面和车次落地，不靠情话）",
+                 "厦门网《网络中国节·七夕》、钱江晚报《#七夕告白#》（提前一天约安排、仪式感在准备不在价格）",
+                 "永康日报《情侣们的七夕打开方式》（异地提前买票、到楼下比发消息有用）",
+                 "什么值得买《佳节要不要给领导发短信》（末尾落款、别用模板、不夹带请求、挑节前一天下午、不追问回复）",
+                 "博客园《双节同庆短信文案》（先祝后推、一句祝加一条具体活动）",
+                 "澎湃/经济日报《中秋文案这么发》（双节文案落到家国与团圆的具体话）",
+                 "笔杆子文库《50条中秋国庆双节祝福分场景版》（给长辈写家常不写前程）",
+                 "九天企信王《企业短信沟通实用指南》（称呼具体、篇幅一屏内、避开深夜清晨、同节不重发）",
+                 "潮州市政府《双节广告合规提示》（不炒作天价月饼与蟹卡、不用绝对化用语）",
+                 "搜狐《中秋送礼真有讲头》、洛阳晚报《中秋拜访对象家长》（先看关系再看价格、数量双数、搭配主次清楚）",
+                 "实习大人《中秋送礼禁忌》、VisitCN《中国送礼文化与禁忌》（避四盒、避全黑白包装、钟伞梨鞋谐音）"],
+         "模式": [p["id"] for p in PATCH52]},
+        {"版本": "v148", "日期": "2027-01-01",
+         "内容": "第四十八批：圣诞元旦、分对象祝福两档各补 8 技巧 8 句，共 16 技巧 16 句 4 段对话",
+         "来源": ["央视新闻夜读《跨年文案备好了》（年份写具体、一句专属就不像群发）",
+                 "网易/大象新闻《超全元旦祝福文案10类场景全覆盖》（致长辈写健康与陪伴、致伴侣落在我们的一饭一蔬）",
+                 "郑州本地宝《2027跨年元旦朋友圈文案》、澎湃《跨年夜发朋友圈这样写文案》（短句好发、给一年画句号）",
+                 "NewsHub《圣诞礼物如何选择》（先答送谁/预算/对方喜欢什么，贴身与香味高度个人化）",
+                 "小草作《送女生圣诞礼物避雷清单》（不了解就避开个人审美强的品类、非情侣不送贴身用品）",
+                 "千奇国际精品《圣诞节交换礼物怎么挑》（匿名抽签选中性实用、避开身材年龄暗示）",
+                 "搜狐《圣诞送礼这些潜规则》（撕价签、不报原价与折扣、约定预算不偏离）",
+                 "Camilleri《How to choose the right Christmas gift》与 Visu《What to Get for Christmas》（只取结论：体验型礼物对关系更有效、价格不等于感谢程度）",
+                 "什么值得买《佳节要不要给领导发短信》（称呼与落款、一人一句不转发模板）",
+                 "笔杆子文库《50条中秋国庆双节祝福分场景版》（亲友/同事/客户分对象写，朋友可短到一句）",
+                 "九天企信王《企业短信沟通实用指南》（具体称呼、祝福里不夹促销、同节只发一条）"],
+         "模式": [p["id"] for p in PATCH53]},
     ],
 }
 
