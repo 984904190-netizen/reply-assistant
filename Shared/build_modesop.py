@@ -96,6 +96,8 @@ from modesop_part89 import PATCH89
 from modesop_part90 import PATCH90
 from modesop_part91 import PATCH91
 from modesop_part92 import PATCH92
+from modesop_part93 import PATCH93
+from modesop_part94 import PATCH94
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -135,7 +137,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -157,7 +159,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v187",
+    "版本": "v189",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1429,6 +1431,61 @@ meta = {
              "https://tougao.12371.cn/gaojian.php?tid=4980297",
          ],
         "模式": [p["id"] for p in PATCH92]},
+        {"版本": "v188", "日期": "2027-01-02",
+         "内容": "第九十批（每轮补 2 个模式到 20 句 14 技巧）：cr 被批认错、cy 裁员谈判 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://www.un.org/ombudsman/zh/tips/dealing-with-criticism",
+             "https://m.weibo.cn/detail/5358920746926153",
+             "https://www.gzmama.com/thread-5746275-1-1.html",
+             "https://www.qmjianli.com/content/guide/4863",
+             "https://www.managertoday.com.tw/articles/view/72850",
+             "https://m.douban.com/book/subject/36798889/annotation/",
+             "https://opinion.caixin.com/2016-04-01/100927380.html",
+             "https://m.zhangyue.com/readbook/11529466/8.html",
+             "https://jidzhang.github.io/posts/2026-08-01-corp-jargon/",
+             "https://m.weibo.cn/detail/5364011454956293",
+             "https://www.sohu.com/a/1073989756_122728801",
+             "https://www.dezailaw.com/labor/yanjiu/tuipei-tanpan-buchang.html",
+             "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394622.html?eqid=d37e118e0008f0b400000006643e9540",
+             "https://bjgy.bjcourt.gov.cn/article/detail/2024/06/id/8000916.shtml",
+             "https://www.gongtenglaw.com/insights/100/",
+             "https://www.haoyunlaw.com/informationd_2506.html",
+             "http://www.dxdlw.com/st331582.html",
+             "https://wap.cqcb.com/newsDetail?id=5486146",
+             "https://www.xiaoyuzhoufm.com/episode/6b16093e8b841ef58e57bc48",
+             "https://www.bilibili.com/opus/1282326077529653257",
+             "https://m.bjnews.com.cn/detail/1782090718168836.html",
+             "https://m.sohu.com/a/1121328104_260616/",
+             "https://m.36kr.com/p/2868626936697220",
+             "https://view.inews.qq.com/a/20230715A06F5B00",
+             "https://m.36kr.com/p/1680225199596807",
+         ],
+        "模式": [p["id"] for p in PATCH93]},
+        {"版本": "v189", "日期": "2027-01-02",
+         "内容": "第九十一批（每轮补 2 个模式到 20 句 14 技巧）：gz 工作汇报、hb 应对画饼 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://www.sohu.com/a/1105223551_122994335",
+             "https://www.qmjianli.com/content/guide/4977",
+             "http://m.nansha.goodjob.cn/news22273.html",
+             "https://www.sohu.com/a/1092996421_122921261",
+             "https://www.123hr.cn/new/9991.html",
+             "http://www.12371.cn/2018/10/17/ARTI1539734123217964.shtml",
+             "https://m.sohu.com/a/1042183095_122723884/",
+             "https://maimai.cn/community/gossip-detail/38176411?egid=628e5103efbe499b8ce992453236133c",
+             "https://biznews.sohu.com/a/1039318241_122700478",
+             "https://timeline.sohu.com/news/XZek7G6n0T",
+             "https://www.sohu.com/a/1108133299_122921261",
+             "https://panyu.goodjob.cn/news/wapnews22211.html",
+             "http://m.toutiao.com/group/7713475211877827115/",
+             "http://m.toutiao.com/group/7702105381341856297/",
+             "https://m.weibo.cn/detail/5299471802958523",
+             "https://www.cyjiaomu.com/observe/details/430",
+             "https://www.ixian.cn/forum.php?mod=viewthread&tid=1906309",
+             "https://m.sohu.com/a/1035868019_122724448/",
+             "https://aipm.ac/intro/glossary/",
+             "https://m.36kr.com/p/1680225199596807",
+         ],
+        "模式": [p["id"] for p in PATCH94]},
     ],
 }
 
