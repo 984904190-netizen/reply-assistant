@@ -71,6 +71,8 @@ from modesop_part64 import PATCH64
 from modesop_part65 import PATCH65
 from modesop_part66 import PATCH66
 from modesop_part67 import PATCH67
+from modesop_part68 import PATCH68
+from modesop_part69 import PATCH69
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -110,7 +112,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -132,7 +134,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v162",
+    "版本": "v164",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -881,6 +883,34 @@ meta = {
                  "凤凰网「隐秘震楼行为为何能被发现」", "澎湃「首例噪声扰民被行政处罚」",
                  "中国警察网四川公安同案", "广州海珠法院「震楼器之扰」"],
          "模式": [p["id"] for p in PATCH67]},
+        {"版本": "v163", "日期": "2027-01-01",
+         "内容": "吵架挽回与人情世故两组最薄档补厚：认错检讨 gs 与送礼话术 sl 各补 8 技巧 8 句 2 对话：gs 补认事不认人、先说对方难受再解释、带一次赔偿、不催原谅、当场只认隔天谈改法、允许重复讲、一次只发一条、犯第二回先认次数；sl 补先问缺什么、先看合规、别挑人多时递、被退回换方式、长辈送实事不送贵盒、长辈嫌贵先接心疼、不送要打理的、寄出只发一条说明。",
+         "来源": ["搜狐「避免这些道歉误区」", "今日头条·简单心理同文",
+                 "《心理科学》「哪种道歉更易被原谅」PDF",
+                 "Psychology Today「The Art of the Apology」",
+                 "Psychology by Bogdanova「Apologies After Conflict」",
+                 "微博「记谈」吵架后她先问还来不来接", "微博「海悟语人」吵架和好三步",
+                 "微博「贺cccc哈哈」文字疯狂认错只回嗯", "LesPark 小李的检讨书",
+                 "新浪「信息模糊、情绪撤回」21 句", "澎湃「我没生气，我没意见」被动攻击",
+                 "中新网「当代人类社交黑话图鉴」", "搜狐「给领导客户送礼怎么送不尴尬不越界」",
+                 "搜狐「小城生存指南第 31 课：怎么送礼」", "《交际礼仪·馈赠礼仪》PDF",
+                 "VisitCN「中国送礼文化与禁忌」", "豆瓣「送礼被拒怎么回复」",
+                 "学到「送礼被嫌弃」", "老年时报「给长辈买礼物为何他们不领情」",
+                 "浙江老年报「你的孝心遭遇过退货吗」", "家庭保健报「接住好意，让爱不落空」"],
+         "模式": [p["id"] for p in PATCH68]},
+        {"版本": "v164", "日期": "2027-01-01",
+         "内容": "吵架挽回组两档补厚：和好降温 hh 与失恋安慰 sa 各补 8 技巧 8 句 2 对话：hh 补暂停给时长和回来的点、台阶与认错分开、用我们造句、软启动只说这一次、破冰只说我这边的、接一次就停不追、不拿分手当筹码、隔天再谈下次怎么做；sa 补不翻旧账评当初、允许好的部分和伤害并存、先问要陪还是要聊、不代传前任动态、用确认句不用我完全理解、不说没事的下一个更好、不自顾自讲更惨、说错话直接认那句。",
+         "来源": ["享测「吵架后怎么和好」", "所易「吵架后主动联系还是给空间」",
+                 "零点心理「冷静期怎样不变成冷战」", "人民网「良好沟通是身心营养剂」",
+                 "壹点灵「先低头的人不是输家」", "两颗红豆「情侣吵架怎么办」",
+                 "解果「冷战破冰第一句怎么发」", "今日头条「冷战第三天饭好了」",
+                 "豆瓣「关系不是吵死的，是没人先开口」", "Lovers 部落格「冷战怎么破冰」",
+                 "学到「朋友失恋怎么安慰」", "贵州师大「有害安慰排雷表」",
+                 "山东大学「你还在这样安慰人吗」", "新浪「失恋安慰 7 句反目」",
+                 "澎湃「好朋友失恋找你哭」", "新浪「你不劝我想开点我们还能做朋友」",
+                 "武志红「4 种气死人的安慰方式」", "每日调查「失恋人最不想听的十句话」",
+                 "同心动力「6 种无效的冷安慰」", "壹心理「安慰朋友别踩四个雷区」"],
+         "模式": [p["id"] for p in PATCH69]},
     ],
 }
 
