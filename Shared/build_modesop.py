@@ -100,6 +100,8 @@ from modesop_part93 import PATCH93
 from modesop_part94 import PATCH94
 from modesop_part95 import PATCH95
 from modesop_part96 import PATCH96
+from modesop_part97 import PATCH97
+from modesop_part98 import PATCH98
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -139,7 +141,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -161,7 +163,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v191",
+    "版本": "v193",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1547,6 +1549,63 @@ meta = {
              "https://view.inews.qq.com/a/20251207A03X9Z00",
          ],
         "模式": [p["id"] for p in PATCH96]},
+        {"版本": "v192", "日期": "2027-01-02",
+         "内容": "第九十四批（每轮补 2 个模式到 20 句 14 技巧）：zx 涨薪谈判、mh 化解冲突 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "http://qnzs.youth.cn/tsxq/202610/t20261027_16935410.htm",
+             "https://zqb.cyol.com/pad/content/202610/27/content_432294.html",
+             "https://36kr.com/p/3913933838882433",
+             "https://www.managertoday.com.tw/articles/view/72481",
+             "https://www.managertoday.com.tw/answer/view/3956",
+             "https://www.law.uw.edu/media/141951/negotiation-training-two-_mandarin-translation.pdf",
+             "https://aipm.ac/job/jargon/",
+             "https://www.huxiu.com/article/3996009.html",
+             "http://www.shturl.cc/8695aeb170d77b99a0c7a4b796ab6593",
+             "https://www.36kr.com/p/2660644850116358",
+             "https://v2ex.com/t/1178382",
+             "https://www.sohu.com/a/1097620675_122921261",
+             "http://www.luzhai.gov.cn/jjlz/lzdt/202608/t20260803_3780068.shtml",
+             "https://sft.henan.gov.cn/2026/12-08/3456040.html",
+             "https://app.xinhuanet.com/news/article.html?articleId=202609247f21a45e539a471f99f736699c85d446",
+             "https://m.thepaper.cn/newsDetail_forward_34515298",
+             "https://m.thepaper.cn/newsDetail_forward_34449314",
+             "https://www.moj.gov.cn/pub/sfbgw/zwxxgk/fdzdgknr/fdzdgknrtzwj/202102/P020210316702403981437.pdf",
+             "http://h5.wfwb.wfnews.com.cn/content/20251208/Articel13002MN.htm",
+             "http://www.shturl.cc/0707e05a4ff85d49062ba2da872013d7",
+             "http://www.shturl.cc/ceef11ac4d7a2ca2b6a3ff69f800e452",
+             "http://www.shturl.cc/6a5fec42b3d23a99b57799f55ffd4e63",
+             "https://m.weibo.cn/detail/5323825778266285",
+         ],
+        "模式": [p["id"] for p in PATCH97]},
+        {"版本": "v193", "日期": "2027-01-02",
+         "内容": "第九十五批（每轮补 2 个模式到 20 句 14 技巧）：jz 家人长辈、yf 岳父母公婆 各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://feng.ifeng.com/c/8wsESVbsBZZ",
+             "https://weixin.91160.com/h5/wecontent/doctorarticle/detail.html?id=791435",
+             "https://students.aiit.edu.cn/info/186233",
+             "https://m.xinli001.com/qa/real_time_topics_detail/1418?source=activity-2502&",
+             "http://psy.china.com.cn/2024-10/30/content_42950810.htm",
+             "https://m.takefoto.cn/news/2026/07/31/11894219.shtml",
+             "https://k.sina.cn/article_3961338579_ec1d3ad300100mxga.html",
+             "http://www.shturl.cc/b28da6d564ecfff1896fe43a6cd0e05d",
+             "https://www.thepaper.cn/newsDetail_forward_31588971",
+             "https://qjwb.tidenews.com.cn/html/2007-12/05/content_1861010.htm",
+             "https://m.voc.com.cn/xhn/news/202303/16223651.html",
+             "https://zqb.cyol.com/html/2024-10/19/nw.D110000zgqnb_20241019_1-04.htm",
+             "https://content.foshanplus.com/simpleNewsDetails.html?newsId=999006",
+             "https://smalltalkmaster.com/dating-conversation/meeting-your-partners-family-for-the-first-time/",
+             "http://lywb.lyd.com.cn/images2/2/2018-07/20/C08/20180720C08_pdf.pdf",
+             "https://www.sohu.com/a/1070640361_398837",
+             "https://m.weibo.cn/detail/5375994245939503",
+             "https://3g.china.com/act/ent/11005281/20250917/48831350.html",
+             "https://app.xinhuanet.com/news/article.html?articleId=6d19b4ca-b01a-4724-897c-d4e78f8ee8af",
+             "https://www.sohu.com/a/1106960930_122921261",
+             "https://news.bjd.com.cn/2025/09/24/11321839.shtml",
+             "https://www.nfnews.com/content/X3Rv5xvq3P.html",
+             "https://m.weibo.cn/detail/5363044701439108",
+             "https://www.hntqb.com/resfile/2017-11-14/A04/hntqb20171114A04.pdf",
+         ],
+        "模式": [p["id"] for p in PATCH98]},
     ],
 }
 
