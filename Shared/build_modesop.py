@@ -74,6 +74,8 @@ from modesop_part67 import PATCH67
 from modesop_part68 import PATCH68
 from modesop_part69 import PATCH69
 from modesop_part70 import PATCH70
+from modesop_part71 import PATCH71
+from modesop_part72 import PATCH72
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -113,7 +115,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -135,7 +137,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v165",
+    "版本": "v167",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -930,6 +932,43 @@ meta = {
                  "北京卫健委转载清华长庚「老人为何有病不爱看」",
                  "南京脑科医院「父母拒绝就医怎么办」", "康健·高雄荣总成大医院高龄医学"],
          "模式": [p["id"] for p in PATCH70]},
+        {"版本": "v166", "日期": "2027-01-01",
+         "内容": "恋爱薄弱档第一轮：试探心意 sy、道歉和好 aj 各补 8 技巧 8 句 2 对话（均 12 句 4 技巧 → 20 句 12 技巧）。sy 覆盖先讲自己再问对方、把问题缩到能回答的尺寸并给具体选项、分开「喜欢相处」与「想谈恋爱」、用推进证据代替猜话、先说边界不审人、含糊落回自己需要、不借吃醋撬答案、挑能好好说话的时间；aj 覆盖道歉不变成解释、先认一成、软启动只说这一件、先接住对方递的台阶、台阶不接也不赌气隔天再问、和好后复盘一次、不当外人面道歉、道歉不设期限不索要立刻原谅。",
+         "来源": ["GirlStyle 女生日常「暧昧期确认关系：5个讯号+3种自然开口方法」",
+                 "花镇情感「和喜欢的人暧昧很久了，怎么确定关系」",
+                 "嘉待情感「暧昧期对方迟迟不表态」",
+                 "淡江时报「爱来在于太突然，让人措手不及」（三明治沟通法）",
+                 "香城都市报「表白或拜拜，他欠我一个表态」",
+                 "豆瓣「暧昧两个月直球被拒」", "豆瓣「喜欢同事以为十拿九稳结果直球被拒」",
+                 "GirlStyle「如何聊天聊出感情」", "手机新浪「信息模糊、情绪撤回的19句话」",
+                 "两颗红豆博客「情侣吵架怎么办：4种最伤感情的沟通方式」",
+                 "手机搜狐「吵完架怎么和好：关系修复的几步」",
+                 "零点心理「情侣争吵后冷战怎么办」", "享测「吵架后怎么和好」",
+                 "豆瓣「每次哄女朋友总会哄生气」", "豆瓣「男朋友突然说忍我好久了」",
+                 "微博「和男朋友因为锁屏分手了」", "今日头条「别问我为什么生气」",
+                 "网易「最伤感情的10句话」"],
+         "模式": [p["id"] for p in PATCH71]},
+        {"版本": "v167", "日期": "2027-01-01",
+         "内容": "恋爱薄弱档第二轮：开场白 kc、要联系方式 ly 各补 8 技巧 8 句 2 对话（均 12 句 4 技巧 → 20 句 12 技巧）。kc 覆盖陈述句冷读代替提问、问一句自己也说一句、20 秒法则说完交回、从眼前实物切入、别发「在吗」带具体信息、抛选择题、共同背景认同开场、被冷回就换话题；ly 覆盖陈述句请求、说完就停不自己递退路、先给自己的号、犹豫就换平台、被拒一句收尾不追问、拿到号当场约下次、看状态一句话说完、理由必须真能兑现。",
+         "来源": ["GirlStyle 女生日常「如何跟喜欢的人聊天：20个自然话题+接话技巧」",
+                 "郑州师范学院学生处「告别社交尴尬：大学生必备的闲聊能力」",
+                 "央视新闻「我发现真正放松的人，都很会闲聊」",
+                 "澎湃新闻「和陌生人说话会让你快乐吗」",
+                 "花镇情感「网上聊天怎么开头找话题」",
+                 "闽南师范大学心理健康咨询中心「聊天的艺术」",
+                 "新浪博客「和女生聊天没有话题怎么办」（冷读）",
+                 "创世中文网「用冷读法构建话题开场」",
+                 "Cold Approach「What Is a Set, an Opener and a Close」",
+                 "PUA Love「How to Ask for Someone's Number Naturally」",
+                 "Alan Levin Coaching「How to Get a Woman's Number」",
+                 "MacMyths「How to Ask a Girl for Her Number Online」",
+                 "Oggi「気になる異性と連絡先を交換する方法」",
+                 "QQ阅读「魔鬼聊天术」第15章（三三法则）",
+                 "搜狐「如何体面有效地加到女生微信」",
+                 "豆瓣「胆小鬼向公共课crush要联系方式的心路历程」",
+                 "豆瓣「人生第一次要微信失败」", "豆瓣「第一次加帅哥微信被委婉拒绝」",
+                 "豆瓣「网球场遇到crush 要微信被拒」"],
+         "模式": [p["id"] for p in PATCH72]},
     ],
 }
 
