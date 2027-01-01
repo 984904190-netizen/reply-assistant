@@ -90,6 +90,8 @@ from modesop_part83 import PATCH83
 from modesop_part84 import PATCH84
 from modesop_part85 import PATCH85
 from modesop_part86 import PATCH86
+from modesop_part87 import PATCH87
+from modesop_part88 import PATCH88
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -129,7 +131,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -151,7 +153,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v181",
+    "版本": "v183",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1290,6 +1292,45 @@ meta = {
                  "https://psy.fenxapp.com/archives/65815",
                  "https://www.sohu.com/a/486515543_120388781"],
          "模式": [p["id"] for p in PATCH86]},
+        {"版本": "v182", "日期": "2027-01-02", "内容": "学习型补丁第八十四批：yr 异地恋、py 损友互损各追加 8 条技巧、8 句、2 段对话",
+         "来源": [
+                 "https://counselling.scnu.edu.cn/a/20201217/122.html",
+                 "https://sxxl.nuc.edu.cn/info/1016/1656.htm",
+                 "https://www.thepaper.cn/newsDetail_forward_26139485",
+                 "https://www.lnrbxmt.com/news_details.html?id=543757",
+                 "http://news.qq.com/rain/a/CRI2018081704431600",
+                 "https://static.nfapp.southcn.com/content/202109/26/c5782151.html?enterColumnId=14",
+                 "https://www.thepaper.cn/newsDetail_forward_19409643",
+                 "https://bbs.hupu.com/645040339.html",
+                 "https://g.pconline.com.cn/x/1806/2027010148908644.html",
+                 "https://m.ipega.com.cn/?/sheji-duibi-wks3ha.html",
+                 "https://www.xljkzz.com/huodongsheji/46104.html",
+                 "http://m.toutiao.com/group/7709875029965619738/",
+                 "https://ngabbs.com/read.php?tid=44030308",
+                 "https://www.taptap.cn/moment/211616248922898585",
+                 "https://www.keyfc.com/bbs/showtopic.aspx?page=end&topicid=70270",
+                 "https://news.sina.cn/sa/2003-08-29/detail-ikkntiak7937286.d.html",
+                 "https://m.sohu.com/coo/sg/133630052_719572"],
+         "模式": [p["id"] for p in PATCH87]},
+        {"版本": "v183", "日期": "2027-01-02", "内容": "学习型补丁第八十五批：qg 情绪安抚、pwb 网聊破冰各追加 8 条技巧、8 句、2 段对话",
+         "来源": [
+                 "https://psy.china.com.cn/2024-08/30/content_42905343.htm",
+                 "https://view.inews.qq.com/a/20241213A09K3300",
+                 "https://xljk.sdu.edu.cn/info/1008/11234.htm",
+                 "https://xljk.gznu.edu.cn/info/1062/2815.htm",
+                 "https://xlzx.qau.edu.cn/content/zmtx/41e0533ff8634938bc651f0b8c0e03cd",
+                 "https://m.weibo.cn/detail/5377078171012459",
+                 "https://www.nfnews.com/content/v3aO9arPo1.html",
+                 "http://views.ce.cn/view/ent/202303/24/t20230324_38459901.shtml",
+                 "http://m.cnhubei.com/content/2026-10/28/content_20256701.html",
+                 "https://urtrueloveglobal.com/online-dating-chat-openers-examples/",
+                 "https://bbs.hupu.com/645040339.html",
+                 "https://g.pconline.com.cn/x/1806/2027010162623694.html",
+                 "https://m.sohu.com/a/1094494209_122921261/",
+                 "https://m.weibo.cn/detail/5309407542117402",
+                 "https://m.ximalaya.com/gerenchengzhang/11501536/101619962",
+                 "https://metavoice.tw/articles/3-conversation-starters-topics/"],
+         "模式": [p["id"] for p in PATCH88]},
     ],
 }
 
