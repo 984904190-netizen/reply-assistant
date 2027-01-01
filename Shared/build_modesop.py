@@ -86,6 +86,8 @@ from modesop_part79 import PATCH79
 from modesop_part80 import PATCH80
 from modesop_part81 import PATCH81
 from modesop_part82 import PATCH82
+from modesop_part83 import PATCH83
+from modesop_part84 import PATCH84
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -125,7 +127,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -147,7 +149,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v177",
+    "版本": "v179",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1210,6 +1212,45 @@ meta = {
                  "https://xzfg.moj.gov.cn/front/law/detail?LawID=208",
                  "https://www.workercn.cn/c/2025-11-20/8663193.shtml"],
          "模式": [p["id"] for p in PATCH82]},
+        {"版本": "v178", "日期": "2027-01-02", "内容": "学习型补丁第八十批：cuihuan 催还钱、tuijian 拒绝推销各追加 8 条技巧、8 句",
+         "来源": [                 "https://haifenglaw.com/blog/lend-011-%E6%9C%8B%E5%8F%8B%E5%80%9F%E9%92%B1%E4%B8%8D%E8%BF%98%E6%80%8E%E4%B9%88%E8%AF%B4-%E7%86%9F%E4%BA%BA%E5%80%9F%E9%92%B1%E7%BA%A0%E7%BA%B7%E7%9A%84%E6%B2%9F%E9%80%9A%E8%AF%9D%E6%9C%AF%E4%B8%8E%E7%BB%B4%E6%9D%83%E8%BE%B9%E7%95%8C/",
+                 "https://www.sohu.com/a/1088399120_120594175",
+                 "http://qh.12348.gov.cn/pub/qhsfxzw/pfxc/pfrd/202407/t20240718_121936.html",
+                 "https://m.sohu.com/a/1039789565_122872954/",
+                 "https://www.imlaw.cn/article-detail/108334/",
+                 "https://m.66law.cn/question/54540375.aspx",
+                 "https://m.renrendoc.com/paper/531615647.html",
+                 "https://dipcc.com/a/news/xingyedongtai/633.html",
+                 "https://www.rex.inc/resources/templates/collection-call-scripts",
+                 "https://lawobs.com/media/civil-procedure/handout.pdf?v=e3de17c9",
+                 "http://paper.people.com.cn/zgjjzk/pc/content/202609/30/content_30194156.html",
+                 "http://legalinfo.moj.gov.cn/zhfxfzzx/fzzxrdtj/202302/t20230228_472738.html",
+                 "https://m.sohu.com/a/1105843795_122921261/",
+                 "https://www.400link.cn/share/answers/400-customer-service-hotline-rejects-sales-calls.html",
+                 "https://news.cctv.cn/2025/08/02/ARTIHqCkMoo9RTomQ4NAYBNU250802.shtml",
+                 "https://www.ilifepost.com/20220612/%E7%A2%B0%E5%88%B0%E4%BA%B2%E5%8F%8B%E6%8B%89%E4%BF%9D%E9%99%A9%E6%88%96%E7%9B%B4%E9%94%80-%E6%80%8E%E4%B9%88%E6%8B%92%E7%BB%9D%E6%89%8D%E4%B8%8D%E4%BC%A4%E6%84%9F%E6%83%85%EF%BC%9F/",
+                 "https://m.12354.com/ketang/article-5065.html",
+                 "https://315.sh.cn/news/2026-12-28/333.html",
+                 "https://m.66law.cn/question/52688750.aspx",
+                 "https://finance.ifeng.com/c/8EPbMLG83j4"],
+         "模式": [p["id"] for p in PATCH83]},
+        {"版本": "v179", "日期": "2027-01-02", "内容": "学习型补丁第八十一批：gsq 高情商、hbt 红包推让各追加 8 条技巧、8 句",
+         "来源": [                 "http://www.shturl.cc/c4caed7ea8d11753b5c9d6be6dfb9569",
+                 "https://news.gmw.cn/2026-05/16/content_38768159.htm",
+                 "https://ir.psych.ac.cn/bitstream/311026/14544/1/%E6%94%BE%E4%B8%8B%E6%88%91%E5%AF%B9%E4%BD%A0%E9%94%99_%E8%A7%A3%E5%86%B3%E6%B2%9F%E8%80%8C%E4%B8%8D%E9%80%9A_%E9%BE%99%E8%BF%AA.pdf",
+                 "https://36kr.com/p/3553915867643013",
+                 "https://m.thepaper.cn/newsDetail_forward_34009845",
+                 "https://wufazhuce.com/question/2953",
+                 "https://m.sohu.com/a/1060272340_121411002/",
+                 "https://view.inews.qq.com/a/20250826A08XIG00",
+                 "https://www.meipian.cn/5s4qjbu1",
+                 "https://m.thepaper.cn/newsDetail_forward_32915468",
+                 "https://m.sohu.com/a/1110464237_122921261/",
+                 "http://news.qq.com/rain/a/20260215A02WDJ00",
+                 "https://www.sohu.com/a/987821155_121106994",
+                 "https://www.renrendoc.com/paper/544409244.html",
+                 "https://willychina.com/chinese-culture/red-envelopes/"],
+         "模式": [p["id"] for p in PATCH84]},
     ],
 }
 
