@@ -59,6 +59,8 @@ from modesop_part52 import PATCH52
 from modesop_part53 import PATCH53
 from modesop_part54 import PATCH54
 from modesop_part55 import PATCH55
+from modesop_part56 import PATCH56
+from modesop_part57 import PATCH57
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -98,7 +100,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -120,7 +122,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v150",
+    "版本": "v152",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -687,6 +689,41 @@ meta = {
                 "NGA「请大家在甩锅时尽量讲讲道理」",
                 "NGA「可不可以看清楚再分锅」"],
          "模式": [p["id"] for p in PATCH55]},
+        {"版本": "v151", "日期": "2027-01-01", "内容": "学习型补丁第五十一批：幽默 ym、高冷 gl 各补 8 技巧 8 句",
+         "来源": ["澎湃「聊天有术：解锁轻松交流的秘籍」",
+                 "腾讯新闻「强烈建议你保护自己的废话欲」",
+                 "中国新闻网、中国青年网「如何化解尴尬的冷场」",
+                 "嘉待情感「和喜欢的人聊天总是冷场」",
+                 "光明网「聊缩力」",
+                 "Communication for Nerds「How to Banter Without Being Mean or Awkward」",
+                 "APA「Transcending Embarrassment」自嘲的声誉收益与伤害边界",
+                 "哈佛商学院「Sarcasm, Self-Deprecation, and Inside Jokes」",
+                 "HighEQ「暧昧对象回复冷淡怎么高情商接话」",
+                 "认知网「高冷：识别、应对与自用的三套判断标准」",
+                 "新浪「不翻脸也能表达厌恶的方法」",
+                 "学到「边界感 3 步骤」「不喜欢朋友拥抱，怎么拒绝」",
+                 "ForReal「冷淡回复背后的心理学」",
+                 "美篇「微信聊天对方回复方式心理分析」",
+                 "哔哩哔哩「拒绝得干净，还不结仇」"],
+         "模式": [p["id"] for p in PATCH56]},
+        {"版本": "v152", "日期": "2027-01-01", "内容": "学习型补丁第五十二批：推拉 tl、关系分析 fx 各补 8 技巧 8 句",
+         "来源": ["RepliAI「推拉在 LINE 上有效吗」推拉研究与安全的「收」",
+                 "Cold Approach「What Is Push-Pull in Dating」",
+                 "PUA Love「Push and Pull in Dating」",
+                 "人人文档「调情课件」「推拉话术技巧」",
+                 "Bonobology「如何与男生调情」",
+                 "搜狐「暧昧期如何打造情绪缺口」",
+                 "花镇「暧昧对象有占有欲又不表态」「暧昧很久怎么确定关系」",
+                 "GirlStyle「暧昧期确认关系 5 个讯号」「暧昧突然冷淡」",
+                 "kindsoflove「暧昧期多久算正常」",
+                 "中国青年网「情境关系：似爱非爱的灰色地带」",
+                 "ForReal「暧昧信号代表什么」「冷淡回复背后的心理学」",
+                 "橙星云「对方忽冷忽热」「总被若即若离牵着走」",
+                 "石家庄律师顾问平台「男女互动实用指南」",
+                 "Psychology by Bogdanova「What Are We」「Mixed Signals」",
+                 "EQTiger「Where Is This Going Talk」、mendatinglab「确定关系前聊清 6 件事」",
+                 "JSPR「发消息时机的倒 U 效应」"],
+         "模式": [p["id"] for p in PATCH57]},
     ],
 }
 
