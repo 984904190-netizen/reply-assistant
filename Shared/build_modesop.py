@@ -112,6 +112,8 @@ from modesop_part105 import PATCH105
 from modesop_part106 import PATCH106
 from modesop_part107 import PATCH107
 from modesop_part108 import PATCH108
+from modesop_part109 import PATCH109
+from modesop_part110 import PATCH110
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -151,7 +153,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -173,7 +175,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v203",
+    "版本": "v205",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1841,6 +1843,41 @@ meta = {
                  "NGA《群聊尴尬的时候你们希望会怎么缓和气氛》（真人：发图、话题有反复性、多次没人理就别硬撑）",
                  "搜狐《我抛了个梗，全场 0 人接住》（一个梗别叠三层信息、抛前补十秒背景）"],
          "模式": [p["id"] for p in PATCH108]},
+        {"版本": "v204", "日期": "2027-01-02", "内容": "学习型补丁第一百零九批：d1 怼一下、wh 挽回复合各追加 8 条技巧、8 句、2 段真人对话",
+         "来源": ["搜狐《被人当众开玩笑，笑不出来还得陪笑》（边界在听的人脸上、停半秒、轻话打回、把玩笑翻译成事实、第三次当众说死）",
+                 "澎湃新闻《心理疗愈小锦囊·阴阳式沟通》（幽默加反弹、提问逼澄清、直言边界不解释）",
+                 "广州日报新花城《被开玩笑，知名女作家活动中途愤然离场》（万能回应句我笑不出来、不解释不道歉不纠缠、我感受到句式）",
+                 "山东大学学生心理健康教育与咨询中心《这些微妙的恶意》（钝感力式反问、拆解模糊攻击、善意解读动机）",
+                 "太平洋科技《男生女生一起怼出新火花》（先接意思再夸张反转、从无关小事起、回应变短就收、双方都能喊停）",
+                 "豆瓣《硬气日常·男同学指点我去医美》（真人：我听得清清楚楚、反过来指点他、先提醒再反击）",
+                 "豆瓣《回怼塑料姐妹及其老公》（真人：直接说大实话、不当场给台阶）",
+                 "ONE·一个《什么样的复合能有好结果》（DOS 断联与自我照顾、DONTS 轰炸哀求与以爱裹挟）",
+                 "花镇情感网《刚分手就后悔了，我提的分手还该挽回吗》（道歉不要求当场答复、约定下次怎么做）",
+                 "中国科学院心理研究所《爱情里回头草该不该吃》（分手原因是否阶段性可改、原谅与新建关系才是难点）",
+                 "搜狐《女友说不想回头还能挽回吗·真人案例》（借生活具体事务复联、回一两个字不追解释、点赞也是回应）",
+                 "搜狐《女友已读不回·真实案例》（三三聊天法：三天一次、简短、留口子、不催回应）",
+                 "咸宁日报《曾经断联的爱，是否会一如从前》《分分合合我的情路为何总绕不开一个她》（真人：半年后一条短信息、朋友圈只记日常不卖惨）",
+                 "RegainLove《前度复合完整指南》（2-6 周低頻联络、首次联系短而尊重、限时低壓见面、八到十二周回馈循环）"],
+         "模式": [p["id"] for p in PATCH109]},
+        {"版本": "v205", "日期": "2027-01-02", "内容": "学习型补丁第一百一十批：cl 情场老手、jubiao 拒绝表白各追加 8 条技巧、8 句、2 段真人对话",
+         "来源": ["搜狐《暧昧期如何打造情绪缺口》（聊天留白与主动收尾、生活留白不全盘托出、情绪留白不把对方当唯一出口、四条红线）",
+                 "腾讯新闻《男女暧昧最舒服的状态：不过度暴露需求》（前进几步停几步、先看反馈再推进、松弛与边界感）",
+                 "橙星云《男女交往中适度装傻》（看懂八成说三成、不急着给关系定性、暧昧被逼着命名就变谈判）",
+                 "太平洋科技《男生女生暧昧聊天有哪些表现》（看主动是否稳定、回应有无来回、是否落到现实安排、秒回不等于有意思）",
+                 "香港中文大学商学院《不确定性缔造吸引力》（Whitchurch 等研究结论：不确定感与吸引力相关，但忽远忽近会把人累垮、别用闪躲拒绝）",
+                 "ForReal《让暗恋对象愿意敞开心扉的开场话题》（抓一个细节追问、别连珠炮、记住原话回提）",
+                 "ForReal《多久给心仪对象发消息才不显得黏人》（看一周互惠而非条数、配深度不配速度）",
+                 "GirlStyle《暧昧突然冷淡》（看整段互动是否变淡、别只盯回复速度、冷淡后自然问不质问）",
+                 "嘉待情感《相亲见完面那条消息该谁先发》（24 小时窗口、一条有内容的消息、不回不追第二句）",
+                 "QQ阅读《魔鬼聊天术》三三法则（三回合内自己开始自己结束、三到五天再联系、第三次第三回合模糊邀约）",
+                 "浙江大学心理健康教育与咨询中心《如何拒绝他人爱的表达》（表达理解＋说清界限、按对方类型调整、死缠烂打可求助旁人）",
+                 "浙大《怎么拒绝别人的追求》（感激与理解在前、理由落在自己、伤害好过欺骗）",
+                 "Psychology Today《5 Ways to Let Someone Down Easy》（明确拒绝、表达善意、给可行替代方式、不道歉、回应长度匹配关系）",
+                 "Psychology Today《How to Reject Unwanted Romance》（理由只说笼统的、不给能被反驳的借口、应对反复追问、接受自己可以直白）",
+                 "语际《怎么礼貌地拒绝别人的表白》（谢谢—明确—给关系定位三步、理由落在自己、别给会被推翻的假理由）",
+                 "滇西科技师范学院《第六期·让我们一起谈恋爱》（态度坚决语言委婉、表达感谢、挑白天公开场合、拒绝暧昧）",
+                 "豆瓣《突然被异性朋友表白了》《怎么拒绝劝退追求者》（真人：简短坚定一句、别只说不谈恋爱、拒绝不需要太多理由）"],
+         "模式": [p["id"] for p in PATCH110]},
     ],
 }
 
