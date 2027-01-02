@@ -124,6 +124,8 @@ from modesop_part117 import PATCH117
 from modesop_part118 import PATCH118
 from modesop_part119 import PATCH119
 from modesop_part120 import PATCH120
+from modesop_part121 import PATCH121
+from modesop_part122 import PATCH122
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -163,7 +165,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -185,7 +187,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v215",
+    "版本": "v217",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2116,6 +2118,53 @@ meta = {
              "https://credit.yibin.gov.cn/detail.do?channelId=zxd&contentId=8ce31511f9b847b2afc2144b3a8d3c4a",
          ],
          "模式": [p["id"] for p in PATCH120]},
+        {"版本": "v216", "日期": "2027-01-02",
+         "内容": "第一百二十一批：wx 敷衍文学、dr 霸总 各加 8 条技巧、8 句、2 段真人对话；技巧取自社交结束用语五成分、单字与叠字回复的体感差别、不想聊时的边界句与反问，以及直接邀约只给具体日子和地点、只安排自己那半边、把偏好放进安排的分寸做法。",
+         "来源": [
+             "https://static.nfapp.southcn.com/content/201610/06/c141451.html",
+             "https://counselling.scnu.edu.cn/a/20171107/24.html",
+             "https://m.thepaper.cn/newsDetail_forward_34009845",
+             "https://m.weibo.cn/detail/5374304897470359",
+             "https://m.weibo.cn/detail/5364442411567910",
+             "http://www.shturl.cc/790801e803631624aa44d43add59cf11",
+             "http://www.shturl.cc/b94e2d40765373442b885e39bae8efd9",
+             "http://www.shturl.cc/3e516f139d30178beac308212531f2dc",
+             "https://smalltalkmaster.com/small-talk-basics/how-to-end-small-talk-without-making-it-awkward/",
+             "https://talklive.app/blog/how-to-end-a-conversation",
+             "https://coldapproach.io/articles/how-to-be-direct-with-a-woman-without-being-rude",
+             "https://coldapproach.io/articles/indirect-game-pt-2-making-her-comply-with-you",
+             "https://coldapproach.io/articles/pacing-and-leading-an-advanced-conversational-technique",
+             "https://coldapproach.io/articles/how-to-flirt-with-women-to-land-dates",
+             "https://coldapproach.io/articles/clara-talks-with-us-about-approaching-women-and-being-direct",
+             "https://mbooks.book.qq.com/read/1056519582/9",
+             "http://www.shturl.cc/b338bd164872206dadf65de6fb1ec287",
+             "http://www.shturl.cc/cc24c7f9cefa17c6585d3ee16cbbb95c",
+             "http://www.shturl.cc/3f579f6a7dbc0974282d5be543ac1bc2",
+         ],
+         "模式": [p["id"] for p in PATCH121]},
+        {"版本": "v217", "日期": "2027-01-02",
+         "内容": "第一百二十二批：zq 直爽、fx 关系分析 各加 8 条技巧、8 句、2 段真人对话；技巧取自摄像机测试与四句表达结构、我句式与复述确认、说过头当场修补，以及四维度持续主动投入、真忙有后续、两三周看趋势、有补偿动作才算数、以线下为准的判断做法。",
+         "来源": [
+             "https://m.huxiu.com/article/4910443.html",
+             "https://k.sina.cn/article_1586261253_5e8c6d0500101gfg4.html?from=mood",
+             "https://www.sohu.com/a/1091295916_122921261",
+             "https://news.gmw.cn/2026-05/16/content_38768159.htm",
+             "http://psy.china.com.cn/2025-04/16/content_43084340.htm",
+             "https://www.lifetimes.cn/article/4643Rf0BmGu",
+             "https://m.weibo.cn/detail/5378973317990980",
+             "http://www.shturl.cc/920b5ecb1d9ac22146bf7a6559501901",
+             "http://www.shturl.cc/952da3996d0f54b4d19c189caf0eef1f",
+             "https://sxxl.nuc.edu.cn/info/1015/1735.htm",
+             "https://pretty.presslogic.com/article/769355/%E5%A6%82%E4%BD%95%E7%9F%A5%E9%81%93%E4%BB%96%E5%96%9C%E6%AD%A1%E6%88%91",
+             "https://g.pconline.com.cn/x/171/1718902.html",
+             "https://g.pconline.com.cn/x/1901/2027010156898.html",
+             "https://yuji.xin/articles/guides/how-to-know-someone-likes-you.html",
+             "https://psy.fenxapp.com/archives/100423",
+             "https://www.girlstyle.com/article/772071/breadcrumbing-%E6%92%92%E9%BA%B5%E5%8C%85%E5%B1%91%E5%BC%8F%E6%88%80%E6%84%9B",
+             "https://pretty.presslogic.com/article/772396/situationship-pulling-away",
+             "http://www.shturl.cc/a94b7bc947c4a2071abc9af417f06fa6",
+         ],
+         "模式": [p["id"] for p in PATCH122]},
     ],
 }
 
