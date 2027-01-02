@@ -110,6 +110,8 @@ from modesop_part103 import PATCH103
 from modesop_part104 import PATCH104
 from modesop_part105 import PATCH105
 from modesop_part106 import PATCH106
+from modesop_part107 import PATCH107
+from modesop_part108 import PATCH108
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -149,7 +151,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -171,7 +173,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v201",
+    "版本": "v203",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1795,6 +1797,50 @@ meta = {
                  "上树洞「我分不清别人是客套还是真心」、光明网「已读乱回」（真人应对：先场面话打哈哈、含糊回越界追问）",
                  "清华大学出版社《寒暄的类型与基本原则》PDF（称呼得体、恭维适当）"],
          "模式": [p["id"] for p in PATCH106]},
+        {"版本": "v202", "日期": "2027-01-02",
+         "内容": "第一百零七批：lyy 领导言外之意、cw 晒娃晒宠 各 +8 技巧 +8 句 +2 段真人对话（12→20 句、7→15 技巧 / 12→20 句、8→16 技巧）",
+         "来源": ["解果《领导说辛苦了怎么回复》（补一句结果、群里说短带上同事、活没干完别顺口说全搞定）",
+                 "Career 职涯智库《当主管说辛苦了》（感谢关心＋肯定付出＋致谢帮的人＋表态）",
+                 "腾讯新闻《领导说辛苦了该如何高情商回应》（四种回法、按领导性格见机行事、少谈自己多累）",
+                 "上游新闻《领导对你说辛苦了该怎么回》（真人评分与点评：只谢不给信息、还好还好失分、带结果最高分）",
+                 "搜狐《年底领导说辛苦了别只回不辛苦》（补一句结果／为加活铺垫先问优先级／真认可就顺势要反馈）",
+                 "豆瓣《秘书工作手记3》（领导说辛苦了的三层回答、领导问最近工作怎么样的四层回答）",
+                 "澎湃《领导让再好好考虑一下时你该怎么办》（别只说那好吧、问一句您对哪不满意）",
+                 "今日头条《老板总说研究研究》（方案要换成能签字的数字与结论）",
+                 "人性解码《领导说你再想想：那四天我改了三版》（别靠猜、看他后面的动作有没有约时间）",
+                 "今日头条《主任说再研究研究，老张笑了一下》（真人：自己编故事内耗六小时、两句就拆）",
+                 "妈妈经《赞美孩子的话怎么说》（Dweck 1998：夸聪明遇难即退、改成说出他做了什么）",
+                 "央视少儿《别老是你真棒》（描述所见、描述感受、总结成一个词、避免过度赞美、少问为什么多问怎么做）",
+                 "澎湃《夸奖失效？可能是你的配方出了问题》（借夸奖提要求、夸大标签两种毒夸奖；夸过程不夸天赋）",
+                 "中华医学会《你真的会夸奖吗》（无效表扬六种特征：夹杂批评、为表扬而表扬、有目的、笼统、太多但是、过期）",
+                 "光明日报《父母该怎样表扬孩子》（表扬对事不对人、避免设置竞争性情境与别人家的孩子）",
+                 "新京报《夸奖有方法，成长有力量》（描述行为、聚焦努力、接纳挫败三步）",
+                 "澎湃《朋友圈疯狂晒娃背后》（比孩子、晒成绩引酸、被屏蔽）",
+                 "中国网《朋友圈晒娃又遭diss》（杜先生随手拍、奖状入镜致评论区泛酸）",
+                 "华声在线《晒娃遭怼，妈妈怒了》（真人：被劝低调别晒、不想看可屏蔽）",
+                 "澎湃《家长炫娃被踢出群，专家：用孩子体现价值是在伤害孩子》（晒娃的边界与观感）"],
+         "模式": [p["id"] for p in PATCH107]},
+        {"版本": "v203", "日期": "2027-01-02",
+         "内容": "第一百零八批：qt 恋爱潜台词、jj 接梗 各 +8 技巧 +8 句 +2 段真人对话（12→20 句、7→15 技巧 / 13→21 句、8→16 技巧）",
+         "来源": ["解果《女朋友生气了怎么哄：第一句说什么》（先说出她在气的那件事、认下你做错的那一步、解释等她问了再说、最后问她要什么）",
+                 "澎湃丁香医生《女朋友生气不知道咋哄：心理专家教你 3 招》（积极倾听、表达关怀、感同身受；你忙吧我没事怎么处理）",
+                 "嘉义大学学辅中心《感情中的你一脚我一步》（先说自己在意的、明确具体期待、核对而不是猜）",
+                 "台师大学辅中心《读懂人际互动中的心里话》PDF（冰山与心理话、先管自己情绪再揣摩对方、非语言讯息）",
+                 "微博卢美妏《随便你，你要这样想我也没办法》（关门句与回避型沟通、可先停一下改天再谈）",
+                 "中国妇女报《心口不一：正确表达自己的双重需求》（伪装大度与随便没事两种双重信息、把两个需求都说出来）",
+                 "网易《我口红丢了，男友反应正常吗：多少关系死于拧巴式沟通》（真人试探式提问与评论区原话、反话与态度测试）",
+                 "豆瓣真人帖《他听不懂外卖小哥的口音》（双向暗恋真人往来：误会说开、自己别脑补）",
+                 "太平洋科技《男生女生一起聊天话题怎么选》（回应—补充—提问、看回应调整、不把冷场当失败）",
+                 "《幽默的化解尴尬》（直接承认房间里的大象、what if 顺杆爬、yes because、逻辑置换）",
+                 "新励成口才《怎么幽默打破尴尬聊天》（自嘲只挑无关痛痒的点、话题嫁接、群聊说错话反向夸对方）",
+                 "搜狐《承受领导压力的打工人开始学曾毅了》（曾毅回复法的敷衍风险、机械重复会翻车）",
+                 "河南大学精准诊疗联盟《聊天不冷场》（接话三步骤：认同＋细节＋抛回去、开放式问题）",
+                 "实习大人《朋友聚会一直聊内梗插不上话怎么办》（问这是哪次就能加入、不必先自责、带人来的要补背景）",
+                 "豆瓣《群里聊天没人回应》（真人原话：想输出就输出、别人回不回跟表达无关）",
+                 "中国青年网《如何化解尴尬的冷场》（指出房间里的大象、打岔、就地取材聊当前活动）",
+                 "NGA《群聊尴尬的时候你们希望会怎么缓和气氛》（真人：发图、话题有反复性、多次没人理就别硬撑）",
+                 "搜狐《我抛了个梗，全场 0 人接住》（一个梗别叠三层信息、抛前补十秒背景）"],
+         "模式": [p["id"] for p in PATCH108]},
     ],
 }
 
