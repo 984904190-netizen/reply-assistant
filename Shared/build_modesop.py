@@ -106,6 +106,7 @@ from modesop_part99 import PATCH99
 from modesop_part100 import PATCH100
 from modesop_part101 import PATCH101
 from modesop_part102 import PATCH102
+from modesop_part103 import PATCH103
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -145,7 +146,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -167,7 +168,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v197",
+    "版本": "v198",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1719,6 +1720,31 @@ meta = {
              "https://www.gov.cn/zhengce/2021-06/01/content_5713400.htm",
          ],
          "模式": [p["id"] for p in PATCH102]},
+        {"版本": "v198", "日期": "2027-01-02",
+         "内容": "第一百零三批（每轮补 2 个模式到 20 句 15 技巧）：ms 美食点评、an 暗线博弈 各 +8 技巧 +8 句 +2 段真人对话，ms 收点评写法与差评边界，an 收条件句、先锁门后给钥匙、走流程、借第三方说不、复述确认、给期限、让步交换",
+         "来源": [
+             "https://view.inews.qq.com/k/20240725A06K2H00?web_channel=wap&openApp=false",
+             "https://kf.dianping.com/csCenter/app/questions/17140",
+             "https://www.jeko-esim.com.tw/blog/china-dianping-black-pearl-must-eat-food-guide/",
+             "https://m.sohu.com/a/1114471976_123005955/",
+             "https://m.thepaper.cn/newsDetail_forward_32986846",
+             "https://rules-center.meituan.com/m/detail/guize/185?activeRule=1",
+             "https://szb.nxrb.cn/nxfzb/pad/con/202604/15/content_195695.html",
+             "http://www.shturl.cc/94e63138fa2572e6eac8aa5a8e5d7c76",
+             "http://finance.sina.cn/2026-12-07/detail-inkchcyy6769090.d.html",
+             "https://www.hbrtaiwan.com/article/23318/negotiations",
+             "https://www.sino-manager.com/detail/13051",
+             "https://wiki.mbalib.com/wiki/%E6%8B%9B%E5%95%86%E5%BC%95%E8%B5%84%E8%B0%88%E5%88%A4",
+             "https://www.hxedu.com.cn/hxeduRes/simplecharacter/1767062008445.pdf",
+             "https://www.gxjccb.com/uploads/file/20261116/20261116143044_80165.pdf",
+             "https://zqb.cyol.com/pad/content/202506/19/content_412449.html",
+             "https://www.sohu.com/a/349816640_99910133",
+             "https://www.woshipm.com/zhichang/6345431.html",
+             "http://m.toutiao.com/group/7664895064568529443/",
+             "https://www.woshipm.com/zhichang/6420343.html",
+             "https://m.sohu.com/a/1069990496_122585723/",
+         ],
+         "模式": [p["id"] for p in PATCH103]},
     ],
 }
 
