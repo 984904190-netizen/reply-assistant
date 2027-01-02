@@ -140,6 +140,8 @@ from modesop_part133 import PATCH133
 from modesop_part134 import PATCH134
 from modesop_part135 import PATCH135
 from modesop_part136 import PATCH136
+from modesop_part137 import PATCH137
+from modesop_part138 import PATCH138
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -179,7 +181,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136 + PATCH137 + PATCH138:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -201,7 +203,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v231",
+    "版本": "v233",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2475,6 +2477,61 @@ meta = {
              "http://paper.lifeyk.com/html/2022-08/04/content_2432273.htm?div=3",
          ],
          "模式": [p["id"] for p in PATCH136]},
+        {
+         "版本": "v232",
+         "日期": "2027-01-03",
+         "内容": "第一百三十七批：sb2 失败甩锅补 8 技巧 8 句（报位置状态防甩锅、要资源说清对象方位、摆数据接改动、换英雄说清对位、复盘留隔天、被点只回点你的人、局里闭麦、要锅带改法）；jrx 金融理财行话补 8 技巧 8 句（净值是价格不是收益、短期年化放大效应先看区间涨跌、万份收益与七日年化分开、分红除息不算亏、套牢割肉翻成动作、杠杆问平仓线、夏普配回撤、双十只是口径）",
+         "来源": [
+            "https://www.thepaper.cn/newsDetail_forward_8280236",
+            "https://bbs.nga.cn/read.php?tid=37905008&_fp=728&forder_by=postdatedesc",
+            "https://ngabbs.com/read.php?tid=16799250&topid=330052827",
+            "https://m.thepaper.cn/baijiahao_14209153",
+            "https://everydaywording.com/how-to-respond-when-a-teammate-blames-you-for-a-loss/",
+            "https://bbs.nga.cn/read.php?tid=16505906",
+            "https://ngabbs.com/read.php?tid=43880729",
+            "http://www.shturl.cc/77e1ea13742a08babd7ebb46db4d89bd",
+            "http://www.shturl.cc/0e1c3fd49f02b53bad34961e91438260",
+            "https://bbs.nga.cn/read.php?tid=46751472",
+            "https://nga.178.com/read.php?tid=43904101",
+            "https://ngabbs.com/read.php?forder_by=postdatedesc&tid=46462072",
+            "https://news.qq.com/rain/a/20210403A06YD900",
+            "https://finance.ffaarr.com.tw/2020/04/slang-for-investing.html",
+            "https://xueqiu.com/1731685223/142289625",
+            "https://licai.cofool.com/user/guide_view_3529951.html",
+            "https://jjjjb.fjdaily.com/pad/con/202612/22/content_586897.html",
+            "https://jjjjb.fjdaily.com/pc/con/202611/10/content_576679.html",
+            "https://www.hnbankchina.com.cn/lccp/jj/tzzqy/2026/9651.shtml",
+            "https://finance.sina.com.cn/wm/2026-05-06/doc-inhwyqfz3256566.shtml",
+            "https://k.sina.cn/article_1773616872_69b73ee801901f04b.html",
+         ],
+         "模式": [p["id"] for p in PATCH137]},
+        {
+         "版本": "v233",
+         "日期": "2027-01-03",
+         "内容": "第一百三十八批：zqj 中秋国庆补 8 技巧 8 句（大群不@最高领导、称呼带职务、落点写团圆健康、不打探行程、少发精发、借节联系旧友、节后当面补一句、回祝福带近况）；shengdan 圣诞元旦补 8 技巧 8 句（贺卡四件套、中性节日词不上宗教、同事写一件实事、客户短+署名、苹果递过去不解释、不硬劝、从提过的东西挑礼、跨年写明年一件小事）",
+         "来源": [
+            "https://www.sohu.com/a/724452229_100087361",
+            "https://post.smzdm.com/p/aog7p9gr",
+            "https://m.99.com.cn/a/2933665/",
+            "https://www.risesun.cn/2026/12/xuadl78j3.html",
+            "https://m.renrendoc.com/paper/538848245.html",
+            "https://bbs.nga.cn/read.php?tid=45284473",
+            "https://news.sina.cn/2018-02-15/detail-ifyrqwkc6874021.d.html",
+            "https://5g.dahe.cn/opinion/202409181819078",
+            "https://wap.zhengguannews.cn/html/news/389442.html",
+            "https://www.jiemian.com/article/13431531.html",
+            "https://imagetopsd.ai/zh/blog/what-to-write-in-a-christmas-card",
+            "https://www.perfectcorp.cn/zh-tw/consumer/blog/photo-editing/tw-chritmas-bless-card",
+            "https://creativemamagiftshop.co.uk/blogs/news/christmas-card-messages",
+            "https://kotoba-no-mori.net/season-christmas-message/",
+            "https://www.intriq.app/blog/what-to-write-in-a-christmas-card/",
+            "https://scriveiner.com/blogs/scriveiner-blog/what-to-write-on-a-christmas-card",
+            "https://www.163.com/dy/article/FUMFREJ20528J9VO.html",
+            "http://appshare.hualongxiang.com/wap/thread/view-thread/tid/16490602",
+            "https://m.weibo.cn/detail/5379751121522345",
+            "https://m.weibo.cn/detail/5247395424372514",
+         ],
+         "模式": [p["id"] for p in PATCH138]},
     ],
 }
 
