@@ -138,6 +138,8 @@ from modesop_part131 import PATCH131
 from modesop_part132 import PATCH132
 from modesop_part133 import PATCH133
 from modesop_part134 import PATCH134
+from modesop_part135 import PATCH135
+from modesop_part136 import PATCH136
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -177,7 +179,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -199,7 +201,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v229",
+    "版本": "v231",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2424,6 +2426,55 @@ meta = {
              "http://www.shturl.cc/16a64b7d585b6eddb165cc07dcd637ca",
          ],
          "模式": [p["id"] for p in PATCH134]},
+        {"版本": "v230", "日期": "2027-01-03", "内容": "第一百三十五批：游戏社交 zs2 战术沟通 / sl2 胜利嘲讽 补厚，各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://www.sohu.com/a/1040161317_122678637",
+             "https://r6stattracker.com/blog/r6-communication-guide/",
+             "http://cf.qq.com/webplat/info/news_version3/125/860/861/m640/202503/966358.shtml",
+             "https://boostpirate.com/guides/r6-callouts-and-comms-guide",
+             "https://boostroom.com/blog/online-video-games-communication-callouts-roles-team-habits",
+             "https://boostroom.com/blog/r6s-communication-guide-callouts-pings-and-teamplay-tips",
+             "https://bbs.nga.cn/read.php?tid=13964478",
+             "https://www.bilibili.com/video/BV19aCLYEEsA/",
+             "https://bbs.nga.cn/read.php?opt=128&tid=46273693",
+             "https://cj.sina.cn/article/norm_detail?url=https%3A%2F%2Ffinance.sina.com.cn%2Ftech%2Fdiscovery%2F2024-07-23%2Fdoc-incezuvn1720479.shtml&from=redirect",
+             "https://www.hipstersofthecoast.com/2023/07/winning-winsomely/",
+             "https://lifescenario.ai/what-to-say/child-brags-when-winning",
+             "https://pvp.qq.com/webplat/info/news_version3/15592/24418/24987/24988/m18519/201902/793054.shtml",
+             "https://g.nga.cn/read.php?tid=39374014",
+             "https://nga.178.com/read.php?tid=37661070",
+             "http://www.3dmgame.com/original/3742692.html",
+             "https://bbs.nga.cn/read.php?tid=44395996",
+             "https://bbs.nga.cn/read.php?tid=47113130",
+         ],
+         "模式": [p["id"] for p in PATCH135]},
+        {"版本": "v231", "日期": "2027-01-03", "内容": "第一百三十六批：节日祝福 jinian 纪念日祝福 / qixi 七夕情人节 补厚，各 +8 技巧 +8 句 +2 段真人对话",
+         "来源": [
+             "https://postome.com/scenes/anniversary?page=9",
+             "https://postome.com/scenes/anniversary?page=20",
+             "https://m.renrendoc.com/paper/511333005.html",
+             "https://m.renrendoc.com/paper/525616924.html",
+             "https://www.2-luv.com/zh/blog/bi-liwu-geng-dongrende-zhounian-jinian-zenyang-xie-yifeng-rang-duifang-fanfu-zhongkande-shuzi-qingshu",
+             "https://www.2-luv.com/zh/blog/zhi-jing-chang-jiu-zhi-ai-de-zhou-nian-ji-nian-li-wu-wen-an",
+             "http://www.shturl.cc/430259b9b9f3ff44bae65e7828b0ae67",
+             "http://www.shturl.cc/9bff2d1e10ce660c181a44fdcfd0b498",
+             "http://www.shturl.cc/7190e9c8252e0a068f231f34c532983c",
+             "http://www.shturl.cc/b4775a654e64125ab54800072cb84056",
+             "http://www.shturl.cc/20c2a8099fd6b0fab6246ce61ece6299",
+             "https://www.2-luv.com/zh/blog/qingrenjie-xinxi-linggan-qingshu-yuyin-liuyan-bi-anggui-liwu-geng-xian-qinmi",
+             "https://www.hubpd.com/hubpd/rss/zaker/index.html?contentId=6341068275341649578",
+             "http://m.toutiao.com/group/7675358719090016803/",
+             "https://news.fh21.com.cn/view/9025844.html",
+             "https://www.tanabata-negaigoto.jp/tanabata-boyfriend/",
+             "https://m.ali213.net/news/gl2608/1801021.html",
+             "http://www.shturl.cc/fbd4414b1aa14b17ce65af3a1c28e83b",
+             "https://news.xmnn.cn/shxw/202408/t20240810_223019.html",
+             "http://news.qq.com/rain/a/20230822A042KK00",
+             "http://www.shturl.cc/4e0a9b5807a88b8444214a5cd5544f06",
+             "http://news.cnnb.com.cn/system/2024/08/09/030606798.shtml",
+             "http://paper.lifeyk.com/html/2022-08/04/content_2432273.htm?div=3",
+         ],
+         "模式": [p["id"] for p in PATCH136]},
     ],
 }
 
