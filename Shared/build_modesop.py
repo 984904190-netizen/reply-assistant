@@ -109,6 +109,7 @@ from modesop_part102 import PATCH102
 from modesop_part103 import PATCH103
 from modesop_part104 import PATCH104
 from modesop_part105 import PATCH105
+from modesop_part106 import PATCH106
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -148,7 +149,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -170,7 +171,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v200",
+    "版本": "v201",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1778,6 +1779,22 @@ meta = {
                  "工人日报「别把招聘黑话弄成自我黑化」（律师：招聘信息应真实、要书面确认）",
                  "美篇《职场黑话一百句》章节目录（领导布置工作类应对）"],
          "模式": [p["id"] for p in PATCH105]},
+        {"版本": "v201", "日期": "2027-01-02",
+         "内容": "第一百零六批：yt 以退为进、kt 客套话翻译 各 +8 技巧 +8 句 +2 段真人对话（12→20 句、7→15 技巧）",
+         "来源": ["人人文库《商务谈判的策略与技巧》（以退为进的定义与四条注意事项）",
+                 "中欧国际工商学院苏氏漫谈「管理处处要谈判」（让步必须互让、别让得太爽快、报价有效期）",
+                 "MBA 智库百科「让步策略」（以小换大、不了解全部要求前不轻让、让在刀口）",
+                 "普瑞思管理培训网「如何运用商务谈判中的让步原则」（每让一步要让对方看出不容易）",
+                 "人人文库《商务谈判》第 7、8 章课件（买方遗憾退出句、卖方成本句）",
+                 "平顶山日报「职场遇敌：化敌为友」（真人：先退一步反被推荐）",
+                 "腾讯网「返聘牛马自述」、澎湃「世态炎凉逆袭」（真人：隐忍与自我提升、选择权）",
+                 "汴梁晚报《有些客套话别当真》（改天、常联系、有事您说话、一点小意思、家常夸、我送你、别客气、抢单、吃罢再走）",
+                 "腾讯新闻《清醒点：请别把客套话当真》（真心与客套的区分信号、看行动）",
+                 "搜狐《大家口中的「改天」》（改天＝婉拒，占比数据）",
+                 "喜马拉雅「中式客套话」、新航道「当老外遇到中式客套话」（sometime 无具体时间即客套）",
+                 "上树洞「我分不清别人是客套还是真心」、光明网「已读乱回」（真人应对：先场面话打哈哈、含糊回越界追问）",
+                 "清华大学出版社《寒暄的类型与基本原则》PDF（称呼得体、恭维适当）"],
+         "模式": [p["id"] for p in PATCH106]},
     ],
 }
 
