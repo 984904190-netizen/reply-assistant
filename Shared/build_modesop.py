@@ -107,6 +107,7 @@ from modesop_part100 import PATCH100
 from modesop_part101 import PATCH101
 from modesop_part102 import PATCH102
 from modesop_part103 import PATCH103
+from modesop_part104 import PATCH104
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -146,7 +147,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -168,7 +169,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v198",
+    "版本": "v199",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1745,6 +1746,22 @@ meta = {
              "https://m.sohu.com/a/1069990496_122585723/",
          ],
          "模式": [p["id"] for p in PATCH103]},
+        {"版本": "v199", "日期": "2027-01-02",
+         "内容": "第一百零四批（每轮补 2 个模式到 20 句 15 技巧）：bt 铺垫造势、juyao 婉拒邀请 各 +8 技巧 +8 句 +2 段真人对话，bt 收吹风挑场合、用问题代替宣称、借别人的嘴、先试点跑数、预期别许死、口径统一、一次只放一个消息、话留七分；juyao 收时间冲突代替我有事、给替代、同一句重复、硬边界、群里只回一句、商务划边界、别许下次、给回话期限",
+         "来源": [
+             "http://www.chnstone.com.cn/a/media/guanlizhihui/2026nian/2026/0603/6097.html",
+             "http://zjnews.zjol.com.cn/zjxc/202508/t20250813_31168734.shtml",
+             "https://www.ccdi.gov.cn/yaowenn/202409/t20240910_374092_m.html",
+             "http://www.qstheory.cn/20250321/ba04669546ab4b09abd739ff214915a5/c.html",
+             "https://36kr.com/p/3680984411057801",
+             "http://news.qq.com/rain/a/20250814A07VM300",
+             "https://news.sohu.com/a/1106815936_122955035",
+             "https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=9051707713961863843",
+             "https://www.cci.health.wa.gov.au/-/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---06---How-to-Say-No-Assertively.pdf",
+             "https://enews.wvu.edu/files/d/a3bb00c8-779c-47cd-b9ee-031c05c19377/giviwashingtonpost.pdf",
+             "https://natua.jp/blog_user.php?id=1155&m=1",
+         ],
+         "模式": [p["id"] for p in PATCH104]},
     ],
 }
 
