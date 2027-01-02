@@ -130,6 +130,8 @@ from modesop_part123 import PATCH123
 from modesop_part124 import PATCH124
 from modesop_part125 import PATCH125
 from modesop_part126 import PATCH126
+from modesop_part127 import PATCH127
+from modesop_part128 import PATCH128
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -169,7 +171,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -191,7 +193,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v221",
+    "版本": "v223",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2262,6 +2264,45 @@ meta = {
              "http://www.shturl.cc/8afd0079f44c6510c162200f25c3082e",
          ],
          "模式": [p["id"] for p in PATCH126]},
+        {"版本": "v222", "日期": "2027-01-02", "内容": "第一百二十七批：tl 推拉、wa 晚安话术，两模式各 +8 技巧 / +8 句 / +2 段真人对话",
+         "来源": [
+             "https://repliai.net/articles/push-pull-line",
+             "https://www.sohu.com/a/1088658543_122255752",
+             "https://www.bschool.cuhk.edu.hk/wp-content/uploads/30plusBlog_15May2018_Prof.XianchaiDai.pdf",
+             "https://coldapproach.io/articles/what-is-push-pull-scientists-vs-seducers-definitions",
+             "https://pualove.app/en/learn/mixed-signals-meaning/",
+             "https://psy.fenxapp.com/archives/76583",
+             "http://www.shturl.cc/71dbdd993f3e06877ff3f27950319e9b",
+             "http://www.shturl.cc/0ca1eb9bf7b1e658d31d3ff1214bb9fe",
+             "http://www.shturl.cc/3bd46d79902eb98f75677f42d3bb1425",
+             "http://www.shturl.cc/bc3b17258586493dd0edab364fe0e92f",
+             "https://swooni.io/blog/good-night-messages-for-your-partner",
+             "https://chirhodating.com/end-of-day-texing/",
+             "https://coldapproach.io/articles/how-to-text-her-goodnight",
+             "http://m.toutiao.com/group/7656325302138520070/",
+             "https://wishandmessage.com/good-night-text-messages/",
+             "http://www.shturl.cc/018439e5cc899e26f6ba72ec1f237210",
+             "http://www.shturl.cc/8df6ae6bbd9aaeec937c56964aa58375",
+             "http://www.shturl.cc/f9e3f186aeeee0a43ce71d85f1d25bdf",
+             "http://www.shturl.cc/589753ce17ab1656c9c46a6035952a28",
+         ],
+         "模式": [p["id"] for p in PATCH127]},
+        {"版本": "v223", "日期": "2027-01-02", "内容": "第一百二十八批：pyq 朋友圈短句、za 早安问候，两模式各 +8 技巧 / +8 句 / +2 段真人对话",
+         "来源": [
+             "http://wufazhuce.com/question/2869",
+             "https://m.mag.qq.com/read/1043738380/27",
+             "https://m.weibo.cn/detail/5381915055226928",
+             "http://docs.cn-healthcare.com/sharedoc/src_files/20210909/7174fcdc4b3732c61dffdcc6a65b6fe6.pdf",
+             "http://m.toutiao.com/group/7690228569854771767/",
+             "http://docs.cn-healthcare.com/sharedoc/src_files/20210909/e107ad1e6c843f88fe2fed1f4e14c33e.pdf",
+             "https://www.renrendoc.com/paper/545088058.html",
+             "https://m.weibo.cn/detail/5307465979133964",
+             "https://m.weibo.cn/detail/5368310401074496",
+             "https://max.book118.com/html/2026/1206/7132003006012003.shtm",
+             "https://k.sina.com.cn/article_7811203194_m1d195807a03301a5a6.html",
+             "https://pd.qq.com/g/xvu0gd177i/post/B_614d096bf21509001441152212271267180X60",
+         ],
+         "模式": [p["id"] for p in PATCH128]},
     ],
 }
 
