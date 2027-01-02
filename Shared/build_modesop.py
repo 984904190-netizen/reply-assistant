@@ -132,6 +132,8 @@ from modesop_part125 import PATCH125
 from modesop_part126 import PATCH126
 from modesop_part127 import PATCH127
 from modesop_part128 import PATCH128
+from modesop_part129 import PATCH129
+from modesop_part130 import PATCH130
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -171,7 +173,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -193,7 +195,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v223",
+    "版本": "v225",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2303,6 +2305,44 @@ meta = {
              "https://pd.qq.com/g/xvu0gd177i/post/B_614d096bf21509001441152212271267180X60",
          ],
          "模式": [p["id"] for p in PATCH128]},
+        {"版本": "v224", "日期": "2027-01-02", "内容": "方言人设补厚：henan 河南老乡 + shandong 山东大汉，各 +8 技巧 / +8 句 / +2 段真人对话（14→22 句、10→18 技巧）",
+         "来源": [
+             "https://c.m.163.com/news/a/H58I18E5052180MI.html",
+             "https://newpaper.dahe.cn/hnrb/h5/html5/2017-04/21/content_25_544812.htm",
+             "https://epaper.kf.cn/paper/blwb/2026-08-10/details.html?details=0&edition=6",
+             "https://news.gmw.cn/2025-09/14/content_38284013.htm",
+             "https://pdf.hanspub.org/ml20241212_542914217.pdf",
+             "https://nypubweb.nydt.cn/nygc/article/1/2013520260736155650",
+             "https://m.gmw.cn/2025-07/24/content_1304092238.htm",
+             "http://m.toutiao.com/group/7645879379570049582/",
+             "https://newpaper.dahe.cn/dhjkb/html/2025-09/26/content_1421_1759642.htm",
+             "https://view.inews.qq.com/a/20251104A0667S00",
+             "https://m.gmw.cn/toutiao/2020-10/07/content_34247141.htm",
+             "http://www.sdxc.gov.cn/sy/xcdt/202010/t20201008_11623369.htm",
+             "https://tidenews.com.cn/tmh_news.html?id=6684cffe0a6b3b00018881bb",
+             "http://www.taian.gov.cn/art/2011/2/23/art_55411_4073882.html",
+             "https://ritsumei.repo.nii.ac.jp/record/2341/files/IR27_4MA.pdf",
+             "https://www.meipian.cn/5s12v5kb",
+             "https://m.huxiu.com/article/250374.html",
+             "https://view.inews.qq.com/k/CSD2021042900427908?web_channel=wap&openApp=false",
+             "http://www.chinanews.com.cn/hb/2012/12-26/4440406.shtml",
+         ],
+         "模式": [p["id"] for p in PATCH129]},
+        {"版本": "v225", "日期": "2027-01-02", "内容": "游戏社交补厚：ds 游戏搭讪 + kh 开黑邀约，各 +8 技巧 / +8 句 / +2 段真人对话（14→22 句、10→18 技巧）",
+         "来源": [
+             "https://www.miyoushe.com/ys/article/52703426",
+             "https://clip.dor.gg/zh-CN/blog/game-friends-party-finder",
+             "https://yuto-gamer.hatenablog.com/entry/2026/05/07/091506",
+             "https://www.bilibili.com/opus/317906676024580266",
+             "https://youmysoulmate.com/pick-up-lines-with-video-games/",
+             "https://m.hupu.com/bbs/52799639.html",
+             "https://m.weibo.cn/detail/5382090591830566",
+             "https://m.weibo.cn/detail/5330053128781933",
+             "http://www.shturl.cc/25ea9efed747e6c661527bcee1fdb337",
+             "http://www.shturl.cc/40eebc0c8c8f204e827988f81902efb5",
+             "https://bbs.nga.cn/read.php?tid=31709565",
+         ],
+         "模式": [p["id"] for p in PATCH130]},
     ],
 }
 
