@@ -118,6 +118,8 @@ from modesop_part111 import PATCH111
 from modesop_part112 import PATCH112
 from modesop_part113 import PATCH113
 from modesop_part114 import PATCH114
+from modesop_part115 import PATCH115
+from modesop_part116 import PATCH116
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -157,7 +159,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -179,7 +181,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v209",
+    "版本": "v211",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1979,6 +1981,38 @@ meta = {
                  "果壳《学会“三明治拒绝法”后有多爽》（肯定—拒绝—建议三段式、清晰直接不含糊、给替代方案只帮一部分）",
                  "搜狐《柔性沟通与结构化表达：同事把分内的活推给你，怎么挡回去不结怨》（第一次就圈住范围、拿排期当挡箭牌给具体日子、口头交代补一条留痕）"],
          "模式": [p["id"] for p in PATCH114]},
+        {"版本": "v210", "日期": "2027-01-02",
+         "内容": "第一百一十五批：lmz 留面子让步、flk 富兰克林借力各补 8 条技巧、8 句、2 段真人对话",
+         "来源": [
+             "https://cn.ceibs.edu/new-papers-columns/26066",
+             "http://www.tup.com.cn/upload/books/yz/030930-01.txt",
+             "https://wiki.mbalib.com/wiki/%E5%95%86%E5%8A%A1%E8%B0%88%E5%88%A4",
+             "https://www.pon.harvard.edu/daily/negotiation-skills-daily/four-strategies-for-making-concessions/",
+             "https://geoffreychen.com/why-might-helping-someone-make-us-like-them-more/",
+             "https://www.xljk.sdu.edu.cn/info/1008/9414.htm",
+             "https://www.xljk.sdu.edu.cn/info/1007/11479.htm",
+             "https://bobbypowers.com/how-to-turn-a-work-enemy-into-an-ally/",
+             "https://www.sohu.com/a/1088489930_123020473",
+             "https://www.sohu.com/a/1097623453_122921261",
+             "https://m.thepaper.cn/baijiahao_7714973",
+         ],
+         "模式": [p["id"] for p in PATCH115]},
+        {"版本": "v211", "日期": "2027-01-02",
+         "内容": "第一百一十六批：mdx 锚定开价、kd_claim 快递丢损理赔各补 8 条技巧、8 句、2 段真人对话",
+         "来源": [
+             "https://www.pon.harvard.edu/daily/negotiation-skills-daily/price-anchoring-101/",
+             "http://www.columbia.edu/~da358/publications/Precise_offers.pdf",
+             "https://www.weforum.org/stories/business/who-should-make-the-first-offer-when-negotiating/",
+             "https://direct.mit.edu/ngtn/article-pdf/39/3/259/2375338/nejo12438.pdf",
+             "https://www.pon.harvard.edu/daily/negotiation-skills%20-daily/when-to-make-the-first-offer-in-negotiation/",
+             "http://gd.spb.gov.cn/gdsyzglj/c106372/c106377/202603/0b9342ee8aaa4ba985eba43fb122b0e0.shtml",
+             "http://www.ce.cn/xwzx/gnsz/gdxw/202512/t20251215_2641678.shtml",
+             "https://cq.cnr.cn/xwsd/20250430/t20250430_527154156.shtml",
+             "https://www.spb.gov.cn/gjyzj/c200045/202009/cb150d92fcb3442e8a1a32d685652b27.shtml",
+             "https://www.gov.cn/gongbao/2025/issue_12006/202504/content_7021462.html",
+             "http://sxgy.sxfywcourt.gov.cn/article/detail/2025/12/id/9097790.shtml",
+         ],
+         "模式": [p["id"] for p in PATCH116]},
     ],
 }
 
