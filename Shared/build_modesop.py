@@ -108,6 +108,7 @@ from modesop_part101 import PATCH101
 from modesop_part102 import PATCH102
 from modesop_part103 import PATCH103
 from modesop_part104 import PATCH104
+from modesop_part105 import PATCH105
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -147,7 +148,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -169,7 +170,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v199",
+    "版本": "v200",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1762,6 +1763,21 @@ meta = {
              "https://natua.jp/blog_user.php?id=1155&m=1",
          ],
          "模式": [p["id"] for p in PATCH104]},
+        {"版本": "v200", "日期": "2027-01-02",
+         "内容": "第一百零五批：fk 反客为主、hc 职场黑话翻译 各 +8 技巧 +8 句 +2 段真人对话（12→20 句、7→15 技巧）",
+         "来源": ["新浪财经转北大光华马力谈谈判（改变规则、多给选项）",
+                 "36氪「没有备选方案时谈判高手如何跳出被动」（诉诸公平、问清理由）",
+                 "哈佛谈判项目 PON「Ask Better Negotiation Questions」（中性提问、追问与沉默）",
+                 "MBA智库百科「正式谈判」（边听边问、婉转提问、时机）",
+                 "李力刚谈判网「别先亮底牌」（信息互换、先价值后价格）",
+                 "今日头条转光明网「沟通 5 个原则」（不锁门、把球踢给对方）",
+                 "微博「把话反过来说，主动性就来了」（问规则不请求）",
+                 "上树洞体制内推活帖、NGA 反聘帖、豆瓣职场帖（真人经历）",
+                 "人民政协网与中国新闻网「社交黑话」（职场学与糊弄学对照）",
+                 "前程无忧职场文库、外服云、无锡日报「反向背调」（HR 黑话）",
+                 "工人日报「别把招聘黑话弄成自我黑化」（律师：招聘信息应真实、要书面确认）",
+                 "美篇《职场黑话一百句》章节目录（领导布置工作类应对）"],
+         "模式": [p["id"] for p in PATCH105]},
     ],
 }
 
