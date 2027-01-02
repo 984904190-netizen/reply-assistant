@@ -128,6 +128,8 @@ from modesop_part121 import PATCH121
 from modesop_part122 import PATCH122
 from modesop_part123 import PATCH123
 from modesop_part124 import PATCH124
+from modesop_part125 import PATCH125
+from modesop_part126 import PATCH126
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -167,7 +169,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -189,7 +191,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v219",
+    "版本": "v221",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2214,6 +2216,52 @@ meta = {
              "https://m.huxiu.com/article/4834987.html",
          ],
          "模式": [p["id"] for p in PATCH124]},
+        {"版本": "v220", "日期": "2027-01-02", "内容": "第一百二十五批：sq 走心、lN 撩男生，两模式各 +8 技巧 / +8 句 / +2 段真人对话",
+         "来源": [
+             "https://cloud.kepuchina.cn/h5/detail?id=7376368086058156032",
+             "http://health.people.cn/n1/2017/1009/c14739-29576653.html",
+             "https://m.huxiu.com/article/4910443.html",
+             "https://m.thepaper.cn/newsDetail_forward_34517700",
+             "https://news.gmw.cn/2026-05/16/content_38768159.htm",
+             "http://www.shturl.cc/9ea5b059d2185acf951b642d92f4a00c",
+             "https://k.sina.cn/article_5355347548_13f341e5c01900mpie.html",
+             "https://m.thepaper.cn/newsDetail_forward_31273144",
+             "https://m.thepaper.cn/newsDetail_forward_31449155",
+             "https://wap.huazhen2008.com/zny/930718.html",
+             "https://wap.huazhen2008.com/lhwh/930714.html",
+             "https://wap.huazhen2008.com/zny/930643.html",
+             "https://wap.huazhen2008.com/zny/930651.html",
+             "https://wap.huazhen2008.com/zny/930717.html",
+             "http://www.shturl.cc/0b75f112a74e2c1b49331eb5aa19bf10",
+             "https://k.sina.cn/article_1864065712_6f1b62b0019002drz.html?http=fromhttp",
+             "https://m.weibo.cn/detail/5292783234974212",
+             "https://m.thepaper.cn/newsDetail_forward_13995554",
+         ],
+         "模式": [p["id"] for p in PATCH125]},
+        {"版本": "v221", "日期": "2027-01-02", "内容": "第一百二十六批：dongbei 东北大哥、guangdong 广东靓仔，两模式各 +8 技巧 / +8 句 / +2 段真人对话",
+         "来源": [
+             "https://familect.org/dongbei/",
+             "https://news.cri.cn/toutiaopic/8e141067-961f-43f9-2e69-65f37aaf63df.html",
+             "https://m.aipiaxi.com/xj-web/h5/article/145252",
+             "https://blog.sina.cn/dpool/blog/s/blog_536801a60102x2uy.html",
+             "http://www.shturl.cc/bcd15788698de368cf9a3f84b6b70031",
+             "http://www.shturl.cc/c6368c34bdb769e073e5890c8eb60368",
+             "https://finance.ifeng.com/c/7kHojU7OgAk",
+             "https://epaper.lnd.com.cn/lswbepaper/pc/con/202505/12/content_283750.html",
+             "https://new.qq.com/rain/a/20230720A04HFV00",
+             "https://view.inews.qq.com/a/20240106A01U9000",
+             "https://www.itroad.cc/guide/%E9%A6%99%E6%B8%AF%E5%BB%A3%E6%9D%B1%E8%A9%B1%E6%97%A5%E5%B8%B8%E6%BA%9D%E9%80%9A%E8%88%87%E6%97%85%E9%81%8A%E5%B8%B8%E7%94%A8%E8%AA%9E%E6%8C%87%E5%8D%97/",
+             "https://www.polyu.edu.hk/clc/cantonese/dailyCommunication/vocabulary/recognizingVocabulary/",
+             "https://shyyp.net/hant/phrase/%E5%94%94%E8%A9%B2",
+             "https://www.ilc.cuhk.edu.hk/workshop/Chinese/Cantonese/OnlineTutorial/courseList_b1.aspx",
+             "https://yue.micblo.com/dictionary?kind=all&page=2",
+             "https://nemoapps.com/zh-Hant/phrasebooks/cantonese/hant/",
+             "http://static.nfapp.southcn.com/content/201604/10/c66974.html",
+             "https://www.163.com/dy/article/FKHULK8P0524HB89.html",
+             "https://m.thepaper.cn/baijiahao_6240976",
+             "http://www.shturl.cc/8afd0079f44c6510c162200f25c3082e",
+         ],
+         "模式": [p["id"] for p in PATCH126]},
     ],
 }
 
