@@ -134,6 +134,8 @@ from modesop_part127 import PATCH127
 from modesop_part128 import PATCH128
 from modesop_part129 import PATCH129
 from modesop_part130 import PATCH130
+from modesop_part131 import PATCH131
+from modesop_part132 import PATCH132
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -173,7 +175,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -195,7 +197,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v225",
+    "版本": "v227",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2343,6 +2345,49 @@ meta = {
              "https://bbs.nga.cn/read.php?tid=31709565",
          ],
          "模式": [p["id"] for p in PATCH130]},
+        {"版本": "v226", "日期": "2027-01-03", "内容": "节日祝福补厚：shengri 生日祝福 + kaichang 开业乔迁，各 +8 技巧 / +8 句 / +2 段真人对话（14→22 句、10→18 技巧）",
+         "来源": [
+             "https://adeptwrite.com/zh-hans/guides/birthday-wishes/",
+             "https://chatsmith.io/zh/blogs/productivity/birthday-greetings-00146",
+             "https://deertools.cn/tools/birthday-wishes",
+             "https://www.8684.cn/news/28a06099911.html",
+             "https://m.gmw.cn/2024-06/20/content_1303768664.htm",
+             "https://app.xinhuanet.com/news/article.html?articleId=6c5a0652-1391-43d3-b227-2958f5f04af2",
+             "https://www.meipian.cn/5r8j90ka",
+             "https://www.jjwxc.net/onebook.php?novelid=9461209&chapterid=16",
+             "https://songxingflower.tw/%E9%96%8B%E5%B9%95%E8%B3%80%E8%A9%9E%E5%AF%AB%E6%B3%95%E5%A4%A7%E5%85%A8/",
+             "https://m.sohu.com/a/1086650702_122904941/",
+             "https://www.haoshunjia.com/szgszc/4593945.html",
+             "https://www.nieldelia.com/zh-hans/grand-opening-flowers-message-guide/",
+             "https://www.sussflora.com.tw/product_detail?item=159",
+             "https://www.hkfruitylife.com/blogs/blogs/grand-opening-celebration",
+             "https://alpha.feat.com/zh-Hans/dimzou/1464041/1468708",
+             "https://www.suntone.com.tw/en/blog/posts/housewarming-gift",
+             "http://www.shturl.cc/433a12e538865b5d7c155ffcfa725202",
+         ],
+         "模式": [p["id"] for p in PATCH131]},
+        {"版本": "v227", "日期": "2027-01-03", "内容": "朋友圈文案补厚：lz 励志正能量 + sp 短视频配文，各 +8 技巧 / +8 句 / +2 段真人对话（14→22 句、10→18 技巧）",
+         "来源": [
+             "https://www.mfchange.cn/prompts/motivational-prompt-copywriting.html",
+             "https://g.pconline.com.cn/x/2182/2027010176671231-169022.html",
+             "https://g.pconline.com.cn/x/2188/2027010139922796.html",
+             "https://g.pconline.com.cn/x/1372/2027010165382281.html",
+             "https://g.pconline.com.cn/x/1372/20270102573965.html",
+             "https://www.8684.cn/zonghe/35a76699198.html",
+             "https://weekly.caixin.com/2025-11-15/102383321.html",
+             "http://www.shturl.cc/ff84b0599f932167b1e0c60850fb96ae",
+             "https://xljkjyzx.scu.edu.cn/info/1108/2957.htm",
+             "https://wmc.hkfyg.org.hk/wp-content/uploads/sites/77/2021/04/%E6%88%90%E7%82%BA%E8%A7%A3%E6%86%82%E5%B0%88%E5%93%A1.pdf",
+             "https://m.chuanboyi.com/wenda/show/2665.html",
+             "https://www.hailuoshe.com/blog/douyin-title-formulas",
+             "https://www.hailuoshe.com/blog/golden-three-seconds-hook",
+             "https://fluxnote.io/blog/best-hooks-for-viral-short-form-video",
+             "https://m.weibo.cn/detail/5292095952130999",
+             "https://m.weibo.cn/detail/5352122669334703",
+             "http://m.toutiao.com/group/6798380344887214600/",
+             "https://view.inews.qq.com/a/20251218A05WLY00",
+         ],
+         "模式": [p["id"] for p in PATCH132]},
     ],
 }
 
