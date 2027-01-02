@@ -104,6 +104,7 @@ from modesop_part97 import PATCH97
 from modesop_part98 import PATCH98
 from modesop_part99 import PATCH99
 from modesop_part100 import PATCH100
+from modesop_part101 import PATCH101
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -143,7 +144,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -165,7 +166,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v195",
+    "版本": "v196",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1667,6 +1668,25 @@ meta = {
              "https://cbgc.scol.com.cn/news/6960382",
          ],
         "模式": [p["id"] for p in PATCH100]},
+        {"版本": "v196", "日期": "2027-01-02",
+         "内容": "第一百零一批（教育校园集中扫，新建组）：jx 家校沟通、tx 同学矛盾 两个新模式（+14 技巧 +14 句 +8 段真人对话）；家校沟通按被请家长三步（先谢关心→问具体事实→商量家里学校各盯一步），不拿老师吓孩子、过几天主动回话；同学矛盾按登门槛效应防身骨架（欺负从小试探加码，第一步就当面说不），别劝忍、别私下堵对方家长、留证据走老师核实",
+         "来源": [
+             "https://epaper.gmw.cn/wzb/html/2024-03/16/nw.D110000wzb_20240316_3-02.htm",
+             "https://www.cnwomen.com.cn/2024/02/26/99517084.html",
+             "https://thepaper.cn/newsDetail_forward_25053468",
+             "https://szjy.sznews.com/attachment/pdf/201912/13/d9211932-85c5-4cdc-9f99-13b5cea7687d.pdf",
+             "https://news.cpd.com.cn/n3559/1226/t_1260796.html",
+             "https://www.hnpfw.com/content/646848/90/13711095.html",
+             "https://news.qq.com/rain/a/20240109A08MMA00",
+             "https://gdae.gdedu.gov.cn/gdjyyjy/xsxy/202405/92c33c0a4860498ea6759440e4e26c91.shtml",
+             "https://thepaper.cn/newsDetail_forward_23199815",
+             "https://epaper.jhnews.com.cn/jrwb/jhwbpaper/pc/con/202612/11/content_563197.html",
+             "http://edu.ishaanxi.com/?list_6/11108.html",
+             "https://xlzx.zit.edu.cn/info/1022/1871.htm",
+             "https://xsgzb.sxct.edu.cn/info/1073/4891.htm",
+             "https://xinli.swufe.edu.cn/info/1811/13931.htm",
+         ],
+        "模式": [p["id"] for p in PATCH101]},
     ],
 }
 
