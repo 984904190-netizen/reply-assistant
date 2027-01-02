@@ -116,6 +116,8 @@ from modesop_part109 import PATCH109
 from modesop_part110 import PATCH110
 from modesop_part111 import PATCH111
 from modesop_part112 import PATCH112
+from modesop_part113 import PATCH113
+from modesop_part114 import PATCH114
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -155,7 +157,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -177,7 +179,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v207",
+    "版本": "v209",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1930,6 +1932,53 @@ meta = {
                  "搜狐《两位领导的要求不一致，我到底该怎么推进工作》（分清一致、待补信息与真冲突，把取舍交给有决策职责的人）",
                  "搜狐《会上两派争执让你表态，怎么回不结仇》（第一句定调为商量、给事实不给立场、把决定权交回主持、会后两边安抚）"],
          "模式": [p["id"] for p in PATCH112]},
+        {"版本": "v208", "日期": "2027-01-02",
+         "内容": "第一百一十三批：yg 阳谋布局、judan 拒绝担保各补 8 条技巧、8 句、2 段真人对话；只追加不覆盖。",
+         "来源": [
+                 "CoachTop《不靠站队也能推进工作：用透明影响力面对办公室政治》（先讲共同目标对别人的用处、提前说明成本、诉求不问不替人读心、请求要具体到动作与投入）",
+                 "36氪《做管理，要打明牌》（规则明牌、分钱要写清标准、程序公正比结果更影响满意度、底线丑话说在前头、坦诚沟通）",
+                 "微博打工人杂学家bot《不想吃暗亏应该怎么做》（把选择对应的实际影响讲清保证信息透明、不靠对方自觉、让对方知情后再选择）",
+                 "广东省项目管理协会《教你用5个“阳谋”在弱授权环境下把事做成》（亮出验收标准、功劳点名到事与带名上报、难处拆成两张清单、公平做给人看）",
+                 "Executive Authority《How to Defend a Trade-Off Without Calling It a Win》（先一句说清定死的约束、再列两三条真选项、自己认账并约定复盘日期）",
+                 "36氪《没有共识，就不要谈执行力》（听多数人、和少数人商量、一个人拍板、公开形成承诺）",
+                 "澎湃《人在职场，如何有效沟通》（利益三角与言行一致、请求要能落到具体行动、把任务拆成小步骤）",
+                 "齐鲁晚报《官场小说隐身记》（阳谋是用正当合法手段做对的事，举重若轻的小动作也能把态度放出去）",
+                 "搜狐《杭州债务担保纠纷：替亲戚朋友借钱担保，担保人一定要替他还钱吗》（民法典681条保证合同定义、审查保证方式与保证期间、不签空白合同、了解借款用途与还款能力）",
+                 "腾讯新闻《亲友借债找我担保：给别人无限兜底，自己终将无法自拔》（房产抵押式求助要婉拒、担保后果可能超出普通家庭承受力、被亲情绑架要见招拆招、边界意识）",
+                 "36氪《为人情背上巨额贷款，AB贷吃掉那个热心人》（AB贷套路：让征信好的人当实际主贷人、还款监督人与证明人是担保换名、共同贷款人设计、合同主体变更需债权人书面同意）",
+                 "法律快车《不想给别人做贷款，该找什么理由拒绝》（明确拒绝是合法且受保护、理由可按法律责任/自身财务/还款能力疑点分层、拒绝同时给非资金帮助）",
+                 "大众日报《担保莫大意 谨慎免“背锅”》（民法典692条保证期间无约定为主债到期后六个月、未在期间主张则免责、民法典700条追偿权）",
+                 "赤峰市林西县司法局以案释法（民间借贷多为连带责任保证、签字后难以撤销、家里人不知情的担保纠纷）",
+                 "玉溪高古楼《发小找我给他贷款做担保，我实在不敢答应》（“走个流程肯定按时还”的原话、有抵押银行就借不需要担保人、答应与不答应都可能成仇）",
+                 "MoneySavingExpert Forum《Asked to be a guarantor - how to say no》（直说“我不舒服做这个”、违约时全部余额立即到期且加费用、宁可小额赠与也不替人贷款）",
+                 "光明网《按单位要求亲笔签下的担保合同，职工是否需要承担责任》（履职签字非真实意思表示可主张无效、职工可以理直气壮拒绝）",
+                 "光明网《一分钱没拿到，却背上了千万债务，只因“帮个小忙”》（担保人等于第二还款人、有权直接拒绝、别为情面签字）",
+                 "澎湃《关于“担保”的那些事》（签字即受担保合同约束不是见证、争取一般保证与最高限额、可要求反担保、风险难以承受时勇于拒绝）"],
+         "模式": [p["id"] for p in PATCH113]},
+        {"版本": "v209", "日期": "2027-01-02",
+         "内容": "第一百一十四批：rh 帮润色、dtk 登门槛求助各补 8 条技巧、8 句、2 段真人对话；只追加不覆盖。",
+         "来源": [
+                 "云南省精神病医院《学一招“三明治”沟通法》（批评夹在两次表扬之间、开头具体赞美、中间只描述事实不加情绪、结尾给鼓励）",
+                 "《中小学心理健康教育》《问题夹在表扬中——来一份家校沟通的“三明治”》（先正面陈述再指出问题并说明已做的努力、最后重申积极面）",
+                 "新湖南《良好的关系，从好好说话开始》（三明治三层：真诚肯定、具体建议、鼓励期待；把指责换成善意提醒）",
+                 "联合国监察员和调解事务办公室《提供积极正面的反馈》（先自问动机、约时间、描述具体行为与影响、用“我”作主语、停一停让对方回应、让对方参与找办法）",
+                 "壹心理《如何正确地给别人提意见，并让对方欣然接受不会反感》（三明治法：先真实积极的反馈、建设性意见要简短透彻且一次只提一件事、结尾再次肯定）",
+                 "HR易《绩效管理三次沟通实战训练营》（三明治法则：对事不对人用数据事实说话、同理心倾听不打断、改进措施具体并约定检讨时间）",
+                 "搜狐《说话直的人，不是情商低，是中间少了一道工序》（分开情绪和事实、先给结论再摆理由、理由按重要程度排、落点放在事上）",
+                 "网易《为什么有时候我只是在沟通，对方却感受到了攻击》（面子管理与敌意归因偏差：说“数据来源要再核”是内容，说“这么基础也出错”就变成评价能力）",
+                 "搜狐《为什么你帮了忙，对方反而更不满意》（动手前先问改哪部分、想达到什么效果、什么时候要；不替对方做决定）",
+                 "手转帖《那杯不贵的奶茶，藏着职场里最缺的坦诚》（给人改东西先夸真的好，再动真的刀；夸不是糊弄）",
+                 "山东大学学生心理健康教育与咨询中心《心理学告诉你：如何不让他人拒绝你》（登门槛效应与留面子效应、先小后大的适用与双刃剑提醒）",
+                 "今日头条《先帮个小忙，后面更难拒绝？3步看懂登门槛效应》（第一请求要真动手、不能太大、别给报酬、请求间隔或换人提；元分析显示平均效应量偏小）",
+                 "Neurofactor《Micro-commitment and foot-in-the-door》（第一步被拒会反转效应、效应平均小且以亲社会请求为主、伦理边界）",
+                 "阿坝师范学院《登门槛效应》（循序渐进、警惕别人一步步加码、守住底线适时拒绝）",
+                 "衡阳师范学院《登门槛效应：一步步的妥协》（有限度协作的表达方式：可以分担一部分但守住分工底线）",
+                 "手机搜狐网《同事年底把难题推给你，别急着接：聪明人先问这3句话》（问交付物与截止、问哪件可以往后放、问我能做到哪一步谁最终确认）",
+                 "经理人《摆脱职场好人陷阱》（开口前先停一下算成本与机会成本、交换条件让对方决定先放掉什么、把取舍还给他）",
+                 "实习大人《边界感是什么意思》（说不的三步：停一拍、一句“情况+决定”、重申并执行自己能控制的行为）",
+                 "果壳《学会“三明治拒绝法”后有多爽》（肯定—拒绝—建议三段式、清晰直接不含糊、给替代方案只帮一部分）",
+                 "搜狐《柔性沟通与结构化表达：同事把分内的活推给你，怎么挡回去不结怨》（第一次就圈住范围、拿排期当挡箭牌给具体日子、口头交代补一条留痕）"],
+         "模式": [p["id"] for p in PATCH114]},
     ],
 }
 
