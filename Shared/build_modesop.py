@@ -114,6 +114,8 @@ from modesop_part107 import PATCH107
 from modesop_part108 import PATCH108
 from modesop_part109 import PATCH109
 from modesop_part110 import PATCH110
+from modesop_part111 import PATCH111
+from modesop_part112 import PATCH112
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -153,7 +155,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -175,7 +177,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v205",
+    "版本": "v207",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -1878,6 +1880,56 @@ meta = {
                  "滇西科技师范学院《第六期·让我们一起谈恋爱》（态度坚决语言委婉、表达感谢、挑白天公开场合、拒绝暧昧）",
                  "豆瓣《突然被异性朋友表白了》《怎么拒绝劝退追求者》（真人：简短坚定一句、别只说不谈恋爱、拒绝不需要太多理由）"],
          "模式": [p["id"] for p in PATCH110]},
+        {"版本": "v206", "日期": "2027-01-02",
+         "内容": "第一百一十一批：zs 知识帮回、ht 暖场话题各补 8 条技巧、8 句、2 段真人对话；只追加不覆盖。",
+         "来源": [
+                 "腾讯网《老师，您曾经被“问倒”过吗》（坦诚告知、把问题回抛、留白、邀请对方当小老师）",
+                 "搜狐《被问到不会的问题，别硬撑》（界定范围—给出已知—给出路径三步、把问题拆块、反问前先给倾向）",
+                 "牛客网《面试连挂3家后，我终于学会了“不会”的正确说法》（用相关经验搭桥、不把猜测当结论）",
+                 "微博《不懂就坦然承认》（说清需要核实的时间、不随口给没把握的答案）",
+                 "微博《不懂硬撑的代价》（练一句标准回答、答完留边界、事后补一个结论）",
+                 "B站《被当场问住时怎么说不知道》（分开说确认过的与没核实的）",
+                 "CoachTop《被突然提问时》（分清已知、未知与不可承诺、不把推测包装成数据）",
+                 "Everyday Wording《What to Say When You Know Nothing About the Topic》（说清具体缺口、不把不确定伪装成赞同）",
+                 "水利英才网《同事向你请教不熟悉的问题怎么回应》（信息、方法、人脉三类支持）",
+                 "豆瓣《同事经常问超出我了解的问题》（真人：不清楚就说不清楚、告诉他该问谁）",
+                 "声艺《12 个万用聊天话题》（天气、美食、通勤、当下场合、二选一）",
+                 "彰化高中《从超尬到聊得来》（把太大太抽象的问题缩小变具体、聚焦“最近”）",
+                 "微博《五个步骤提高闲谈质量》（观察式提问、话题钩子、先接情绪、一问一分享、及时转场）",
+                 "央视新闻《夜读·真正放松的人都很会闲聊》（软话题开头、多抛选择题、及时搭梯子）",
+                 "光明网《学着没话找话》（按身份挑入口、看不出身份就问老家、避查户口）",
+                 "澎湃《聊天有术》（熟悉话题是润滑剂、讲新事前先铺背景、深聊没想象中尴尬）",
+                 "澎湃《和陌生人说话会让你快乐吗》（从眼前相似处开口）",
+                 "Small Talk Master《What to Talk About at Dinner With New People》（左右轮着聊、按上菜顺序、甜点时段问深一点）",
+                 "36氪《我花59元，为了和陌生人一起吃饭》（陌生人饭局破冰：先猜人再聊）",
+                 "GirlStyle《第一次约会话题》（故事型提问替代是非题、避开禁忌话题）",
+                 "太平洋科技《男生女生之间如何增进了解》（从共同环境开口、开放问题、适度分享）",
+                 "壹心理《怎么开口跟不熟悉的人交谈》（微笑与身体语言、虚心请教拉近距离）"],
+         "模式": [p["id"] for p in PATCH111]},
+        {"版本": "v207", "日期": "2027-01-02",
+         "内容": "第一百一十二批：js 借势打力、jzd 站队艺术各补 8 条技巧、8 句、2 段真人对话；只追加不覆盖。",
+         "来源": [
+                 "腾讯网《工作上，一定要懂得“利用他人”》（先私下对齐、上升时替对方表达困难、借上级权力拍板）",
+                 "搜狐《领导让你替他传话，怎么传才不背锅》（先问范围、问能不能署名、不夹自己判断、用能留痕的方式传）",
+                 "共产党员网《听老秘书长谈沟通的技巧》（利用领导影响力要少用、传达指示不随意引申发挥、不以权压人）",
+                 "36氪《打工的最高境界，是把领导当作你的资源》（方案最后一页写需要领导协助的事项、请领导出面背书、富兰克林效应）",
+                 "淮河早报《借力，也是一种能力》（把“我找你帮忙”改成“我来给你送福利”、借力是互助不是求助）",
+                 "人民网《做好宣教工作要善于借力》（分解任务、自己只做组织协调）",
+                 "商业新知《716小丽》（发展内线、借常在客户身边的人之力约见）",
+                 "大众日报《做善于借力的小鸟》（不断寻找更强的鹰、借用别人的智慧）",
+                 "潮新闻《一人公司》（借力打力、非擅长环节交给专业方、不包揽全流程）",
+                 "今日头条转光明网《怎样优雅而聪明地搞好职场关系》（向上调用资源、定期同步进度）",
+                 "三茅网《领导之间起冲突，你该怎么办》（按归属判断服从直接领导、把间接领导的指令告知直接领导、当糊涂人多传共识）",
+                 "南方+《站队这件事情》（靠资源中心、看潜力、看年龄差、看三观四条原则）",
+                 "36氪《急于站队的我，成了领导随手丢弃的炮灰》（不急于站队、守拙、公事公办是保护）",
+                 "36氪《职场上“选边站队”，如何做才能成功避开雷区》（多观察少发言、装傻搪塞、不做明显的两面好人）",
+                 "人民网《怎样正确处理与领导的关系·领导有分歧你要有化解》（按时间先后、职务高低、实效大小、兼顾左右处理；明沟暗沟折中实例）",
+                 "中国新闻网《掌握技巧避免成为职场“夹心饼干”》（就事论事、平和看待分歧、不盲目投靠强者）",
+                 "36氪《不做“夹心饼干”，这些沟通法则要学会》（优先事项文档、三方会议、说明沟通不畅造成的损失）",
+                 "腾讯网《职场“夹心饼干”不好当，五招教你摆脱困境》（提前约定冲突处理方式、用具体例子问资源分配）",
+                 "搜狐《两位领导的要求不一致，我到底该怎么推进工作》（分清一致、待补信息与真冲突，把取舍交给有决策职责的人）",
+                 "搜狐《会上两派争执让你表态，怎么回不结仇》（第一句定调为商量、给事实不给立场、把决定权交回主持、会后两边安抚）"],
+         "模式": [p["id"] for p in PATCH112]},
     ],
 }
 
