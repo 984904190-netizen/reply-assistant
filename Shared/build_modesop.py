@@ -144,6 +144,8 @@ from modesop_part137 import PATCH137
 from modesop_part138 import PATCH138
 from modesop_part139 import PATCH139
 from modesop_part140 import PATCH140
+from modesop_part141 import PATCH141
+from modesop_part142 import PATCH142
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -183,7 +185,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136 + PATCH137 + PATCH138 + PATCH139 + PATCH140:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136 + PATCH137 + PATCH138 + PATCH139 + PATCH140 + PATCH141 + PATCH142:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -205,7 +207,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v235",
+    "版本": "v237",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2583,6 +2585,66 @@ meta = {
             "https://m.renrendoc.com/paper/454179042.html",
          ],
          "模式": [p["id"] for p in PATCH140]},
+        {
+         "版本": "v236",
+         "日期": "2027-01-03",
+         "内容": "第一百四十一批：sj 撒娇补 8 技巧 8 句（把「你为什么不」换成「我需要」、先掂对方给不给得起、允许被拒绝、我句式说感受、先说清要安慰还是要办法、先问自己要什么、接住就给回礼式正反馈、有气先摆观点）；pp 夸夸补 8 技巧 8 句（先挑细节不给整人下结论、指出哪件事＋挑一个点＋连自己经历、事实在前感受在后、去掉「几个」「不错」限定词、当众夸努力私下夸人、用次数时间落地、被夸先接住、夸人不带但是）",
+         "来源": [
+            "https://m.huxiu.com/article/468810.html",
+            "https://m.thepaper.cn/newsDetail_forward_15297737",
+            "https://news.bjd.com.cn/2026/08/20/11923396.shtml",
+            "https://m.weibo.cn/detail/5371361147228611",
+            "https://cloud.kepuchina.cn/newSearch/imgText?id=7382164620867858432",
+            "https://new.qq.com/rain/a/20250601A06VAK00",
+            "http://www.shturl.cc/4b603238a8121fdc772f0c52ece160f2",
+            "http://www.shturl.cc/31f39d9d2b2ee71ccd34b0e3337a33d1",
+            "https://m.hupu.com/bbs/628419948.html",
+            "https://m.weibo.cn/detail/5340937448327025",
+            "https://sina.cn/news/detail/5323966110510371.html",
+            "https://psy.fenxapp.com/zh-hant/archives/128124",
+            "https://www.meipian.cn/5s4bdw11",
+            "https://www.sohu.com/a/1084274521_123020473",
+            "http://paper.people.com.cn/fcyym/html/2020-07/17/content_2000115.htm",
+            "http://paper.people.com.cn/rmrbhwb/html/2013-06/22/content_1257804.htm",
+            "https://m.thepaper.cn/newsDetail_forward_34517700",
+            "http://www.shturl.cc/5bba4b951067074d2788179f902f28d8",
+            "http://www.shturl.cc/ec06e83309aa3acf2a99b7f3880a329e",
+            "http://www.shturl.cc/c00562fb46951b57413099df11043d8f",
+            "http://www.shturl.cc/0728f17fdd7bb38094d159375de74815",
+            "https://m.thepaper.cn/newsDetail_forward_10250145",
+            "https://bbs.jjwxc.com/showmsg.php?board=17&id=1381481",
+         ],
+         "模式": [p["id"] for p in PATCH141]},
+        {
+         "版本": "v237",
+         "日期": "2027-01-03",
+         "内容": "第一百四十二批：sichuan 四川孬妹补 8 技巧 8 句（咋个问方法啷个问状况、莫得配问题、句末挂嗦、嘛软命令、嘎求认同、乖乖当称呼、吃不来软拒绝、扯把子点破吹牛）；cj 春节拜年补 8 技巧 8 句（除夕初一落点不同、红包留言十个字、祝福落在对方新事上、群发前删后缀、领导改电话、做生意别写财源广进、不熟只发通用、回拜带称呼）",
+         "来源": [
+            "https://g.pconline.com.cn/x/2182/202701026360093.html",
+            "https://www.hanspub.org/DownLoad/Page_DownLoad.aspx?FileName=ML20231100000_78720713.pdf",
+            "https://xbsk.xcc.edu.cn/xcxyxbsk/article/pdf/20140203?file_name=88D0BB702E5C17073B328E5E10ED951A6A7533E02340340AD7139CC808F3CEB6A9BDD17E0EC35B9905F577F1856CF1C8B3B649F94FDD3FA8A42CB2DC31584FBF&open_type=self",
+            "https://familect.org/sichuanese/",
+            "http://m.toutiao.com/group/6715389423216755213/",
+            "http://xueshu.qikan.com.cn/preview/1/310/3946607",
+            "https://m.ximalaya.com/sound/944781701",
+            "http://news.qq.com/rain/a/20261229A09GYY00",
+            "https://e.thecover.cn/shtml/hxdsb/20230517/195538.shtml",
+            "https://news.qq.com/rain/a/20260205A03D6S00",
+            "https://epaper.cqcb.com/html/202611/20/content_537959.html",
+            "https://view.inews.qq.com/k/20250704A04LYU00?web_channel=wap&openApp=false&no-redirect=1",
+            "https://deertools.cn/tools/newyear-wishes",
+            "https://www.managertoday.com.tw/articles/view/73647",
+            "http://m.toutiao.com/group/7725305115254506045/",
+            "https://content.foshanplus.com/simpleNewsDetails.html?newsId=1010571",
+            "https://www.168rc.net/wap/index.php?a=show&c=article&id=3704",
+            "https://nabi.104.com.tw/104article/252853",
+            "https://view.inews.qq.com/a/20240209Q01OAF00",
+            "http://www.shturl.cc/b9d3f52450c646812a9d5514f07e4688",
+            "https://m.21jingji.com/article/20180216/herald/2c2de0696edb5f321e1228d9400e0bf2.html",
+            "https://m.shundecity.com/content/148694.html",
+            "https://news.sina.com.cn/o/2017-01-30/doc-ifxzyxxk0824515.shtml",
+         ],
+         "模式": [p["id"] for p in PATCH142]},
     ],
 }
 
