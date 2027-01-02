@@ -120,6 +120,8 @@ from modesop_part113 import PATCH113
 from modesop_part114 import PATCH114
 from modesop_part115 import PATCH115
 from modesop_part116 import PATCH116
+from modesop_part117 import PATCH117
+from modesop_part118 import PATCH118
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -159,7 +161,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -181,7 +183,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v211",
+    "版本": "v213",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2013,6 +2015,54 @@ meta = {
              "http://sxgy.sxfywcourt.gov.cn/article/detail/2025/12/id/9097790.shtml",
          ],
          "模式": [p["id"] for p in PATCH116]},
+        {"版本": "v212", "日期": "2027-01-02",
+         "内容": "第一百一十七批：sh_refuse 退换被拒、gw 狗吠扰民各补 8 条技巧、8 句、2 段真人对话",
+         "来源": [
+             "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260506_4636434.html",
+             "https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf",
+             "https://news.cctv.com/2026/08/27/ARTIv5qrcJqdsIDX5NeFZDPd260827.shtml",
+             "https://xzfg.moj.gov.cn/law/download?LawID=1708&type=pdf&t=1770827220923",
+             "https://www.chinacourt.cn/chat/chat/2024/03/id/53210.shtml",
+             "http://3g.cjn.cn/Detail/?id=5299675&typeid=0",
+             "https://www.scfzbs.com/sd/202510/83136660.html",
+             "http://www.sichuanpeace.gov.cn/azsf/20250528/2975052.html",
+             "http://czwb.bohaitoday.com/pc/attachment/202605/12/e0a2a62b-5003-48fa-a771-3ab7d9a03a84.pdf",
+             "https://scj.shenyang.gov.cn/gzhd/aqts/202603/t20260319_5001758.html",
+             "https://m.thepaper.cn/newsDetail_forward_34621040",
+             "http://www.npc.gov.cn/npc/c2/c30834/202112/t20211224_315601.html",
+             "https://sthjj.huaibei.gov.cn/ggfw/hbzs/58050603.html",
+             "https://www.nanchong.gov.cn/hdjl/hygq/202611/t20261111_2373824.html",
+             "https://view.inews.qq.com/k/20261202A0EN0000?no-redirect=1",
+             "https://m.thepaper.cn/newsDetail_forward_34603417",
+             "http://gat.jl.gov.cn/jmhd/aqff/202612/t20261209_3693430.html",
+             "https://paper.xinmin.cn/html/home/2026-07-15/08/28212.html",
+             "http://fzr.ahnews.com.cn/news/2025/12/17/c_830831.htm",
+             "https://m.thepaper.cn/newsDetail_forward_30816191",
+             "https://wap.zzwb.cn/news/382509.html",
+         ],
+         "模式": [p["id"] for p in PATCH117]},
+        {"版本": "v213", "日期": "2027-01-02",
+         "内容": "第一百一十八批：wm_claim 外卖维权、ldw 楼道堆物各补 8 条技巧、8 句、2 段真人对话",
+         "来源": [
+             "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+             "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/xwxcs/art/2026/art_6e109bc7210845229591811f7a00c601.html",
+             "http://www.qianan.gov.cn/content/145694.html",
+             "http://www.xhqsjz.gov.cn/columns/1cb38f6b-7532-4b48-a52a-2c86bd9cc301/202612/15/0b397ced-fd22-4459-a2fc-360ac998dc1e.html",
+             "https://view.inews.qq.com/a/20250718A0ATXI00",
+             "https://www.ca315.com/portal/article/331405",
+             "https://tousu.sina.cn/complaint/view/17398963816?sld=02179b8da5c01ad4257c8ede6623813f",
+             "https://m.thepaper.cn/newsDetail_forward_29454824",
+             "https://fsqfy.bjcourt.gov.cn/article/detail/2026/08/id/9467185.shtml",
+             "http://society.people.com.cn/n1/2026/0921/c1008-40802704.html",
+             "https://xinwen.bjd.com.cn/content/s6b2cb3d5e4b039a8e2f532d4.html",
+             "https://sfj.beijing.gov.cn/sfj/sfdt/jssp/436420575/",
+             "https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=10105971657683946781",
+             "https://news.cctv.com/2026/12/27/ARTIpILexgKlmjSBvb3miuu4261227.shtml",
+             "https://biznews.sohu.com/a/1056789369_121106822",
+             "https://m.thepaper.cn/newsDetail_forward_33724106",
+             "https://news.cctv.com/2026/07/21/ARTIcVuBcfBvXUOPpRI32zDf260721.shtml",
+         ],
+         "模式": [p["id"] for p in PATCH118]},
     ],
 }
 
