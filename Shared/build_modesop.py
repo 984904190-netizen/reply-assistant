@@ -142,6 +142,8 @@ from modesop_part135 import PATCH135
 from modesop_part136 import PATCH136
 from modesop_part137 import PATCH137
 from modesop_part138 import PATCH138
+from modesop_part139 import PATCH139
+from modesop_part140 import PATCH140
 
 GEN = json.load(open(os.path.join(BASE, "GeneralSOP.json"), encoding="utf-8"))
 MODES = PART1 + PART2 + PART3 + PART4 + PART5
@@ -181,7 +183,7 @@ for _m in MODES:
 # 学习型补丁：把新搜到的做法追加到已有模式（技巧 + 句子），不新建模式
 _by_id = {m["id"]: m for m in MODES}
 _patched = []
-for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136 + PATCH137 + PATCH138:
+for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATCH13 + PATCH14 + PATCH15 + PATCH16 + PATCH17 + PATCH18 + PATCH19 + PATCH20 + PATCH21 + PATCH22 + PATCH23 + PATCH24 + PATCH25 + PATCH26 + PATCH27 + PATCH28 + PATCH29 + PATCH30 + PATCH31 + PATCH32 + PATCH33 + PATCH34 + PATCH35 + PATCH36 + PATCH37 + PATCH38 + PATCH39 + PATCH40 + PATCH41 + PATCH42 + PATCH43 + PATCH44 + PATCH45 + PATCH46 + PATCH47 + PATCH48 + PATCH49 + PATCH50 + PATCH51 + PATCH52 + PATCH53 + PATCH54 + PATCH55 + PATCH56 + PATCH57 + PATCH58 + PATCH59 + PATCH60 + PATCH61 + PATCH62 + PATCH63 + PATCH64 + PATCH65 + PATCH66 + PATCH67 + PATCH68 + PATCH69 + PATCH70 + PATCH71 + PATCH72 + PATCH73 + PATCH74 + PATCH75 + PATCH76 + PATCH77 + PATCH78 + PATCH79 + PATCH80 + PATCH81 + PATCH82 + PATCH83 + PATCH84 + PATCH85 + PATCH86 + PATCH87 + PATCH88 + PATCH89 + PATCH90 + PATCH91 + PATCH92 + PATCH93 + PATCH94 + PATCH95 + PATCH96 + PATCH97 + PATCH98 + PATCH99 + PATCH100 + PATCH101 + PATCH102 + PATCH103 + PATCH104 + PATCH105 + PATCH106 + PATCH107 + PATCH108 + PATCH109 + PATCH110 + PATCH111 + PATCH112 + PATCH113 + PATCH114 + PATCH115 + PATCH116 + PATCH117 + PATCH118 + PATCH119 + PATCH120 + PATCH121 + PATCH122 + PATCH123 + PATCH124 + PATCH125 + PATCH126 + PATCH127 + PATCH128 + PATCH129 + PATCH130 + PATCH131 + PATCH132 + PATCH133 + PATCH134 + PATCH135 + PATCH136 + PATCH137 + PATCH138 + PATCH139 + PATCH140:
     _m = _by_id.get(_p["id"])
     if _m is None:
         if _p.get("name"):        # 学习SOP②：确实没有对应模式才新建（全字段补丁）
@@ -203,7 +205,7 @@ for _p in PATCH6 + PATCH7 + PATCH8 + PATCH9 + PATCH10 + PATCH11 + PATCH12 + PATC
 
 meta = {
     "name": "嘴替模式话术 SOP",
-    "版本": "v233",
+    "版本": "v235",
     "为什么": "老库 145 个模式能选但句子零散、没有统一判据；这一套把每个模式写成可执行的一句话公式 + 可直接发的句子。",
     "硬指标": [
         "一个模式 = 一个具体场合；模式选错等于话说错，先认场合再挑句。",
@@ -2532,6 +2534,55 @@ meta = {
             "https://m.weibo.cn/detail/5247395424372514",
          ],
          "模式": [p["id"] for p in PATCH138]},
+        {
+         "版本": "v234",
+         "日期": "2027-01-03",
+         "内容": "第一百三十九批：nn 热恋日常补 8 技巧 8 句（换成具体问法、先说自己再问、多接一句带细节、十分钟高光低谷、期待说出口、独处要说清并约回来时间、暂停要有回谈安排、平日多存五分好）；ym 心动嘴替补 8 技巧 8 句（被调侃先停半秒、把球打到具体又荒诞处、自嘲只挑无关痛痒、玩笑翻译成事实留私下、同一梗平静说死一次、不好笑可以直接说、对方靠音量你降音量、一句回完就收）",
+         "来源": [
+            "https://cloud.kepuchina.cn/h5/detail?id=7376368086058156032",
+            "https://pretty.presslogic.com/article/772953/couples-running-out-of-things-to-talk-about",
+            "http://t.m.youth.cn/transfer/index/url/news.youth.cn/jsxw/202611/t20261126_16985039.htm",
+            "https://foundmylove.com/zh/blog-post/%E8%89%AF%E5%A5%BD%E6%B2%9F%E9%80%9A%EF%BC%9A%E5%B9%B8%E7%A6%8F%E6%83%85%E4%BE%A3%E7%9A%847%E4%B8%AA%E4%B9%A0%E6%83%AF/",
+            "https://news.bjd.com.cn/2025/08/27/11286363.shtml",
+            "https://www.girlstyle.com/article/768720/couple-chat",
+            "http://www.shturl.cc/c7652f339a28678b4079edb3348349d7",
+            "https://psy.fenxapp.com/archives/35170",
+            "http://www.shturl.cc/42d74920ddce93e98285c7456edf6898",
+            "http://www.shturl.cc/a60f3c02c8e6dd6fe12feb2f7fe4efb0",
+            "http://www.shturl.cc/fa3ff894cd04bb226470dacb80f0e27d",
+            "https://www.ncyu.edu.tw/coun/ServerFile/Get/b9fc12e3-34b9-41c0-806a-1a7c6d4b4149?nodeId=54445&sId=108216",
+            "https://www.sohu.com/a/1102597158_122921261",
+            "http://psy.china.com.cn/2025-09/04/content_43219743.htm",
+            "https://huacheng.gz-cmc.com/pages/2026/09/09/e41588b9183d43bbb1cea29144ae614c.html",
+            "https://www.xljk.sdu.edu.cn/info/1008/11817.htm",
+            "https://m.weibo.cn/detail/5293053590901191",
+            "https://m.weibo.cn/detail/5327756225151809",
+            "http://www.shturl.cc/b00f7393d9059989be4de3428bf2ef37",
+            "https://k.sina.cn/article_1640663757_61ca8acd00100ciuk.html",
+            "http://www.shturl.cc/2b9f0d589d90d44e78d80cc3bd723774",
+            "http://www.shturl.cc/3e6e86a9f07f8c4dde8707f1fcd6b990",
+            "https://m.weibo.cn/detail/5375234229141681",
+         ],
+         "模式": [p["id"] for p in PATCH139]},
+        {
+         "版本": "v235",
+         "日期": "2027-01-03",
+         "内容": "第一百四十批：cangtou 藏头诗补 8 技巧 8 句（2 到 8 字上限、先定辙再找韵脚、韵句平声收尾、五言避孤平、按普通话韵母押、塞一件共同细节、四句收住、先通顺再好听）；zhufu 分对象祝福补 8 技巧 8 句（微信两三句、长辈用您、长辈落平安健康、同事加一件具体事、朋友写共同小事、不熟只写通用祝、直接约饭、只祝愿不催）",
+         "来源": [
+            "https://deertools.cn/tools/cangtou-poem",
+            "http://www.yinglian.org.cn/news_content.asp?id=2490&Bh=22",
+            "https://view.inews.qq.com/k/20201102A0IBPI00?web_channel=wap&openApp=false",
+            "https://topqrcode.com/acrostic/",
+            "https://easy-utils.com/acrostic-poem-generator.html",
+            "https://adeptwrite.com/zh-hans/poem-generator/",
+            "https://adeptwrite.com/zh-hans/guides/birthday-wishes/",
+            "https://pretty.presslogic.com/article/774406/birthday-wishes",
+            "https://www.futpatch.com/blog/blessing-collection.html",
+            "https://yuniwish.com/zh-cn/inspiration.html",
+            "http://m.toutiao.com/group/7684598296521851431/",
+            "https://m.renrendoc.com/paper/454179042.html",
+         ],
+         "模式": [p["id"] for p in PATCH140]},
     ],
 }
 
